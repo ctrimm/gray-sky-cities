@@ -65,3 +65,36 @@ approved a public site on 2026-12-31 and authorized flipping the repo to
 public only if private-repo Pages is blocked by plan. Tree was checked
 before any flip: NOAA/Census data and our code only, no secrets, no raw
 caches, no personal data.
+
+## 2026-12-31: Site rework - Recharts, map, compare, city detail
+
+User feedback: charts in Recharts, sticky table header, PNGs moved to the
+bottom, better mobile (table was too narrow to show data), maybe a US map,
+easier city comparison, and click-a-city seasonal detail with heatmap and
+year-by-year replay at multiple speeds.
+
+Decisions:
+- Recharts 2.12.7 UMD with React 18.3.1, vendored into docs/vendor/ (no
+  CDN; prop-types must load before React or Recharts silently fails).
+  Overall 190-city chart scrolls inside its container; by-tier chart is a
+  tier toggle showing least 8 + most 8.
+- US map is a real Albers outline (us-atlas states-10m, Census TIGER)
+  pre-rendered to SVG at build time in build_site.py with Alaska/Hawaii
+  insets, so the page ships no geo libraries. Dots colored by total_gray,
+  sized by tier, hover/tap tooltip, click opens city detail.
+- Compare: up to 4 cities, chips, stacked bars + table with least/most
+  gray highlighted, state in ?compare= URL param, default Pittsburgh vs
+  Seattle vs Phoenix, + button per table row.
+- City detail: ?city= param, seasonal stacked bars + gray-share line,
+  month x year heatmap, replay (play/pause, 0.5x-4x, scrub slider) of the
+  year's buckets vs the 30-year average plus yearly total_gray line.
+  Monthly/yearly data from scripts/build_monthly_yearly.py reusing the
+  five-bucket daily classification and caches; monthly sums to month
+  length, yearly to 365, validated against the published rows (median
+  yearly-mean diff 0.3 days, worst 9.3 at sparse-coverage Colorado
+  Springs; per-year coverage shipped and flagged under 80%).
+- Mobile: secondary table columns hidden under 640px so rank/city/snow/
+  rain/blue/gray fit without horizontal scrolling; sticky header and
+  sticky city column; verified by screenshot at 390x844 and 1280x900.
+- MCP get_city gained detail=True returning the seasonal data; the
+  monthly-yearly JSON is bundled as package data and lazy-loaded.

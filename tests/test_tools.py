@@ -91,3 +91,24 @@ def test_find_cities_filters():
         assert c["tier"] == "mid"
         assert c["snow_days"] <= 1
         assert c["blue_clear_days"] >= 100
+
+
+def test_get_city_detail_seasonal():
+    rec = db.get_city("Pittsburgh", detail=True)
+    seasonal = rec["seasonal"]
+    assert len(seasonal["monthly_average_days"]) == 12
+    jan = seasonal["monthly_average_days"][0]
+    assert abs(sum(v for k, v in jan.items() if k != "month") - 31) < 0.6
+    assert len(seasonal["yearly"]) == 30
+    assert seasonal["yearly"][0]["year"] == 1991
+    for y in seasonal["yearly"]:
+        total = sum(y[k] for k in ("snow_days", "rain_days", "dry_overcast_days",
+                                   "partly_cloudy_days", "blue_clear_days"))
+        assert abs(total - 365) < 0.6
+    assert len(seasonal["month_year_gray_days"]) == 30
+    assert all(len(row) == 12 for row in seasonal["month_year_gray_days"])
+    # Pittsburgh winter is much grayer than early fall
+    sep = seasonal["monthly_average_days"][8]
+    jan_gray = jan["snow_days"] + jan["rain_days"] + jan["dry_overcast_days"]
+    sep_gray = sep["snow_days"] + sep["rain_days"] + sep["dry_overcast_days"]
+    assert jan_gray > sep_gray + 5

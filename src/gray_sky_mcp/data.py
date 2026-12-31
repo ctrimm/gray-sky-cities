@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import difflib
 import io
+import json
 from importlib import resources
 from typing import Any
 
@@ -74,9 +75,18 @@ class Dataset:
         self.five_by_key = {_key(r): r for r in self.five_rows}
         keys = sorted(set(self.ccd_by_key) | set(self.five_by_key))
         self.keys = keys
+        self._monthly_yearly: dict[str, Any] | None = None
+
+    @property
+    def monthly_yearly(self) -> dict[str, Any]:
+        if self._monthly_yearly is None:
+            text = resources.files("gray_sky_mcp").joinpath(
+                "data", "monthly-yearly.json").read_text(encoding="utf-8")
+            self._monthly_yearly = json.loads(text)
+        return self._monthly_yearly
 
     # -- row shaping -----------------------------------------------------
-    def city_record(self, key: tuple[str, str]) -> dict[str, Any]:
+    def city_record(self, key: tuple[str, str], detail: bool = False) -> dict[str, Any]:
         ccd = self.ccd_by_key.get(key, {})
         five = self.five_by_key.get(key, {})
         base = five or ccd
@@ -117,7 +127,34 @@ class Dataset:
                 "prcp_coverage_1991_2020": ccd.get("prcp_coverage_1991_2020"),
                 "snow_coverage_1991_2020": ccd.get("snow_coverage_1991_2020"),
             }
+        if detail:
+            record["seasonal"] = self._seasonal(base)
         return record
+
+    def _seasonal(self, base: dict[str, Any]) -> dict[str, Any]:
+        """Monthly averages, yearly series, and month-year gray heatmap data
+        from the same 1991-2020 daily five-bucket classification."""
+        raw = self.monthly_yearly.get(f"{base.get('city')}, {base.get('state')}")
+        if not raw:
+            return {"error": "no monthly/yearly data for this city"}
+        months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        buckets = ["snow_days", "rain_days", "dry_overcast_days",
+                   "partly_cloudy_days", "blue_clear_days"]
+        return {
+            "monthly_average_days": [
+                {"month": months[i], **dict(zip(buckets, m))}
+                for i, m in enumerate(raw["m"])],
+            "yearly": [
+                {"year": 1991 + i, **dict(zip(buckets, y[:5])),
+                 "total_gray_days": y[5],
+                 "classified_day_coverage": raw["yc"][i]}
+                for i, y in enumerate(raw["y"])],
+            "month_year_gray_days": raw["h"],
+            "month_year_note": "30 rows (1991-2020) x 12 months; gray days "
+                               "scaled to month length; -1 = fewer than 10 "
+                               "classified days that month",
+        }
 
     def summary_row(
         self, key: tuple[str, str], dataset: str, metric: str
@@ -194,10 +231,11 @@ class Dataset:
             close_labels = [lbl for lbl in labels if q in lbl.lower()][:8]
         return {"status": "not_found", "close_matches": close_labels}
 
-    def get_city(self, city: str, state: str | None = None) -> dict[str, Any]:
+    def get_city(self, city: str, state: str | None = None,
+                 detail: bool = False) -> dict[str, Any]:
         res = self.resolve(city, state)
         if res["status"] == "ok":
-            return self.city_record(res["key"])
+            return self.city_record(res["key"], detail=detail)
         if res["status"] == "ambiguous":
             return {"ambiguous": True, "matches": res["matches"], "note": res["note"]}
         return {

@@ -44,12 +44,17 @@ def get_city(
         Optional[str],
         Field(description="Two-letter state code; required only for ambiguous names like Portland"),
     ] = None,
+    detail: Annotated[
+        bool,
+        Field(description="Also include seasonal detail: monthly average bucket days, yearly 1991-2020 series, and month-year gray-day grid"),
+    ] = False,
 ) -> dict:
     """Look up one city in both datasets: tier, population, station, ranks,
     five-bucket day counts (sum to 365), CCD sky counts, rain/snow, and
-    coverage flags. Ambiguous names return all matches; unknown names
-    return close matches instead of an error."""
-    return get_dataset().get_city(city, state)
+    coverage flags. With detail=true, adds monthly/yearly seasonal data.
+    Ambiguous names return all matches; unknown names return close
+    matches instead of an error."""
+    return get_dataset().get_city(city, state, detail=detail)
 
 
 @mcp.tool(annotations=_READ_ONLY)
