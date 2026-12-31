@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ctrimm.github.io/gray-sky-cities/sitemap.xml

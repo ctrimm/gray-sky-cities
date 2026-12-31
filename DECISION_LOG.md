@@ -98,3 +98,25 @@ Decisions:
   sticky city column; verified by screenshot at 390x844 and 1280x900.
 - MCP get_city gained detail=True returning the seasonal data; the
   monthly-yearly JSON is bundled as package data and lazy-loaded.
+
+- City subroutes (2026-12-31): user-tested the site as a manual tester
+  (desktop 1280x900, mobile 390x844, Playwright + stock Chrome). 59 flows
+  passed; defects found and fixed: Esc did not close detail, chart PNGs
+  were not download links, map dots / table headers / city names were not
+  keyboard-operable, mobile + button was a 22px tap target, map dots were
+  3.5px tap targets, heatmap month initials were ambiguous. Fixes: real
+  links everywhere, keyboard focus + Enter/Space on dots and sortable
+  headers (aria-sort), 34px + button, invisible 18-unit map hit circles,
+  three-letter heatmap months, PNG download links.
+- Each city is now a static generated page at docs/city/<slug>/index.html
+  (e.g. city/pittsburgh-pa/, portland-or vs portland-me) instead of an
+  in-page ?city= panel: clean shareable URLs, per-city title/meta/
+  canonical, prev/next-by-gray navigation, sitemap.xml + robots.txt.
+  Pages share vendored JS and the monthly-yearly JSON via relative paths
+  (~20 KB HTML each, no per-city asset duplication). Old ?city=City,ST
+  links redirect to the subroute; ?compare= is unchanged. Esc on a city
+  page returns to the index; browser back/forward work naturally.
+  Re-verified after the change: 64 automated flows pass (1 initial miss
+  on hit-target size, fixed by enlarging hit circles), zero console
+  errors, screenshots at desktop and mobile including Pittsburgh page
+  and replay mid-play.

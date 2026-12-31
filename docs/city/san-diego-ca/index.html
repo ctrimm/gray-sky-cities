@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%235b6670%27/%3E%3Crect width=%278%27 height=%2716%27 rx=%273%27 fill=%27%232f7fc4%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>San Diego, CA gray-sky days: 122 gray, 91 blue per year</title>
+<meta name="description" content="San Diego, CA averages 122 total gray days a year (0 snow, 40 rain, 82 dry overcast), with 152 partly cloudy and 91 blue/clear days. That ranks #33 of 190 cities from least to most gray, #9 among large cities.">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/san-diego-ca/">
+<style>
+:root{--ink:#1a2733;--muted:#5b6670;--blue:#2f7fc4;--line:#d8e2ea;--bg:#f7fafc;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+main{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 10px}
+h2{font-size:1.35rem;margin:36px 0 10px}
+p{margin:8px 0}
+.lede{font-size:1.08rem;color:#33424f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.caveats{border-left:4px solid #c47f2f}
+.callout{border-left:4px solid var(--blue)}
+img.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+.chartscroll{overflow-y:auto;max-height:78vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:8px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.mapwrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+#usmap{width:100%;height:auto;display:block}
+#usmap .state{fill:#eef3f7;stroke:#b9c9d6;stroke-width:.7}
+#usmap .dot{stroke:#fff;stroke-width:.8;opacity:.9;cursor:pointer}
+#usmap .hit{fill:transparent;cursor:pointer}
+#usmap .dot:focus{outline:none;stroke:#1a2733;stroke-width:2;opacity:1}
+#usmap .dot:hover,#usmap .dot:focus{stroke:#1a2733;stroke-width:1.6;opacity:1}
+#maptip{position:absolute;pointer-events:none;background:#1a2733;color:#fff;border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.4;max-width:280px;display:none;z-index:5}
+.gradbar{height:12px;border-radius:6px;margin:10px 2px 4px}
+.gradlabels{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.controls input[type=search]{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;min-width:210px;flex:1 1 210px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:10px 14px;font-size:.95rem;cursor:pointer;color:var(--ink);min-height:44px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tablewrap{overflow:auto;max-height:75vh;background:#fff;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #edf2f6}
+thead th{position:sticky;top:0;z-index:3;background:#eef4f9;cursor:pointer;user-select:none;box-shadow:0 1px 0 var(--line)}
+thead th:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.backlink{display:inline-block;margin:4px 0 2px;font-weight:600}
+.prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.prevnext a{font-weight:600}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+td:nth-child(2),th:nth-child(2){position:sticky;left:0;background:#fff;z-index:2}
+thead th:nth-child(2){background:#eef4f9;z-index:4}
+tbody tr:hover td{background:#f2f8fc}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;background:#e3eef7;color:#205a86;font-size:.8rem}
+.gray{font-weight:700}
+.muted{color:var(--muted);font-size:.92rem}
+a{color:#205a86}
+footer{margin-top:44px;color:var(--muted);font-size:.92rem}
+.addcmp{border:1px solid var(--line);background:#fff;border-radius:999px;width:32px;height:32px;line-height:1;cursor:pointer;font-size:1rem;color:#205a86;vertical-align:middle;margin-left:6px}
+.addcmp:hover{background:#e3eef7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#e3eef7;color:#174a6e;border-radius:999px;padding:6px 8px 6px 14px;font-weight:600}
+.chip button{border:0;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:1rem;line-height:1;color:#174a6e}
+.cmpsearch{position:relative;flex:1 1 240px}
+.cmpsearch input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+.cmpresults{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(26,39,51,.16);z-index:10;overflow:hidden;display:none}
+.cmpresults button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;padding:11px 14px;font-size:.98rem;cursor:pointer;text-align:left;color:var(--ink)}
+.cmpresults button:hover{background:#f2f8fc}
+.cmptablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmptable th,.cmptable td{text-align:right}
+.cmptable th:first-child,.cmptable td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.cmptable thead th:first-child{background:#eef4f9}
+td.best{background:#e6f4ea;font-weight:700}
+td.worst{background:#fdecec;font-weight:700}
+.citylink{cursor:pointer;color:#205a86;font-weight:600;text-decoration:none}
+.citylink:hover{text-decoration:underline}
+#detail{display:none}
+#detail.open{display:block}
+.detailhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.detailhead h2{margin:0}
+.closebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.95rem;min-height:40px}
+.statgrid{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-size:.95rem}
+.statgrid b{display:block;font-size:1.15rem}
+.heatwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.heat{display:grid;grid-template-columns:44px repeat(12,minmax(30px,1fr));gap:2px;min-width:520px;font-size:.78rem}
+.heat .hc{height:18px;border-radius:3px}
+.heat .hl{display:flex;align-items:center;color:var(--muted)}
+.heat .hm{text-align:center;color:var(--muted)}
+.replayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.replayctl input[type=range]{flex:1 1 180px;min-height:36px}
+.playbtn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer;min-height:44px;min-width:96px}
+.yearread{font-size:1.5rem;font-weight:700;min-width:74px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(26,39,51,.14);font-size:.9rem}
+.tip b{display:block;margin-bottom:4px}
+.tip .row{display:flex;justify-content:space-between;gap:18px}
+@media (min-width:641px){
+  #tbl{table-layout:fixed}
+  #tbl th:nth-child(1){width:6%}#tbl th:nth-child(2){width:19%}
+  #tbl th:nth-child(3){width:7%}#tbl th:nth-child(4){width:11%}
+  #tbl th:nth-child(5){width:6%}#tbl th:nth-child(6){width:6%}
+  #tbl th:nth-child(7){width:10%}#tbl th:nth-child(8){width:7%}
+  #tbl th:nth-child(9){width:6%}#tbl th:nth-child(10){width:7%}
+  #tbl th:nth-child(11){width:8%}#tbl th:nth-child(12){width:7%}
+  #tbl td{overflow:hidden;text-overflow:ellipsis}
+  #tbl td:nth-child(2){overflow:visible}
+}
+@media (max-width:640px){
+  main{padding:14px 10px 48px}
+  h1{font-size:1.55rem}
+  h2{font-size:1.18rem;margin:28px 0 8px}
+  .card{padding:12px 12px}
+  .lede{font-size:1rem}
+  table{font-size:.86rem}
+  th,td{padding:7px 7px}
+  [data-key="pop"],[data-key="coverage"],[data-key="tier_rank"],[data-key="years"],
+  [data-key="tier"],[data-key="partly"],[data-key="dry"]{display:none}
+  #tbl th{white-space:normal;font-size:.78rem;line-height:1.25}
+  #tbl th,#tbl td{padding:7px 4px}
+  #tbl td:nth-child(2){white-space:normal;min-width:112px;line-height:1.3}
+  #tbl{font-size:.84rem}
+  .addcmp{width:34px;height:34px;margin-left:4px}
+  .controls input[type=search]{min-width:0}
+  .seg{flex:1 1 auto}
+  .seg button{flex:1;padding:10px 6px}
+  .chartscroll{max-height:70vh}
+}
+</style>
+</head>
+<body>
+<main>
+<a class="backlink" href="../../">&larr; All 190 cities</a>
+<h1>San Diego, CA</h1>
+<p class="lede">San Diego, CA averages 122 total gray days a year (0 snow, 40 rain, 82 dry overcast), with 152 partly cloudy and 91 blue/clear days. That ranks #33 of 190 cities from least to most gray, #9 among large cities.</p>
+<p>Population 1,406,106 (large tier, city-proper). Weather station: SAN DIEGO, CA; 100% of days 1991-2020 were classified. In the older NOAA CCD ledger San Diego averages 102 overcast, 117 partly cloudy, and 146 clear days over a 55-year record. Seasonally, February is the grayest month (46% of days gray) and August the least gray (15%). Year to year, total gray ranged from 91 days in 2008 to 152 in 2003.</p>
+<p><a href="../../?compare=San Diego,CA">Compare San Diego with other cities</a> &middot;
+<a href="../../">See the full ranking, map, and table</a></p>
+<section class="card" aria-label="Seasonal detail">
+<div id="detail-body"><p class="muted">Loading seasonal data...</p></div>
+</section>
+<div class="card caveats">
+<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one bucket
+under a priority rule: snow (at least 0.1 in) first, then rain (at least 0.01 in with
+no measurable snow), then dry overcast, partly cloudy, or blue/clear by average
+daylight sky cover. Buckets sum to 365 by construction, not as an official NOAA
+count. Sky cover comes mostly from ASOS ceilometers at the airport station, which
+see clouds below about 12,000 feet, so blue days run higher than in the older
+human-observer NOAA table. Method and sources are on the
+<a href="../../">main page</a> and in the
+<a href="https://github.com/ctrimm/gray-sky-cities">repository</a>.</div>
+<nav class="prevnext" aria-label="Neighboring cities by total gray">
+<span><a href="../colorado-springs-co/">&larr; Less gray: Colorado Springs, CO (122)</a></span><span><a href="../waco-tx/">Grayer: Waco, TX (125) &rarr;</a></span>
+</nav>
+<footer>Built from NOAA and Census public data. Rankings are reproducible under the
+stated choices, not official NOAA counts.</footer>
+</main>
+<script src="../../vendor/prop-types.min.js"></script>
+<script src="../../vendor/react.production.min.js"></script>
+<script src="../../vendor/react-dom.production.min.js"></script>
+<script src="../../vendor/Recharts.js"></script>
+<script>
+const CITY = {"city":"San Diego","state":"CA","tier":"large","slug":"san-diego-ca","pop":1406106,"lat":32.734,"lon":-117.183,"station":"SAN DIEGO, CA","fb":{"overall":33,"tier_rank":9,"snow":0.0,"rain":40.3,"dry":82.1,"partly":151.5,"blue":91.1,"total":122.4,"coverage":0.9973},"ccd":{"overall":17,"tier_rank":8,"blue":146.0,"partly":117.0,"overcast":102.0,"rain":40.2,"snow":0.0,"years":55}};
+const BUCKETS = [
+  ["blue","Blue/clear","#2f7fc4"],["partly","Partly cloudy","#b9d6ea"],
+  ["dry","Dry overcast","#5b6670"],["rain","Rain","#2e8b6e"],
+  ["snow","Snow","#d9e6f2"]];
+/* ---------------- City detail ---------------- */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+let detailRoot = null;
+(function(){
+  if(!window.React || !window.Recharts) return;
+  const e = React.createElement;
+  const R = window.Recharts;
+  const STOPS = [[0.13,[47,127,196]],[0.33,[127,179,217]],[0.51,[201,205,210]],
+                 [0.66,[122,128,138]],[0.82,[58,63,71]]];
+  function shareColor(share){
+    for(let i = 0; i < STOPS.length - 1; i++){
+      const a = STOPS[i], b = STOPS[i + 1];
+      if(share <= b[0] || i === STOPS.length - 2){
+        const t = Math.max(0, Math.min(1, (share - a[0]) / (b[0] - a[0])));
+        const rgb = a[1].map((v, j) => Math.round(v + (b[1][j] - v) * t));
+        return "rgb(" + rgb.join(",") + ")";
+      }
+    }
+  }
+  function MonthTip(props){
+    if(!props.active || !props.payload || !props.payload.length) return null;
+    const d = props.payload[0].payload;
+    return e("div", {className:"tip"}, e("b", null, d.month),
+      BUCKETS.map(b => e("div", {className:"row", key:b[0]},
+        e("span", null, b[1]), e("span", null, d[b[0]].toFixed(1) + " days"))),
+      e("div", {className:"row"}, e("span", null, e("b", null, "Gray share")),
+        e("span", null, e("b", null, Math.round(d.grayShare) + "%"))));
+  }
+  function Detail(props){
+    const r = props.city, d = props.data;
+    const [yearIdx, setYearIdx] = React.useState(29);
+    const [playing, setPlaying] = React.useState(false);
+    const [speed, setSpeed] = React.useState(1);
+    React.useEffect(() => { setYearIdx(29); setPlaying(false); }, [r.city, r.state]);
+    React.useEffect(() => {
+      if(!playing) return;
+      const id = setInterval(() =>
+        setYearIdx(i => (i + 1) % 30), 900 / speed);
+      return () => clearInterval(id);
+    }, [playing, speed]);
+    if(!d) return e("p", {className:"muted"}, "No seasonal data for this city.");
+    const monthData = d.m.map((m, i) => ({
+      month: MONTHS[i], snow: m[0], rain: m[1], dry: m[2], partly: m[3],
+      blue: m[4], grayShare: (m[0] + m[1] + m[2]) / MONTH_DAYS[i] * 100}));
+    const yearData = d.y.map((y, i) => ({
+      year: 1991 + i, snow: y[0], rain: y[1], dry: y[2], partly: y[3],
+      blue: y[4], total: y[5]}));
+    const cur = yearData[yearIdx];
+    const avg = {label: "1991-2020 avg", snow: r.fb.snow, rain: r.fb.rain,
+      dry: r.fb.dry, partly: r.fb.partly, blue: r.fb.blue, total: r.fb.total};
+    const replayData = [{...cur, label: String(cur.year)}, avg];
+    const narrow = window.innerWidth < 640;
+    const stat = (label, value) =>
+      e("span", {key: label}, e("b", null, value), label);
+    return e("div", null,
+      e("div", {className:"statgrid"},
+        stat("tier", r.tier),
+        stat("population", r.pop.toLocaleString("en-US")),
+        stat("total gray days/yr", Math.round(r.fb.total)),
+        stat("blue days/yr", Math.round(r.fb.blue)),
+        stat("overall rank (least gray = 1)", "#" + r.fb.overall + " of 190"),
+        stat("tier rank", "#" + r.fb.tier_rank),
+        stat("station", r.station),
+        stat("days classified", Math.round(r.fb.coverage * 100) + "%")),
+      e("h3", null, "Seasonal pattern: average days per month"),
+      e(R.ResponsiveContainer, {width:"100%", height: narrow ? 300 : 340},
+        e(R.ComposedChart, {data: monthData, margin:{top:8, right:8, bottom:4, left:-14}},
+          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
+          e(R.XAxis, {dataKey:"month", tick:{fontSize:11}, interval:0}),
+          e(R.YAxis, {tick:{fontSize:11}}),
+          e(R.YAxis, {yAxisId:"share", orientation:"right", domain:[0,100],
+            tick:{fontSize:11}, tickFormatter: v => v + "%"}),
+          e(R.Tooltip, {content: e(MonthTip)}),
+          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
+            stackId:"days", fill:b[2], isAnimationActive:false})),
+          e(R.Line, {yAxisId:"share", dataKey:"grayShare", name:"Gray share",
+            stroke:"#1a2733", strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
+      e("p", {className:"muted"},
+        "Stacked bars are average days in each month; the dark line is the share of the month that is gray (snow + rain + dry overcast)."),
+      e("h3", null, "Heatmap: gray days by month and year"),
+      e("div", {className:"heatwrap"}, e("div", {className:"heat"},
+        e("span", {className:"hl", key:"corner"}, ""),
+        MONTHS.map(m => e("span", {className:"hm", key:m}, m)),
+        d.h.map((rowH, yi) => [
+          e("span", {className:"hl", key:"y" + yi}, String(1991 + yi))
+        ].concat(rowH.map((g, mi) =>
+          e("span", {className:"hc", key: yi + "-" + mi,
+            title: MONTHS[mi] + " " + (1991 + yi) + ": " +
+              (g < 0 ? "insufficient data" : g.toFixed(1) + " gray days of " + MONTH_DAYS[mi]),
+            style:{background: g < 0 ? "#e8edf1" : shareColor(g / MONTH_DAYS[mi])}})))))),
+      e("p", {className:"muted"},
+        "Darker is grayer. Hover a cell for the exact count; pale gray cells had too few classified days."),
+      e("h3", null, "Year-by-year replay"),
+      e("div", {className:"replayctl"},
+        e("button", {className:"playbtn",
+          onClick: () => setPlaying(p => !p)}, playing ? "Pause" : "Play"),
+        e("span", {className:"yearread"}, String(cur.year)),
+        e("input", {type:"range", min:0, max:29, value:yearIdx,
+          "aria-label":"Replay year",
+          onChange: ev => { setPlaying(false); setYearIdx(Number(ev.target.value)); }}),
+        e("span", {className:"seg", role:"group", "aria-label":"Replay speed"},
+          [0.5, 1, 2, 4].map(sp =>
+            e("button", {key:sp, "aria-pressed": speed === sp ? "true" : "false",
+              onClick: () => setSpeed(sp)}, sp + "x")))),
+      e("p", null, cur.year + ": ", e("b", null, Math.round(cur.total) + " total gray days"),
+        d.yc && d.yc[yearIdx] < 0.8
+          ? " (only " + Math.round(d.yc[yearIdx] * 100) +
+            "% of days classified this year; scaled up, treat with care)"
+          : "",
+        " vs " + Math.round(avg.total) + " in the 1991-2020 average (" +
+        (cur.total >= avg.total ? "+" : "") + Math.round(cur.total - avg.total) + ")."),
+      e(R.ResponsiveContainer, {width:"100%", height:170},
+        e(R.BarChart, {data: replayData, layout:"vertical",
+            margin:{top:4, right:18, bottom:4, left:6}},
+          e(R.XAxis, {type:"number", domain:[0,365],
+            ticks:[0,60,120,180,240,300,365], tick:{fontSize:11}}),
+          e(R.YAxis, {type:"category", dataKey:"label", width:96,
+            interval:0, tick:{fontSize:11}}),
+          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
+            stackId:"days", fill:b[2], isAnimationActive:false})))),
+      e(R.ResponsiveContainer, {width:"100%", height:190},
+        e(R.LineChart, {data: yearData, margin:{top:8, right:18, bottom:4, left:-14}},
+          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
+          e(R.XAxis, {dataKey:"year", tick:{fontSize:11},
+            ticks:[1991,1995,2000,2005,2010,2015,2020]}),
+          e(R.YAxis, {tick:{fontSize:11}, domain:["dataMin - 15", "dataMax + 15"]}),
+          e(R.Tooltip, {formatter: v => [Math.round(v) + " days", "Total gray"]}),
+          e(R.ReferenceLine, {y: avg.total, stroke:"#5b6670", strokeDasharray:"5 5"}),
+          e(R.Line, {dataKey:"total", name:"Total gray", stroke:"#2f7fc4",
+            strokeWidth:2, isAnimationActive:false,
+            dot: (p) => p.payload.year === cur.year
+              ? e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:6,
+                  fill:"#c47f2f", stroke:"#fff", strokeWidth:2})
+              : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:"#2f7fc4"})}))),
+      e("p", {className:"muted"},
+        "Dashed line is the 30-year average; the orange dot is the replay year. Individual years vary a lot; a single gray year is weather, not climate."));
+  }
+  window.renderDetail = function(cityRow, data){
+    if(!detailRoot)
+      detailRoot = ReactDOM.createRoot(document.getElementById("detail-body"));
+    detailRoot.render(e(Detail, {city: cityRow, data: data,
+      key: cityRow.city + cityRow.state}));
+  };
+})();
+
+fetch("../../data/monthly-yearly.json").then(r => r.json()).then(all => {
+  const d = all[CITY.city + ", " + CITY.state];
+  if(window.renderDetail) window.renderDetail(CITY, d);
+}).catch(() => {
+  document.getElementById("detail-body").innerHTML =
+    '<p class="muted">Seasonal data failed to load.</p>';
+});
+document.addEventListener("keydown", ev => {
+  const ae = document.activeElement;
+  if(ev.key === "Escape" && !(ae && (ae.tagName === "TEXTAREA" ||
+      (ae.tagName === "INPUT" && /text|search/.test(ae.type)))))
+    location.href = "../../";
+});
+</script>
+</body>
+</html>
