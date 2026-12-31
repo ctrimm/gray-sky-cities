@@ -44,3 +44,24 @@ parsed once at startup, pure in-memory lookups, no network, no database
 (190 rows do not justify SQLite), all tools read-only with capped limits.
 Raw download caches (hundreds of MB) stay out of git; build scripts are
 committed for reproducibility.
+
+## 2026-12-31: Overall chart sorted across tiers, tier tagged per row
+
+The by-tier chart hides cross-tier comparisons (Yuma mid-size is least gray
+overall; Hilo small is grayest). Decision: add an all-190 chart sorted
+least-to-most total_gray overall with [S]/[M]/[L] tags and overall rank,
+same colors/footnote as the five-bucket chart. Consolidated-government
+place names are shortened in chart labels only; CSVs keep Census names.
+
+## 2026-12-31: GitHub Pages from main:/docs, no Actions
+
+Site is a single self-contained docs/index.html (inline CSS/JS, embedded
+JSON generated from the bundled CSVs by scripts/build_site.py, chart PNGs
+copied into docs/). Pages deploys from the main branch /docs folder rather
+than GitHub Actions, keeping Actions spend at zero. Privacy: Pages sites
+are publicly accessible even when the repo is private (absent Enterprise
+access controls), and private-repo Pages may require a paid plan. Cory
+approved a public site on 2026-12-31 and authorized flipping the repo to
+public only if private-repo Pages is blocked by plan. Tree was checked
+before any flip: NOAA/Census data and our code only, no secrets, no raw
+caches, no personal data.
