@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port Arthur, TX in 2032 and 2052: gray-sky forecast (169 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Port Arthur, TX averaged 154 total gray days a year in 1991-2020. TimesFM extrapolates a median of 169 in 2032 (80% PI 124-211) and 165 in 2052 (80% PI 108-228).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/port-arthur-tx/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/port-arthur-tx/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Small city · pop. 55,804 · station PORT ARTHUR, TX · coverage 98%</p>
+<h1>Port Arthur, TX</h1>
+<p class="subhead">Port Arthur, TX averaged 154 total gray days a year in 1991-2020. TimesFM extrapolates a median of 169 in 2032 (80% PI 124-211) and 165 in 2052 (80% PI 108-228).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">154</div>
+<div class="muted small">total gray days/yr · rank #78 of 190<br>
+year-to-year SD 31 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">169</div>
+<div class="muted small">80% PI 124-211 · shift +14 d<br>
+P(grayer than average) 66% · rank #98</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">165</div>
+<div class="muted small">80% PI 108-228 · shift +11 d<br>
+P(grayer than average) 60% · rank #101</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 31 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>0</td><td>0 (+0)</td><td>0 (+0)</td></tr><tr><td class="city">Rain</td><td>108</td><td>127 (+18)</td><td>126 (+18)</td></tr><tr><td class="city">Dry overcast</td><td>46</td><td>42 (-4)</td><td>39 (-7)</td></tr><tr><td class="city">Partly cloudy</td><td>77</td><td>78 (+1)</td><td>76 (-0)</td></tr><tr><td class="city">Blue/clear</td><td>134</td><td>118 (-16)</td><td>124 (-10)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=port-arthur-tx">Compare Port Arthur in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../sioux-falls-sd/">&larr; Less gray in 2032: Sioux Falls, SD (168)</a></span><span><a href="../roanoke-va/">Grayer in 2032: Roanoke, VA (169) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"port-arthur-tx","city":"Port Arthur","state":"TX","obs":{"total":154.2,"rank":78,"sd":31.4,"b":[0.0,108.3,45.9,76.6,134.2]},"f2032":{"q":[123.8,146.1,168.6,189.2,210.9],"b":[0.0,126.8,41.8,77.9,118.5],"p_grayer":0.66,"rank":98},"f2052":{"q":[107.9,136.8,165.1,196.3,228.3],"b":[0.0,126.1,39.0,76.1,123.8],"p_grayer":0.596,"rank":101}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

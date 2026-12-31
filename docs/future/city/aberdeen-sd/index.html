@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aberdeen, SD in 2032 and 2052: gray-sky forecast (138 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Aberdeen, SD averaged 149 total gray days a year in 1991-2020. TimesFM extrapolates a median of 138 in 2032 (80% PI 102-184) and 137 in 2052 (80% PI 96-198).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/aberdeen-sd/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/aberdeen-sd/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Small city · pop. 27,961 · station ABERDEEN, SD · coverage 97%</p>
+<h1>Aberdeen, SD</h1>
+<p class="subhead">Aberdeen, SD averaged 149 total gray days a year in 1991-2020. TimesFM extrapolates a median of 138 in 2032 (80% PI 102-184) and 137 in 2052 (80% PI 96-198).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">149</div>
+<div class="muted small">total gray days/yr · rank #65 of 190<br>
+year-to-year SD 29 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">138</div>
+<div class="muted small">80% PI 102-184 · shift -11 d<br>
+P(grayer than average) 38% · rank #50</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">137</div>
+<div class="muted small">80% PI 96-198 · shift -12 d<br>
+P(grayer than average) 40% · rank #54</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 29 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>34</td><td>32 (-2)</td><td>32 (-2)</td></tr><tr><td class="city">Rain</td><td>69</td><td>68 (-1)</td><td>70 (+1)</td></tr><tr><td class="city">Dry overcast</td><td>46</td><td>38 (-8)</td><td>35 (-11)</td></tr><tr><td class="city">Partly cloudy</td><td>54</td><td>52 (-2)</td><td>49 (-5)</td></tr><tr><td class="city">Blue/clear</td><td>162</td><td>175 (+13)</td><td>179 (+17)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=aberdeen-sd">Compare Aberdeen in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../fort-smith-ar/">&larr; Less gray in 2032: Fort Smith, AR (137)</a></span><span><a href="../norfolk-ne/">Grayer in 2032: Norfolk, NE (140) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"aberdeen-sd","city":"Aberdeen","state":"SD","obs":{"total":149.2,"rank":65,"sd":28.8,"b":[34.4,69.0,45.8,53.8,162.1]},"f2032":{"q":[101.6,118.6,138.0,160.9,184.5],"b":[32.1,68.3,37.6,51.9,175.1],"p_grayer":0.378,"rank":50},"f2052":{"q":[96.0,114.5,136.7,166.4,197.7],"b":[32.1,69.9,34.6,48.9,179.4],"p_grayer":0.395,"rank":54}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

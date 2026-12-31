@@ -120,3 +120,35 @@ Decisions:
   on hit-target size, fixed by enlarging hit circles), zero console
   errors, screenshots at desktop and mobile including Pittsburgh page
   and replay mid-play.
+
+- Forecast Atlas /future/ (2026-12-31): Cory asked for a futuristic version
+  with Neon (Antigravity CLI on the Mac Studio, gemini-4-neon-high; Gemini
+  pool 96% weekly remaining) reviewing/creating the design and Google
+  TimesFM forecasting 2032/2052. Neon ran in the Studio GUI session via a
+  LaunchAgent (booted out and plist deleted after), reviewed the repo clone,
+  and produced NEON_REVIEW.md ("Noctilucent Atlas": dark twilight
+  observatory, epistemic honesty plaque, uncertainty halos, horizon
+  refocus cyan 2032 -> violet 2052). Implemented faithfully: hero plaque +
+  uncertainty-first telemetry, animated map scrubber 1991-2052 with halos
+  and regime fold, Shifting Skies dumbbells with null-crossing muting,
+  explorer table with whiskers, compare trajectories, 190 future city pages
+  with fan chart, bucket shift, seasonal ribbon. Deviations: overall
+  190-bar chart replaced by explorer table per Neon; quick-jump search
+  modal and roving tabindex skipped; seasonal strip is percentage points.
+- Forecasting: TimesFM 2.5 200M PyTorch (google/timesfm-2.5-200m-pytorch,
+  timesfm package 3.0.2) run on the Mac Studio CPU at nice priority
+  alongside training arms (sandbox HF download stalled through the egress
+  proxy). Yearly bucket + total-gray series (30 pts) and monthly total-gray
+  (360 pts) per city, horizon 2021-2052, quantile outputs; bucket
+  composition anchored to total-gray median, renormalized to 365; monthly
+  model annual sums cross-check yearly medians within a few days.
+  Honesty: labeled everywhere as statistical extrapolation, not a climate
+  model. Headline result is uncertainty: median 80% interval width 69 d
+  (2032) / 86 d (2052), 0/190 cities clear their historical average.
+  Pittsburgh 2032 median 242 (80% PI 221-263), 2052 242 (219-264) vs 240
+  observed. Grayest 2052: Hilo 292; least gray: Yuma 41.
+- MCP get_city detail=True now includes forecast_2032_2052 (quantiles,
+  shift, P(grayer), rank, bucket medians, caveat). 14 tests pass.
+  Screenshot/user-tested desktop 1280x900 + mobile 390x844: horizon
+  toggle, play/scrub across 2020 fold, metric modes, search, city pages;
+  zero console errors, no mobile overflow after fixes.

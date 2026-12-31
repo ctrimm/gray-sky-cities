@@ -360,6 +360,9 @@ td.worst{background:#fdecec;font-weight:700}
 <body>
 <main>
 <h1>Gray-sky cities</h1>
+<p><a href="future/"><strong>New: Forecast Atlas</strong> - TimesFM extrapolation of
+these records to 2032 and 2052, with uncertainty intervals (statistical
+extrapolation, not a climate model).</a></p>
 <p class="lede">190 U.S. cities ranked from least to most gray, where every day of the year
 lands in exactly one of five buckets: <strong>snow, rain, dry overcast, partly cloudy,
 or blue/clear</strong>. The buckets sum to 365. Total gray is snow + rain + dry overcast.</p>

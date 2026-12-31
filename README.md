@@ -8,7 +8,23 @@ Seattle" or "mid-size cities with lots of blue sky and almost no snow" with
 fast in-memory lookups. No network, no database, no server left running:
 stdio transport, read-only tools, bundled CSVs.
 
-Website: https://ctrimm.github.io/gray-sky-cities/ (US map colored by
+Website: https://ctrimm.github.io/gray-sky-cities/ plus the Forecast Atlas
+at https://ctrimm.github.io/gray-sky-cities/future/ - a dark-mode
+"Noctilucent Atlas" (design by Neon via Antigravity CLI, see
+[NEON_REVIEW.md](NEON_REVIEW.md)) extrapolating every city to 2032 and 2052
+with Google's TimesFM 2.5 200M time-series model
+(`scripts/forecast_timesfm.py`, data in
+`src/gray_sky_mcp/data/forecast.json`). Animated 1991-2052 map scrubber with
+uncertainty halos, Shifting Skies gainers/losers with 80% intervals, compare
+trajectories, and a forecast page per city
+(e.g. https://ctrimm.github.io/gray-sky-cities/future/city/pittsburgh-pa/).
+These are statistical extrapolations of 1991-2020 station records, NOT
+physical climate projections: no emissions scenarios, no physics, and the
+intervals are wide (median 80% width 69 days in 2032, 86 in 2052; zero of
+190 cities have an 80% interval clearing their historical average). MCP
+`get_city` with `detail=true` includes the 2032/2052 forecast summary.
+
+The observed site: https://ctrimm.github.io/gray-sky-cities/ (US map colored by
 total gray, interactive Recharts overall and by-tier charts, a compare
 tool for up to four cities with shareable URLs, and a page per city
 (e.g. https://ctrimm.github.io/gray-sky-cities/city/pittsburgh-pa/) with

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newark, NJ in 2032 and 2052: gray-sky forecast (211 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Newark, NJ averaged 204 total gray days a year in 1991-2020. TimesFM extrapolates a median of 211 in 2032 (80% PI 186-233) and 210 in 2052 (80% PI 182-236).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/newark-nj/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/newark-nj/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Mid city · pop. 323,808 · station NEWARK, NJ · coverage 99%</p>
+<h1>Newark, NJ</h1>
+<p class="subhead">Newark, NJ averaged 204 total gray days a year in 1991-2020. TimesFM extrapolates a median of 211 in 2032 (80% PI 186-233) and 210 in 2052 (80% PI 182-236).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">204</div>
+<div class="muted small">total gray days/yr · rank #158 of 190<br>
+year-to-year SD 14 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">211</div>
+<div class="muted small">80% PI 186-233 · shift +7 d<br>
+P(grayer than average) 65% · rank #163</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">210</div>
+<div class="muted small">80% PI 182-236 · shift +6 d<br>
+P(grayer than average) 61% · rank #164</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 14 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>14</td><td>14 (-1)</td><td>14 (-1)</td></tr><tr><td class="city">Rain</td><td>109</td><td>112 (+3)</td><td>110 (+1)</td></tr><tr><td class="city">Dry overcast</td><td>80</td><td>86 (+6)</td><td>86 (+6)</td></tr><tr><td class="city">Partly cloudy</td><td>112</td><td>116 (+3)</td><td>120 (+8)</td></tr><tr><td class="city">Blue/clear</td><td>49</td><td>38 (-11)</td><td>35 (-14)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=newark-nj">Compare Newark in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../indianapolis-in/">&larr; Less gray in 2032: Indianapolis, IN (210)</a></span><span><a href="../olympia-wa/">Grayer in 2032: Olympia, WA (211) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"newark-nj","city":"Newark","state":"NJ","obs":{"total":203.8,"rank":158,"sd":14.4,"b":[14.5,109.1,80.2,112.4,48.8]},"f2032":{"q":[186.4,198.7,211.1,222.3,233.0],"b":[13.5,111.7,85.8,115.7,38.2],"p_grayer":0.647,"rank":163},"f2052":{"q":[182.3,196.2,209.8,223.0,236.0],"b":[13.6,109.9,86.3,120.2,35.0],"p_grayer":0.61,"rank":164}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casper, WY in 2032 and 2052: gray-sky forecast (106 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Casper, WY averaged 116 total gray days a year in 1991-2020. TimesFM extrapolates a median of 106 in 2032 (80% PI 66-155) and 101 in 2052 (80% PI 58-162).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/casper-wy/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/casper-wy/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Small city · pop. 58,771 · station CASPER, WY · coverage 99%</p>
+<h1>Casper, WY</h1>
+<p class="subhead">Casper, WY averaged 116 total gray days a year in 1991-2020. TimesFM extrapolates a median of 106 in 2032 (80% PI 66-155) and 101 in 2052 (80% PI 58-162).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">116</div>
+<div class="muted small">total gray days/yr · rank #28 of 190<br>
+year-to-year SD 30 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">106</div>
+<div class="muted small">80% PI 66-155 · shift -9 d<br>
+P(grayer than average) 40% · rank #25</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">101</div>
+<div class="muted small">80% PI 58-162 · shift -15 d<br>
+P(grayer than average) 37% · rank #24</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 30 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>44</td><td>48 (+4)</td><td>46 (+2)</td></tr><tr><td class="city">Rain</td><td>51</td><td>51 (-0)</td><td>49 (-2)</td></tr><tr><td class="city">Dry overcast</td><td>21</td><td>8 (-13)</td><td>6 (-15)</td></tr><tr><td class="city">Partly cloudy</td><td>47</td><td>33 (-14)</td><td>32 (-15)</td></tr><tr><td class="city">Blue/clear</td><td>202</td><td>225 (+23)</td><td>232 (+29)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=casper-wy">Compare Casper in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../yakima-wa/">&larr; Less gray in 2032: Yakima, WA (101)</a></span><span><a href="../fresno-ca/">Grayer in 2032: Fresno, CA (108) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"casper-wy","city":"Casper","state":"WY","obs":{"total":115.7,"rank":28,"sd":30.1,"b":[44.0,51.0,20.7,47.3,202.1]},"f2032":{"q":[65.5,84.6,106.3,130.4,155.0],"b":[48.0,50.9,7.5,33.4,225.3],"p_grayer":0.402,"rank":25},"f2052":{"q":[57.7,78.2,101.1,130.1,161.6],"b":[46.2,48.9,6.0,32.4,231.5],"p_grayer":0.374,"rank":24}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

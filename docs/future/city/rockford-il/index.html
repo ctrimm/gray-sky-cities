@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rockford, IL in 2032 and 2052: gray-sky forecast (216 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Rockford, IL averaged 212 total gray days a year in 1991-2020. TimesFM extrapolates a median of 216 in 2032 (80% PI 188-243) and 213 in 2052 (80% PI 185-243).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/rockford-il/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/rockford-il/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Mid city · pop. 147,384 · station ROCKFORD, IL · coverage 98%</p>
+<h1>Rockford, IL</h1>
+<p class="subhead">Rockford, IL averaged 212 total gray days a year in 1991-2020. TimesFM extrapolates a median of 216 in 2032 (80% PI 188-243) and 213 in 2052 (80% PI 185-243).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">212</div>
+<div class="muted small">total gray days/yr · rank #169 of 190<br>
+year-to-year SD 17 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">216</div>
+<div class="muted small">80% PI 188-243 · shift +3 d<br>
+P(grayer than average) 56% · rank #169</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">213</div>
+<div class="muted small">80% PI 185-243 · shift +1 d<br>
+P(grayer than average) 51% · rank #168</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 17 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>28</td><td>28 (+0)</td><td>26 (-1)</td></tr><tr><td class="city">Rain</td><td>98</td><td>98 (+0)</td><td>97 (-0)</td></tr><tr><td class="city">Dry overcast</td><td>87</td><td>90 (+3)</td><td>89 (+2)</td></tr><tr><td class="city">Partly cloudy</td><td>85</td><td>87 (+2)</td><td>88 (+3)</td></tr><tr><td class="city">Blue/clear</td><td>68</td><td>62 (-6)</td><td>64 (-4)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=rockford-il">Compare Rockford in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../knoxville-tn/">&larr; Less gray in 2032: Knoxville, TN (214)</a></span><span><a href="../washington-d.c/">Grayer in 2032: Washington, D.C (216) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"rockford-il","city":"Rockford","state":"IL","obs":{"total":212.5,"rank":169,"sd":16.7,"b":[27.5,97.8,87.2,84.9,67.7]},"f2032":{"q":[188.3,201.4,215.6,229.6,242.7],"b":[27.8,97.9,89.9,87.4,62.0],"p_grayer":0.555,"rank":169},"f2052":{"q":[184.8,198.6,213.3,228.2,242.7],"b":[26.5,97.4,89.4,87.8,63.9],"p_grayer":0.514,"rank":168}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

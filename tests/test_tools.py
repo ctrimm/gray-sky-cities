@@ -112,3 +112,14 @@ def test_get_city_detail_seasonal():
     jan_gray = jan["snow_days"] + jan["rain_days"] + jan["dry_overcast_days"]
     sep_gray = sep["snow_days"] + sep["rain_days"] + sep["dry_overcast_days"]
     assert jan_gray > sep_gray + 5
+
+
+def test_get_city_detail_includes_forecast():
+    from gray_sky_mcp.data import get_dataset
+    rec = get_dataset().get_city("Pittsburgh", "PA", detail=True)
+    fc = rec["forecast_2032_2052"]
+    assert "TimesFM" in fc["model"]
+    for label in ("2032", "2052"):
+        q = fc[label]["total_gray_quantiles_p10_p25_p50_p75_p90"]
+        assert len(q) == 5 and q == sorted(q)
+        assert abs(sum(fc[label]["bucket_median_days"].values()) - 365) < 1.0

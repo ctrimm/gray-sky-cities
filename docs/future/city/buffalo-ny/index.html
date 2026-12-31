@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buffalo, NY in 2032 and 2052: gray-sky forecast (233 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Buffalo, NY averaged 235 total gray days a year in 1991-2020. TimesFM extrapolates a median of 233 in 2032 (80% PI 201-263) and 234 in 2052 (80% PI 199-268).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/buffalo-ny/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/buffalo-ny/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Mid city · pop. 274,613 · station BUFFALO, NY · coverage 99%</p>
+<h1>Buffalo, NY</h1>
+<p class="subhead">Buffalo, NY averaged 235 total gray days a year in 1991-2020. TimesFM extrapolates a median of 233 in 2032 (80% PI 201-263) and 234 in 2052 (80% PI 199-268).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">235</div>
+<div class="muted small">total gray days/yr · rank #181 of 190<br>
+year-to-year SD 19 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">233</div>
+<div class="muted small">80% PI 201-263 · shift -2 d<br>
+P(grayer than average) 46% · rank #178</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">234</div>
+<div class="muted small">80% PI 199-268 · shift -1 d<br>
+P(grayer than average) 49% · rank #179</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 19 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>59</td><td>57 (-3)</td><td>56 (-4)</td></tr><tr><td class="city">Rain</td><td>113</td><td>113 (+1)</td><td>111 (-1)</td></tr><tr><td class="city">Dry overcast</td><td>63</td><td>63 (+0)</td><td>67 (+4)</td></tr><tr><td class="city">Partly cloudy</td><td>87</td><td>96 (+9)</td><td>95 (+8)</td></tr><tr><td class="city">Blue/clear</td><td>43</td><td>36 (-7)</td><td>36 (-7)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=buffalo-ny">Compare Buffalo in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../columbus-oh/">&larr; Less gray in 2032: Columbus, OH (230)</a></span><span><a href="../detroit-mi/">Grayer in 2032: Detroit, MI (238) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"buffalo-ny","city":"Buffalo","state":"NY","obs":{"total":235.0,"rank":181,"sd":19.2,"b":[59.4,112.8,62.8,86.8,43.1]},"f2032":{"q":[201.3,216.8,232.8,248.6,263.2],"b":[56.6,113.4,62.8,95.7,36.5],"p_grayer":0.465,"rank":178},"f2052":{"q":[198.8,216.5,234.3,251.3,267.7],"b":[55.7,111.4,67.1,94.6,36.1],"p_grayer":0.49,"rank":179}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

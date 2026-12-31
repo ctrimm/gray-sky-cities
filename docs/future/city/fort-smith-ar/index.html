@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fort Smith, AR in 2032 and 2052: gray-sky forecast (137 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Fort Smith, AR averaged 139 total gray days a year in 1991-2020. TimesFM extrapolates a median of 137 in 2032 (80% PI 106-182) and 129 in 2052 (80% PI 92-189).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/fort-smith-ar/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/fort-smith-ar/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Small city · pop. 90,855 · station FORT SMITH, AR · coverage 97%</p>
+<h1>Fort Smith, AR</h1>
+<p class="subhead">Fort Smith, AR averaged 139 total gray days a year in 1991-2020. TimesFM extrapolates a median of 137 in 2032 (80% PI 106-182) and 129 in 2052 (80% PI 92-189).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">139</div>
+<div class="muted small">total gray days/yr · rank #48 of 190<br>
+year-to-year SD 29 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">137</div>
+<div class="muted small">80% PI 106-182 · shift -2 d<br>
+P(grayer than average) 48% · rank #49</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">129</div>
+<div class="muted small">80% PI 92-189 · shift -10 d<br>
+P(grayer than average) 41% · rank #46</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 29 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>1</td><td>1 (-1)</td><td>1 (-1)</td></tr><tr><td class="city">Rain</td><td>99</td><td>104 (+5)</td><td>101 (+1)</td></tr><tr><td class="city">Dry overcast</td><td>38</td><td>32 (-6)</td><td>28 (-10)</td></tr><tr><td class="city">Partly cloudy</td><td>48</td><td>48 (-1)</td><td>48 (+0)</td></tr><tr><td class="city">Blue/clear</td><td>178</td><td>180 (+2)</td><td>187 (+9)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=fort-smith-ar">Compare Fort Smith in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../macon-bibb-county-ga/">&larr; Less gray in 2032: Macon-Bibb County, GA (136)</a></span><span><a href="../aberdeen-sd/">Grayer in 2032: Aberdeen, SD (138) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"fort-smith-ar","city":"Fort Smith","state":"AR","obs":{"total":138.7,"rank":48,"sd":29.2,"b":[1.4,99.4,37.9,48.1,178.1]},"f2032":{"q":[106.5,119.9,137.0,157.6,182.0],"b":[0.8,104.0,32.3,47.5,180.5],"p_grayer":0.479,"rank":49},"f2052":{"q":[92.3,109.1,129.2,156.6,189.0],"b":[0.7,100.6,27.9,48.4,187.4],"p_grayer":0.413,"rank":46}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

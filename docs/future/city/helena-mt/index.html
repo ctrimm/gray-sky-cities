@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helena, MT in 2032 and 2052: gray-sky forecast (125 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Helena, MT averaged 137 total gray days a year in 1991-2020. TimesFM extrapolates a median of 125 in 2032 (80% PI 93-171) and 117 in 2052 (80% PI 86-173).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/helena-mt/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/helena-mt/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Small city · pop. 35,138 · station HELENA, MT · coverage 94%</p>
+<h1>Helena, MT</h1>
+<p class="subhead">Helena, MT averaged 137 total gray days a year in 1991-2020. TimesFM extrapolates a median of 125 in 2032 (80% PI 93-171) and 117 in 2052 (80% PI 86-173).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">137</div>
+<div class="muted small">total gray days/yr · rank #43 of 190<br>
+year-to-year SD 32 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">125</div>
+<div class="muted small">80% PI 93-171 · shift -11 d<br>
+P(grayer than average) 37% · rank #39</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">117</div>
+<div class="muted small">80% PI 86-173 · shift -19 d<br>
+P(grayer than average) 31% · rank #36</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 32 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>21</td><td>28 (+7)</td><td>20 (-1)</td></tr><tr><td class="city">Rain</td><td>72</td><td>62 (-10)</td><td>69 (-4)</td></tr><tr><td class="city">Dry overcast</td><td>43</td><td>35 (-8)</td><td>29 (-14)</td></tr><tr><td class="city">Partly cloudy</td><td>73</td><td>66 (-6)</td><td>67 (-6)</td></tr><tr><td class="city">Blue/clear</td><td>156</td><td>174 (+18)</td><td>180 (+25)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=helena-mt">Compare Helena in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../grand-island-ne/">&larr; Less gray in 2032: Grand Island, NE (123)</a></span><span><a href="../colorado-springs-co/">Grayer in 2032: Colorado Springs, CO (126) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"helena-mt","city":"Helena","state":"MT","obs":{"total":136.6,"rank":43,"sd":32.2,"b":[21.1,72.4,43.1,72.7,155.7]},"f2032":{"q":[92.8,106.8,125.2,146.6,171.2],"b":[28.3,62.1,34.8,66.3,173.5],"p_grayer":0.367,"rank":39},"f2052":{"q":[85.9,99.9,117.4,142.6,172.7],"b":[19.7,68.9,28.8,67.2,180.4],"p_grayer":0.31,"rank":36}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

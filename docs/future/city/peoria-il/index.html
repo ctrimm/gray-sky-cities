@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peoria, IL in 2032 and 2052: gray-sky forecast (157 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Peoria, IL averaged 162 total gray days a year in 1991-2020. TimesFM extrapolates a median of 157 in 2032 (80% PI 123-195) and 155 in 2052 (80% PI 115-209).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/peoria-il/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/peoria-il/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Mid city · pop. 110,920 · station PEORIA, IL · coverage 98%</p>
+<h1>Peoria, IL</h1>
+<p class="subhead">Peoria, IL averaged 162 total gray days a year in 1991-2020. TimesFM extrapolates a median of 157 in 2032 (80% PI 123-195) and 155 in 2052 (80% PI 115-209).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">162</div>
+<div class="muted small">total gray days/yr · rank #91 of 190<br>
+year-to-year SD 27 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">157</div>
+<div class="muted small">80% PI 123-195 · shift -5 d<br>
+P(grayer than average) 43% · rank #83</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">155</div>
+<div class="muted small">80% PI 115-209 · shift -7 d<br>
+P(grayer than average) 43% · rank #85</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 27 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>20</td><td>21 (+1)</td><td>20 (+0)</td></tr><tr><td class="city">Rain</td><td>99</td><td>102 (+3)</td><td>101 (+2)</td></tr><tr><td class="city">Dry overcast</td><td>44</td><td>34 (-10)</td><td>34 (-10)</td></tr><tr><td class="city">Partly cloudy</td><td>50</td><td>44 (-6)</td><td>44 (-6)</td></tr><tr><td class="city">Blue/clear</td><td>152</td><td>164 (+11)</td><td>166 (+14)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=peoria-il">Compare Peoria in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../fargo-nd/">&larr; Less gray in 2032: Fargo, ND (157)</a></span><span><a href="../bridgeport-ct/">Grayer in 2032: Bridgeport, CT (158) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"peoria-il","city":"Peoria","state":"IL","obs":{"total":162.3,"rank":91,"sd":26.9,"b":[19.6,99.1,43.6,50.3,152.4]},"f2032":{"q":[122.9,140.2,157.1,175.6,195.4],"b":[20.9,102.2,34.0,44.2,163.7],"p_grayer":0.43,"rank":83},"f2052":{"q":[114.6,135.5,155.0,180.6,209.4],"b":[19.9,101.1,34.0,43.8,166.2],"p_grayer":0.429,"rank":85}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>

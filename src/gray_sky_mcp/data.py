@@ -76,6 +76,7 @@ class Dataset:
         keys = sorted(set(self.ccd_by_key) | set(self.five_by_key))
         self.keys = keys
         self._monthly_yearly: dict[str, Any] | None = None
+        self._forecast: dict[str, Any] | None = None
 
     @property
     def monthly_yearly(self) -> dict[str, Any]:
@@ -84,6 +85,48 @@ class Dataset:
                 "data", "monthly-yearly.json").read_text(encoding="utf-8")
             self._monthly_yearly = json.loads(text)
         return self._monthly_yearly
+
+    @property
+    def forecast(self) -> dict[str, Any]:
+        if self._forecast is None:
+            text = resources.files("gray_sky_mcp").joinpath(
+                "data", "forecast.json").read_text(encoding="utf-8")
+            self._forecast = json.loads(text)
+        return self._forecast
+
+    def _forecast_record(self, base: dict[str, Any]) -> dict[str, Any]:
+        """2032/2052 TimesFM extrapolation summary for one city.
+
+        Statistical extrapolation of 1991-2020 station records, not a
+        physical climate projection; intervals are the honest answer.
+        """
+        import re
+        city = str(base.get("city", ""))
+        state = str(base.get("state", ""))
+        slug = re.sub(r"[^a-z0-9]+", "-", city.lower()).strip("-") + "-" + (
+            "dc" if state == "D.C." else state.lower())
+        c = self.forecast.get("cities", {}).get(slug)
+        if not c:
+            return {"error": "no forecast data for this city"}
+        buckets = ["snow_days", "rain_days", "dry_overcast_days",
+                   "partly_cloudy_days", "blue_clear_days"]
+        out: dict[str, Any] = {
+            "model": self.forecast.get("model"),
+            "caveat": "Statistical extrapolation, not a climate model. "
+                      "80% intervals crossing the 1991-2020 average mean "
+                      "no statistically distinct shift.",
+            "observed_total_gray_days": c["obs"]["total"],
+        }
+        for label in ("2032", "2052"):
+            f = c[f"f{label}"]
+            out[label] = {
+                "total_gray_quantiles_p10_p25_p50_p75_p90": f["q"],
+                "median_shift_days": round(f["q"][2] - c["obs"]["total"], 1),
+                "p_grayer_than_1991_2020_average": f["p_grayer"],
+                "rank_least_gray_of_190": f["rank"],
+                "bucket_median_days": dict(zip(buckets, f["b"])),
+            }
+        return out
 
     # -- row shaping -----------------------------------------------------
     def city_record(self, key: tuple[str, str], detail: bool = False) -> dict[str, Any]:
@@ -129,6 +172,7 @@ class Dataset:
             }
         if detail:
             record["seasonal"] = self._seasonal(base)
+            record["forecast_2032_2052"] = self._forecast_record(base)
         return record
 
     def _seasonal(self, base: dict[str, Any]) -> dict[str, Any]:

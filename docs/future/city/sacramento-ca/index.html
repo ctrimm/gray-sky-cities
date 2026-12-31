@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacramento, CA in 2032 and 2052: gray-sky forecast (63 gray days, TimesFM extrapolation)</title>
+<meta name="description" content="Sacramento, CA averaged 79 total gray days a year in 1991-2020. TimesFM extrapolates a median of 63 in 2032 (80% PI 25-106) and 61 in 2052 (80% PI 7-115).">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/sacramento-ca/">
+<link rel="stylesheet" href="../../future.css">
+</head>
+<body>
+<header class="topbar">
+<span class="brand">Gray-Sky Cities</span>
+<nav aria-label="Realm">
+<a class="realm" href="../../../">Observed 1991-2020</a>
+<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
+</nav>
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
+<main>
+<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
+<a href="../../../city/sacramento-ca/">View 1991-2020 observed page</a></p>
+<p class="eyebrow">Large city · pop. 536,449 · station SACRAMENTO, CA · coverage 98%</p>
+<h1>Sacramento, CA</h1>
+<p class="subhead">Sacramento, CA averaged 79 total gray days a year in 1991-2020. TimesFM extrapolates a median of 63 in 2032 (80% PI 25-106) and 61 in 2052 (80% PI 7-115).</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">79</div>
+<div class="muted small">total gray days/yr · rank #7 of 190<br>
+year-to-year SD 25 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">63</div>
+<div class="muted small">80% PI 25-106 · shift -16 d<br>
+P(grayer than average) 31% · rank #6</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">61</div>
+<div class="muted small">80% PI 7-115 · shift -18 d<br>
+P(grayer than average) 33% · rank #6</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 25 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h2>Trajectory 1991-2052</h2>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h2>Five-bucket composition shift</h2>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
+left. White whiskers mark the 80% interval for total gray; the dashed line is
+the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>0</td><td>0 (+0)</td><td>0 (+0)</td></tr><tr><td class="city">Rain</td><td>57</td><td>52 (-5)</td><td>51 (-6)</td></tr><tr><td class="city">Dry overcast</td><td>23</td><td>11 (-12)</td><td>10 (-12)</td></tr><tr><td class="city">Partly cloudy</td><td>35</td><td>24 (-12)</td><td>23 (-12)</td></tr><tr><td class="city">Blue/clear</td><td>250</td><td>278 (+28)</td><td>281 (+30)</td></tr></tbody></table></div>
+
+<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
+<p>Gray share of days by month: observed curve versus extrapolated median with
+80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+
+<p style="margin-top:28px"><a href="../../?compare=sacramento-ca">Compare Sacramento in the Forecast Atlas</a></p>
+<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
+<span><a href="../roswell-nm/">&larr; Less gray in 2032: Roswell, NM (56)</a></span><span><a href="../stockton-ca/">Grayer in 2032: Stockton, CA (65) &rarr;</a></span>
+</nav>
+<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
+a physical climate model). Intervals crossing the historical average indicate
+no statistically distinct shift.</footer>
+</main>
+<script src="../../../vendor/prop-types.min.js"></script>
+<script src="../../../vendor/react.production.min.js"></script>
+<script src="../../../vendor/react-dom.production.min.js"></script>
+<script src="../../../vendor/Recharts.js"></script>
+<script>window.CITY_FC={"slug":"sacramento-ca","city":"Sacramento","state":"CA","obs":{"total":79.4,"rank":7,"sd":24.8,"b":[0.0,56.8,22.6,35.1,250.5]},"f2032":{"q":[25.1,43.7,63.0,84.3,105.9],"b":[0.0,52.0,11.0,23.6,278.4],"p_grayer":0.308,"rank":6},"f2052":{"q":[7.3,34.1,61.3,88.4,115.1],"b":[0.0,51.1,10.2,23.0,280.7],"p_grayer":0.333,"rank":6}};</script>
+<script src="../../future-city.js"></script>
+</body>
+</html>
