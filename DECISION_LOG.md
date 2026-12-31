@@ -1,0 +1,46 @@
+# Decision log
+
+## 2026-12-31: Two ledgers plus a five-bucket classification, not one forced sum
+
+Blue/partly/overcast partition days by sky cover; rain and snow overlap
+those categories. Adding all five double-counts and exceeds 365, and NOAA
+CCD notes warn precipitation-day frequency is not cloudy-day frequency.
+Decision: ship both accountings. CCD two-ledger (official published sky
+means plus GHCN rain/snow overlay) and a constructed five-bucket daily
+classification with priority snow > rain > dry overcast > partly > blue
+that sums to 365. Ranking metric for five-bucket is total_gray
+(snow + rain + dry overcast) so rainy/snowy cities do not look less gray
+merely because wet days left the overcast bucket.
+
+## 2026-12-31: Universe is CCD-station cities, not every U.S. city
+
+No official sky-cover day count exists for every incorporated place.
+Official station observations cover the 190-city CCD universe after
+exclusions (non-city stations, multi-city stations, duplicates, places
+under 25,000, Puerto Rico/Pacific). Gridded reanalysis for every place was
+rejected for the headline ranking: modeled grid cells are not exact city
+observations.
+
+## 2026-12-31: Tier cutoffs stated, city-proper population
+
+Small 25,000-99,999, mid 100,000-499,999, large 500,000+, Census Vintage
+2025 July 1, 2025 incorporated-place estimates (Hilo/Kahului CDPs from 2020
+Census). No universal official definition exists; metro population was
+rejected because station-to-city mapping is city-level, at the cost of
+known oddities (Long Beach mid-size).
+
+## 2026-12-31: Periods differ by ledger, on purpose
+
+CCD sky means are over each station's own period of record through 2023
+(published table; cloud_record_years shipped per city). Rain/snow and the
+five-bucket classification use a common 1991-2020 window, February 29
+excluded, scaled to 365 days by valid-day coverage.
+
+## 2026-12-31: MCP server is stdio-only, bundled CSV, in-memory
+
+User asked for quick efficient local lookups, no server left running.
+Decision: Python FastMCP over stdio, CSVs bundled as package data and
+parsed once at startup, pure in-memory lookups, no network, no database
+(190 rows do not justify SQLite), all tools read-only with capped limits.
+Raw download caches (hundreds of MB) stay out of git; build scripts are
+committed for reproducibility.
