@@ -1,328 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-horizon="2032">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%235b6670%27/%3E%3Crect width=%278%27 height=%2716%27 rx=%273%27 fill=%27%232f7fc4%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pueblo, CO gray-sky days: 90 gray, 243 blue per year</title>
-<meta name="description" content="Pueblo, CO averages 90 total gray days a year (22 snow, 54 rain, 15 dry overcast), with 32 partly cloudy and 243 blue/clear days. That ranks #11 of 190 cities from least to most gray, #6 among mid cities.">
+<title>Pueblo, CO gray-sky days: 90 gray, 243 blue per year; 2032/2052 extrapolation</title>
+<meta name="description" content="Pueblo, CO averages 90 total gray days a year (22 snow, 54 rain, 15 dry overcast), with 32 partly cloudy and 243 blue/clear days. That ranks #11 of 190 cities from least to most gray, #6 among mid cities. TimesFM extrapolates a median of 76 gray days in 2032 (80% PI 54-114) and 73 in 2052 (80% PI 45-125); statistical extrapolation, not a climate model.">
 <link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/pueblo-co/">
-<style>
-:root{--ink:#1a2733;--muted:#5b6670;--blue:#2f7fc4;--line:#d8e2ea;--bg:#f7fafc;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-main{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
-h1{font-size:2rem;line-height:1.15;margin:8px 0 10px}
-h2{font-size:1.35rem;margin:36px 0 10px}
-p{margin:8px 0}
-.lede{font-size:1.08rem;color:#33424f}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
-.caveats{border-left:4px solid #c47f2f}
-.callout{border-left:4px solid var(--blue)}
-img.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0}
-.chartbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 6px}
-.chartscroll{overflow-y:auto;max-height:78vh;border:1px solid var(--line);border-radius:10px;background:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:8px 2px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
-.mapwrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
-#usmap{width:100%;height:auto;display:block}
-#usmap .state{fill:#eef3f7;stroke:#b9c9d6;stroke-width:.7}
-#usmap .dot{stroke:#fff;stroke-width:.8;opacity:.9;cursor:pointer}
-#usmap .hit{fill:transparent;cursor:pointer}
-#usmap .dot:focus{outline:none;stroke:#1a2733;stroke-width:2;opacity:1}
-#usmap .dot:hover,#usmap .dot:focus{stroke:#1a2733;stroke-width:1.6;opacity:1}
-#maptip{position:absolute;pointer-events:none;background:#1a2733;color:#fff;border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.4;max-width:280px;display:none;z-index:5}
-.gradbar{height:12px;border-radius:6px;margin:10px 2px 4px}
-.gradlabels{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.controls input[type=search]{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;min-width:210px;flex:1 1 210px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:10px 14px;font-size:.95rem;cursor:pointer;color:var(--ink);min-height:44px}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.tablewrap{overflow:auto;max-height:75vh;background:#fff;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
-th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #edf2f6}
-thead th{position:sticky;top:0;z-index:3;background:#eef4f9;cursor:pointer;user-select:none;box-shadow:0 1px 0 var(--line)}
-thead th:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.backlink{display:inline-block;margin:4px 0 2px;font-weight:600}
-.prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
-.prevnext a{font-weight:600}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-td:nth-child(2),th:nth-child(2){position:sticky;left:0;background:#fff;z-index:2}
-thead th:nth-child(2){background:#eef4f9;z-index:4}
-tbody tr:hover td{background:#f2f8fc}
-.badge{display:inline-block;padding:1px 7px;border-radius:999px;background:#e3eef7;color:#205a86;font-size:.8rem}
-.gray{font-weight:700}
-.muted{color:var(--muted);font-size:.92rem}
-a{color:#205a86}
-footer{margin-top:44px;color:var(--muted);font-size:.92rem}
-.addcmp{border:1px solid var(--line);background:#fff;border-radius:999px;width:32px;height:32px;line-height:1;cursor:pointer;font-size:1rem;color:#205a86;vertical-align:middle;margin-left:6px}
-.addcmp:hover{background:#e3eef7}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#e3eef7;color:#174a6e;border-radius:999px;padding:6px 8px 6px 14px;font-weight:600}
-.chip button{border:0;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:1rem;line-height:1;color:#174a6e}
-.cmpsearch{position:relative;flex:1 1 240px}
-.cmpsearch input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
-.cmpresults{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(26,39,51,.16);z-index:10;overflow:hidden;display:none}
-.cmpresults button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;padding:11px 14px;font-size:.98rem;cursor:pointer;text-align:left;color:var(--ink)}
-.cmpresults button:hover{background:#f2f8fc}
-.cmptablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.cmptable th,.cmptable td{text-align:right}
-.cmptable th:first-child,.cmptable td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
-.cmptable thead th:first-child{background:#eef4f9}
-td.best{background:#e6f4ea;font-weight:700}
-td.worst{background:#fdecec;font-weight:700}
-.citylink{cursor:pointer;color:#205a86;font-weight:600;text-decoration:none}
-.citylink:hover{text-decoration:underline}
-#detail{display:none}
-#detail.open{display:block}
-.detailhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
-.detailhead h2{margin:0}
-.closebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.95rem;min-height:40px}
-.statgrid{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-size:.95rem}
-.statgrid b{display:block;font-size:1.15rem}
-.heatwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.heat{display:grid;grid-template-columns:44px repeat(12,minmax(30px,1fr));gap:2px;min-width:520px;font-size:.78rem}
-.heat .hc{height:18px;border-radius:3px}
-.heat .hl{display:flex;align-items:center;color:var(--muted)}
-.heat .hm{text-align:center;color:var(--muted)}
-.replayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.replayctl input[type=range]{flex:1 1 180px;min-height:36px}
-.playbtn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer;min-height:44px;min-width:96px}
-.yearread{font-size:1.5rem;font-weight:700;min-width:74px}
-.tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(26,39,51,.14);font-size:.9rem}
-.tip b{display:block;margin-bottom:4px}
-.tip .row{display:flex;justify-content:space-between;gap:18px}
-@media (min-width:641px){
-  #tbl{table-layout:fixed}
-  #tbl th:nth-child(1){width:6%}#tbl th:nth-child(2){width:19%}
-  #tbl th:nth-child(3){width:7%}#tbl th:nth-child(4){width:11%}
-  #tbl th:nth-child(5){width:6%}#tbl th:nth-child(6){width:6%}
-  #tbl th:nth-child(7){width:10%}#tbl th:nth-child(8){width:7%}
-  #tbl th:nth-child(9){width:6%}#tbl th:nth-child(10){width:7%}
-  #tbl th:nth-child(11){width:8%}#tbl th:nth-child(12){width:7%}
-  #tbl td{overflow:hidden;text-overflow:ellipsis}
-  #tbl td:nth-child(2){overflow:visible}
-}
-@media (max-width:640px){
-  main{padding:14px 10px 48px}
-  h1{font-size:1.55rem}
-  h2{font-size:1.18rem;margin:28px 0 8px}
-  .card{padding:12px 12px}
-  .lede{font-size:1rem}
-  table{font-size:.86rem}
-  th,td{padding:7px 7px}
-  [data-key="pop"],[data-key="coverage"],[data-key="tier_rank"],[data-key="years"],
-  [data-key="tier"],[data-key="partly"],[data-key="dry"]{display:none}
-  #tbl th{white-space:normal;font-size:.78rem;line-height:1.25}
-  #tbl th,#tbl td{padding:7px 4px}
-  #tbl td:nth-child(2){white-space:normal;min-width:112px;line-height:1.3}
-  #tbl{font-size:.84rem}
-  .addcmp{width:34px;height:34px;margin-left:4px}
-  .controls input[type=search]{min-width:0}
-  .seg{flex:1 1 auto}
-  .seg button{flex:1;padding:10px 6px}
-  .chartscroll{max-height:70vh}
-}
-</style>
+<link rel="stylesheet" href="../../assets/atlas.css">
 </head>
 <body>
+<header class="topbar">
+<a class="brand" href="../../">Gray-Sky Cities</a>
+
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
 <main>
 <a class="backlink" href="../../">&larr; All 190 cities</a>
+<p class="eyebrow">Mid city · pop. 110,404 · station PUEBLO, CO · coverage 92%</p>
 <h1>Pueblo, CO</h1>
-<p class="lede">Pueblo, CO averages 90 total gray days a year (22 snow, 54 rain, 15 dry overcast), with 32 partly cloudy and 243 blue/clear days. That ranks #11 of 190 cities from least to most gray, #6 among mid cities.</p>
+<p class="subhead">Pueblo, CO averages 90 total gray days a year (22 snow, 54 rain, 15 dry overcast), with 32 partly cloudy and 243 blue/clear days. That ranks #11 of 190 cities from least to most gray, #6 among mid cities. TimesFM extrapolates a median of 76 gray days in 2032 (80% PI 54-114) and 73 in 2052 (80% PI 45-125); statistical extrapolation, not a climate model.</p>
 <p>Population 110,404 (mid tier, city-proper). Weather station: PUEBLO, CO; 92% of days 1991-2020 were classified. In the older NOAA CCD ledger Pueblo averages 107 overcast, 119 partly cloudy, and 139 clear days over a 50-year record. Seasonally, July is the grayest month (32% of days gray) and October the least gray (18%). Year to year, total gray ranged from 56 days in 2012 to 220 in 1994.</p>
-<p><a href="../../?compare=Pueblo,CO">Compare Pueblo with other cities</a> &middot;
-<a href="../../">See the full ranking, map, and table</a></p>
-<section class="card" aria-label="Seasonal detail">
+<p><a href="../../?compare=Pueblo,CO#compare">Compare Pueblo with other cities</a> ·
+<a href="#forecast">Jump to the 2032/2052 forecast</a> ·
+<a href="../../">Full ranking, map, and table</a></p>
+
+<section id="observed" aria-label="Observed seasonal detail">
+<h2>Observed 1991-2020: seasons, heatmap, replay</h2>
+<div class="card">
 <div id="detail-body"><p class="muted">Loading seasonal data...</p></div>
+</div>
 </section>
+
+<section id="forecast" aria-label="Forecast">
+<h2>Forecast: statistical extrapolation to 2032 and 2052</h2>
+<p>TimesFM extrapolation of this city's 1991-2020 station record.
+<strong>Statistical extrapolation, not a climate model</strong>: no physics,
+no emissions scenarios. Medians are shown with 80% prediction intervals;
+an interval crossing the 1991-2020 average means no statistically distinct
+shift.</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">90</div>
+<div class="muted small">total gray days/yr · rank #11 of 190<br>
+year-to-year SD 44 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">76</div>
+<div class="muted small">80% PI 54-114 · shift -14 d<br>
+P(grayer than average) 28% · rank #10</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">73</div>
+<div class="muted small">80% PI 45-125 · shift -17 d<br>
+P(grayer than average) 30% · rank #10</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 44 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h3>Trajectory 1991-2052</h3>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h3>Five-bucket composition shift</h3>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on
+the left. White whiskers mark the 80% interval for total gray; the dashed
+line is the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032 median</th><th>2052 median</th></tr></thead><tbody><tr><td class="city">Snow</td><td>22</td><td>20 (-1)</td><td>18 (-4)</td></tr><tr><td class="city">Rain</td><td>54</td><td>45 (-8)</td><td>46 (-8)</td></tr><tr><td class="city">Dry overcast</td><td>15</td><td>11 (-4)</td><td>10 (-5)</td></tr><tr><td class="city">Partly cloudy</td><td>32</td><td>24 (-8)</td><td>22 (-9)</td></tr><tr><td class="city">Blue/clear</td><td>243</td><td>265 (+22)</td><td>269 (+26)</td></tr><tr><td class="city"><strong>Total gray</strong></td><td><strong>90</strong></td><td><strong>76</strong> [54-114]</td><td><strong>73</strong> [45-125]</td></tr></tbody></table></div>
+
+<h3>Seasonal shift, <span class="horizon-year">2032</span></h3>
+<p>Gray share of days by month: observed curve versus extrapolated median
+with 80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+</section>
+
 <div class="card caveats">
-<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one bucket
-under a priority rule: snow (at least 0.1 in) first, then rain (at least 0.01 in with
-no measurable snow), then dry overcast, partly cloudy, or blue/clear by average
-daylight sky cover. Buckets sum to 365 by construction, not as an official NOAA
-count. Sky cover comes mostly from ASOS ceilometers at the airport station, which
-see clouds below about 12,000 feet, so blue days run higher than in the older
-human-observer NOAA table. Method and sources are on the
-<a href="../../">main page</a> and in the
+<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one
+bucket under a priority rule: snow (at least 0.1 in) first, then rain (at
+least 0.01 in with no measurable snow), then dry overcast, partly cloudy, or
+blue/clear by average daylight sky cover. Buckets sum to 365 by construction,
+not as an official NOAA count. Sky cover comes mostly from ASOS ceilometers
+at the airport station, which see clouds below about 12,000 feet, so blue
+days run higher than in the older human-observer NOAA table. Everything past
+2020 is TimesFM statistical extrapolation with 80% prediction intervals, not
+a climate projection. Method and sources are on the
+<a href="../../#sources">main page</a> and in the
 <a href="https://github.com/ctrimm/gray-sky-cities">repository</a>.</div>
 <nav class="prevnext" aria-label="Neighboring cities by total gray">
 <span><a href="../phoenix-az/">&larr; Less gray: Phoenix, AZ (85)</a></span><span><a href="../el-paso-tx/">Grayer: El Paso, TX (91) &rarr;</a></span>
 </nav>
-<footer>Built from NOAA and Census public data. Rankings are reproducible under the
-stated choices, not official NOAA counts.</footer>
+<footer>Built from NOAA and Census public data. Rankings are reproducible
+under the stated choices, not official NOAA counts. Forecasts are TimesFM
+statistical extrapolation, not climate projections.</footer>
 </main>
 <script src="../../vendor/prop-types.min.js"></script>
 <script src="../../vendor/react.production.min.js"></script>
 <script src="../../vendor/react-dom.production.min.js"></script>
 <script src="../../vendor/Recharts.js"></script>
 <script>
-const CITY = {"city":"Pueblo","state":"CO","tier":"mid","slug":"pueblo-co","pop":110404,"lat":38.289,"lon":-104.506,"station":"PUEBLO, CO","fb":{"overall":11,"tier_rank":6,"snow":21.5,"rain":53.6,"dry":14.9,"partly":31.8,"blue":243.1,"total":90.0,"coverage":0.9215},"ccd":{"overall":23,"tier_rank":10,"blue":139.0,"partly":119.0,"overcast":107.0,"rain":50.9,"snow":20.3,"years":50}};
-const BUCKETS = [
-  ["blue","Blue/clear","#2f7fc4"],["partly","Partly cloudy","#b9d6ea"],
-  ["dry","Dry overcast","#5b6670"],["rain","Rain","#2e8b6e"],
-  ["snow","Snow","#d9e6f2"]];
-/* ---------------- City detail ---------------- */
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-let detailRoot = null;
-(function(){
-  if(!window.React || !window.Recharts) return;
-  const e = React.createElement;
-  const R = window.Recharts;
-  const STOPS = [[0.13,[47,127,196]],[0.33,[127,179,217]],[0.51,[201,205,210]],
-                 [0.66,[122,128,138]],[0.82,[58,63,71]]];
-  function shareColor(share){
-    for(let i = 0; i < STOPS.length - 1; i++){
-      const a = STOPS[i], b = STOPS[i + 1];
-      if(share <= b[0] || i === STOPS.length - 2){
-        const t = Math.max(0, Math.min(1, (share - a[0]) / (b[0] - a[0])));
-        const rgb = a[1].map((v, j) => Math.round(v + (b[1][j] - v) * t));
-        return "rgb(" + rgb.join(",") + ")";
-      }
-    }
-  }
-  function MonthTip(props){
-    if(!props.active || !props.payload || !props.payload.length) return null;
-    const d = props.payload[0].payload;
-    return e("div", {className:"tip"}, e("b", null, d.month),
-      BUCKETS.map(b => e("div", {className:"row", key:b[0]},
-        e("span", null, b[1]), e("span", null, d[b[0]].toFixed(1) + " days"))),
-      e("div", {className:"row"}, e("span", null, e("b", null, "Gray share")),
-        e("span", null, e("b", null, Math.round(d.grayShare) + "%"))));
-  }
-  function Detail(props){
-    const r = props.city, d = props.data;
-    const [yearIdx, setYearIdx] = React.useState(29);
-    const [playing, setPlaying] = React.useState(false);
-    const [speed, setSpeed] = React.useState(1);
-    React.useEffect(() => { setYearIdx(29); setPlaying(false); }, [r.city, r.state]);
-    React.useEffect(() => {
-      if(!playing) return;
-      const id = setInterval(() =>
-        setYearIdx(i => (i + 1) % 30), 900 / speed);
-      return () => clearInterval(id);
-    }, [playing, speed]);
-    if(!d) return e("p", {className:"muted"}, "No seasonal data for this city.");
-    const monthData = d.m.map((m, i) => ({
-      month: MONTHS[i], snow: m[0], rain: m[1], dry: m[2], partly: m[3],
-      blue: m[4], grayShare: (m[0] + m[1] + m[2]) / MONTH_DAYS[i] * 100}));
-    const yearData = d.y.map((y, i) => ({
-      year: 1991 + i, snow: y[0], rain: y[1], dry: y[2], partly: y[3],
-      blue: y[4], total: y[5]}));
-    const cur = yearData[yearIdx];
-    const avg = {label: "1991-2020 avg", snow: r.fb.snow, rain: r.fb.rain,
-      dry: r.fb.dry, partly: r.fb.partly, blue: r.fb.blue, total: r.fb.total};
-    const replayData = [{...cur, label: String(cur.year)}, avg];
-    const narrow = window.innerWidth < 640;
-    const stat = (label, value) =>
-      e("span", {key: label}, e("b", null, value), label);
-    return e("div", null,
-      e("div", {className:"statgrid"},
-        stat("tier", r.tier),
-        stat("population", r.pop.toLocaleString("en-US")),
-        stat("total gray days/yr", Math.round(r.fb.total)),
-        stat("blue days/yr", Math.round(r.fb.blue)),
-        stat("overall rank (least gray = 1)", "#" + r.fb.overall + " of 190"),
-        stat("tier rank", "#" + r.fb.tier_rank),
-        stat("station", r.station),
-        stat("days classified", Math.round(r.fb.coverage * 100) + "%")),
-      e("h3", null, "Seasonal pattern: average days per month"),
-      e(R.ResponsiveContainer, {width:"100%", height: narrow ? 300 : 340},
-        e(R.ComposedChart, {data: monthData, margin:{top:8, right:8, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
-          e(R.XAxis, {dataKey:"month", tick:{fontSize:11}, interval:0}),
-          e(R.YAxis, {tick:{fontSize:11}}),
-          e(R.YAxis, {yAxisId:"share", orientation:"right", domain:[0,100],
-            tick:{fontSize:11}, tickFormatter: v => v + "%"}),
-          e(R.Tooltip, {content: e(MonthTip)}),
-          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-            stackId:"days", fill:b[2], isAnimationActive:false})),
-          e(R.Line, {yAxisId:"share", dataKey:"grayShare", name:"Gray share",
-            stroke:"#1a2733", strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
-      e("p", {className:"muted"},
-        "Stacked bars are average days in each month; the dark line is the share of the month that is gray (snow + rain + dry overcast)."),
-      e("h3", null, "Heatmap: gray days by month and year"),
-      e("div", {className:"heatwrap"}, e("div", {className:"heat"},
-        e("span", {className:"hl", key:"corner"}, ""),
-        MONTHS.map(m => e("span", {className:"hm", key:m}, m)),
-        d.h.map((rowH, yi) => [
-          e("span", {className:"hl", key:"y" + yi}, String(1991 + yi))
-        ].concat(rowH.map((g, mi) =>
-          e("span", {className:"hc", key: yi + "-" + mi,
-            title: MONTHS[mi] + " " + (1991 + yi) + ": " +
-              (g < 0 ? "insufficient data" : g.toFixed(1) + " gray days of " + MONTH_DAYS[mi]),
-            style:{background: g < 0 ? "#e8edf1" : shareColor(g / MONTH_DAYS[mi])}})))))),
-      e("p", {className:"muted"},
-        "Darker is grayer. Hover a cell for the exact count; pale gray cells had too few classified days."),
-      e("h3", null, "Year-by-year replay"),
-      e("div", {className:"replayctl"},
-        e("button", {className:"playbtn",
-          onClick: () => setPlaying(p => !p)}, playing ? "Pause" : "Play"),
-        e("span", {className:"yearread"}, String(cur.year)),
-        e("input", {type:"range", min:0, max:29, value:yearIdx,
-          "aria-label":"Replay year",
-          onChange: ev => { setPlaying(false); setYearIdx(Number(ev.target.value)); }}),
-        e("span", {className:"seg", role:"group", "aria-label":"Replay speed"},
-          [0.5, 1, 2, 4].map(sp =>
-            e("button", {key:sp, "aria-pressed": speed === sp ? "true" : "false",
-              onClick: () => setSpeed(sp)}, sp + "x")))),
-      e("p", null, cur.year + ": ", e("b", null, Math.round(cur.total) + " total gray days"),
-        d.yc && d.yc[yearIdx] < 0.8
-          ? " (only " + Math.round(d.yc[yearIdx] * 100) +
-            "% of days classified this year; scaled up, treat with care)"
-          : "",
-        " vs " + Math.round(avg.total) + " in the 1991-2020 average (" +
-        (cur.total >= avg.total ? "+" : "") + Math.round(cur.total - avg.total) + ")."),
-      e(R.ResponsiveContainer, {width:"100%", height:170},
-        e(R.BarChart, {data: replayData, layout:"vertical",
-            margin:{top:4, right:18, bottom:4, left:6}},
-          e(R.XAxis, {type:"number", domain:[0,365],
-            ticks:[0,60,120,180,240,300,365], tick:{fontSize:11}}),
-          e(R.YAxis, {type:"category", dataKey:"label", width:96,
-            interval:0, tick:{fontSize:11}}),
-          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-            stackId:"days", fill:b[2], isAnimationActive:false})))),
-      e(R.ResponsiveContainer, {width:"100%", height:190},
-        e(R.LineChart, {data: yearData, margin:{top:8, right:18, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
-          e(R.XAxis, {dataKey:"year", tick:{fontSize:11},
-            ticks:[1991,1995,2000,2005,2010,2015,2020]}),
-          e(R.YAxis, {tick:{fontSize:11}, domain:["dataMin - 15", "dataMax + 15"]}),
-          e(R.Tooltip, {formatter: v => [Math.round(v) + " days", "Total gray"]}),
-          e(R.ReferenceLine, {y: avg.total, stroke:"#5b6670", strokeDasharray:"5 5"}),
-          e(R.Line, {dataKey:"total", name:"Total gray", stroke:"#2f7fc4",
-            strokeWidth:2, isAnimationActive:false,
-            dot: (p) => p.payload.year === cur.year
-              ? e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:6,
-                  fill:"#c47f2f", stroke:"#fff", strokeWidth:2})
-              : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:"#2f7fc4"})}))),
-      e("p", {className:"muted"},
-        "Dashed line is the 30-year average; the orange dot is the replay year. Individual years vary a lot; a single gray year is weather, not climate."));
-  }
-  window.renderDetail = function(cityRow, data){
-    if(!detailRoot)
-      detailRoot = ReactDOM.createRoot(document.getElementById("detail-body"));
-    detailRoot.render(e(Detail, {city: cityRow, data: data,
-      key: cityRow.city + cityRow.state}));
-  };
-})();
-
-fetch("../../data/monthly-yearly.json").then(r => r.json()).then(all => {
-  const d = all[CITY.city + ", " + CITY.state];
-  if(window.renderDetail) window.renderDetail(CITY, d);
-}).catch(() => {
-  document.getElementById("detail-body").innerHTML =
-    '<p class="muted">Seasonal data failed to load.</p>';
-});
-document.addEventListener("keydown", ev => {
-  const ae = document.activeElement;
-  if(ev.key === "Escape" && !(ae && (ae.tagName === "TEXTAREA" ||
-      (ae.tagName === "INPUT" && /text|search/.test(ae.type)))))
-    location.href = "../../";
-});
+window.CITY={"city":"Pueblo","state":"CO","tier":"mid","slug":"pueblo-co","pop":110404,"lat":38.289,"lon":-104.506,"station":"PUEBLO, CO","fb":{"overall":11,"tier_rank":6,"snow":21.5,"rain":53.6,"dry":14.9,"partly":31.8,"blue":243.1,"total":90.0,"coverage":0.9215},"ccd":{"overall":23,"tier_rank":10,"blue":139.0,"partly":119.0,"overcast":107.0,"rain":50.9,"snow":20.3,"years":50},"fc":{"sd":43.5,"f2032":{"q":[54.1,63.8,76.2,91.9,113.7],"b":[20.1,45.4,10.7,23.7,265.1],"p":0.28,"rank":10},"f2052":{"q":[44.7,58.3,73.3,94.7,125.4],"b":[17.8,45.7,9.8,22.4,269.3],"p":0.305,"rank":10}}};
+window.CITY_DETAIL={"m":[[4.1,0.5,1.4,3.4,21.5],[4.0,0.8,2.6,2.7,17.9],[3.3,2.9,1.7,2.8,20.3],[2.2,5.3,1.3,3.8,17.5],[0.1,8.1,1.4,3.2,18.2],[0.0,7.0,0.6,2.2,20.2],[0.0,9.5,0.4,1.5,19.7],[0.0,9.1,0.3,2.0,19.6],[0.1,4.6,0.9,3.0,21.4],[0.9,3.6,1.2,2.7,22.6],[3.0,1.5,1.6,2.3,21.7],[4.1,0.3,1.7,2.3,22.7]],"y":[[23.0,51.0,70.0,94.0,127.0,144.0],[16.7,71.4,64.7,85.9,126.1,152.8],[50.0,119.5,43.5,84.7,67.4,213.0],[48.3,126.1,45.6,69.8,75.1,220.0],[50.3,110.8,47.8,98.2,57.9,208.9],[41.4,43.2,23.4,66.5,190.6,108.0],[31.1,57.2,9.0,25.1,242.7,97.3],[15.0,64.0,9.0,29.0,248.0,88.0],[13.0,57.2,9.0,32.1,253.7,79.2],[14.0,46.0,12.0,20.0,273.0,72.0],[20.0,57.0,9.0,26.0,253.0,86.0],[16.1,37.2,11.1,16.1,284.6,64.4],[17.0,42.1,11.0,25.1,269.7,70.1],[21.0,52.0,10.0,22.0,260.0,83.0],[19.0,47.0,12.0,12.0,275.0,78.0],[16.1,54.4,5.0,20.2,269.2,75.5],[26.1,51.1,7.0,14.0,266.7,84.2],[24.0,48.0,10.0,27.0,256.0,82.0],[19.0,58.0,7.0,31.0,250.0,84.0],[18.0,45.0,11.0,20.0,271.0,74.0],[22.2,40.3,3.0,19.2,280.3,65.5],[15.0,36.0,5.0,27.0,282.0,56.0],[28.0,43.0,10.0,23.0,261.0,81.0],[26.0,54.0,6.0,29.0,250.0,86.0],[22.1,70.2,8.0,26.1,238.7,100.3],[12.0,47.0,9.0,23.0,274.0,68.0],[14.0,58.0,12.0,32.0,249.0,84.0],[17.0,47.0,11.0,25.0,265.0,75.0],[24.1,49.1,10.0,18.0,263.7,83.2],[24.0,39.0,10.0,26.0,266.0,73.0]],"h":[[9.0,11.0,13.0,13.0,12.0,13.0,17.0,12.0,11.0,6.0,16.0,11.0],[8.0,10.0,18.0,13.0,15.0,18.0,17.0,13.0,2.0,4.0,24.0,-1],[25.8,20.0,17.1,18.0,16.8,7.5,14.5,18.2,15.0,16.9,-1,-1],[-1,-1,18.1,23.6,16.3,21.0,4.9,26.9,9.0,-1,24.0,-1],[11.3,-1,20.7,18.8,16.1,16.7,17.4,-1,22.5,-1,-1,15.5],[-1,-1,21.7,10.7,14.0,10.5,-1,-1,8.0,4.0,7.0,3.0],[8.0,9.0,3.0,12.0,11.0,10.0,7.0,10.0,6.0,4.1,9.0,8.0],[4.0,6.0,7.0,10.0,6.0,6.0,15.0,9.0,3.0,10.0,7.0,5.0],[5.2,1.0,6.0,13.0,10.0,5.0,8.0,12.0,8.0,4.0,3.0,4.0],[5.0,2.0,13.0,8.0,4.0,8.0,5.0,6.0,6.0,9.0,3.0,3.0],[5.0,8.0,12.0,3.0,12.0,7.0,13.0,10.0,6.0,1.0,5.0,4.0],[5.0,2.0,4.0,5.0,7.0,5.2,6.2,5.0,4.0,10.0,6.0,5.0],[4.0,10.4,8.0,3.0,6.0,12.0,4.0,7.0,7.0,4.0,4.0,1.0],[5.0,5.0,4.0,14.0,1.0,10.0,10.0,12.0,4.0,4.0,10.0,4.0],[9.0,6.0,12.0,7.0,8.0,7.0,5.0,7.0,6.0,5.0,0.0,6.0],[4.0,3.0,3.0,2.1,7.2,3.0,15.0,9.0,9.0,10.0,2.1,8.0],[8.0,8.0,4.0,11.0,12.0,7.0,7.0,9.3,4.0,3.0,2.0,9.0],[7.0,5.0,8.0,5.0,8.0,6.0,9.0,13.0,6.0,5.0,6.0,4.0],[7.0,2.0,4.0,5.0,10.0,7.0,11.0,9.0,9.0,11.0,2.0,7.0],[2.0,11.0,9.0,9.0,5.0,5.0,10.0,9.0,2.0,3.0,3.0,6.0],[5.0,6.5,6.0,7.0,8.0,1.0,9.3,3.0,4.0,3.0,5.0,8.0],[3.0,8.0,3.0,6.0,9.0,2.0,8.0,5.0,3.0,4.0,1.0,4.0],[4.0,8.0,7.0,7.0,7.0,4.0,9.0,11.0,7.0,4.0,6.0,7.0],[5.0,7.0,5.0,10.0,9.0,5.0,15.0,9.0,5.0,3.0,7.0,6.0],[8.0,11.4,7.0,6.0,21.0,10.0,8.0,8.0,2.0,6.0,9.0,4.0],[3.0,3.0,6.0,11.0,8.0,8.0,7.0,11.0,2.0,1.0,2.0,6.0],[7.0,5.0,6.0,10.0,12.0,5.0,11.0,10.0,7.0,4.0,4.0,3.0],[3.0,11.0,2.0,7.0,7.0,3.0,8.0,9.0,4.0,11.0,6.0,4.0],[7.0,7.0,10.0,5.0,12.0,10.0,9.0,4.0,3.0,7.2,5.0,4.0],[2.0,14.0,7.0,6.0,3.0,9.0,10.0,7.0,4.0,4.0,1.0,6.0]],"yc":[1.0,0.896,0.46,0.373,0.397,0.556,0.997,1.0,0.997,1.0,1.0,0.995,0.997,1.0,1.0,0.992,0.997,1.0,1.0,1.0,0.992,1.0,1.0,1.0,0.997,1.0,1.0,1.0,0.997,1.0]};
+window.CITY_FC={"slug":"pueblo-co","city":"Pueblo","state":"CO","obs":{"total":90.0,"rank":11,"sd":43.5,"b":[21.5,53.6,14.9,31.8,243.1]},"f2032":{"q":[54.1,63.8,76.2,91.9,113.7],"b":[20.1,45.4,10.7,23.7,265.1],"p_grayer":0.28,"rank":10},"f2052":{"q":[44.7,58.3,73.3,94.7,125.4],"b":[17.8,45.7,9.8,22.4,269.3],"p_grayer":0.305,"rank":10},"series":{"obs_y":[144.0,152.8,213.0,220.0,208.9,108.0,97.3,88.0,79.2,72.0,86.0,64.4,70.1,83.0,78.0,75.5,84.2,82.0,84.0,74.0,65.5,56.0,81.0,86.0,100.3,68.0,84.0,75.0,83.2,73.0],"fc_y":[[57.8,66.0,74.2,85.0,98.6],[57.3,65.3,75.1,87.1,101.7],[55.9,64.2,74.1,87.2,102.8],[55.7,63.5,73.8,86.9,103.8],[56.2,64.6,75.3,89.2,106.7],[55.5,64.7,75.0,88.8,107.1],[55.4,63.8,75.0,89.3,107.7],[56.0,65.7,76.3,90.9,110.3],[57.0,67.2,78.2,93.0,113.6],[56.3,66.6,78.2,93.2,114.8],[54.8,65.1,77.2,92.8,114.0],[54.1,63.8,76.2,91.9,113.7],[52.6,63.4,75.4,91.2,114.0],[51.9,62.5,74.7,91.1,114.3],[51.2,63.3,75.3,92.0,116.4],[52.2,64.3,75.9,93.2,118.5],[52.7,64.9,76.8,94.8,120.5],[51.5,64.2,76.4,94.4,121.0],[50.6,63.8,76.8,95.8,123.3],[49.5,63.8,76.7,95.9,124.3],[50.1,64.0,77.7,97.3,125.3],[51.4,64.2,78.1,98.2,126.1],[52.1,65.3,78.9,99.1,128.1],[50.4,64.8,78.1,98.1,128.3],[51.3,64.4,78.0,99.6,128.8],[48.0,62.4,76.8,98.3,129.0],[49.7,62.7,77.2,99.5,129.1],[47.8,61.4,76.5,98.6,129.0],[47.9,61.3,76.4,98.2,129.4],[46.8,60.3,75.6,97.9,129.6],[45.3,58.6,73.8,95.2,126.9],[44.7,58.3,73.3,94.7,125.4]],"m_obs":[19.4,26.4,25.5,29.3,31.0,25.3,31.9,30.3,18.7,18.4,20.3,19.7],"m_2032":[[4.7,16.6,31.7],[7.9,21.3,38.4],[8.2,20.8,36.4],[10.0,23.4,40.4],[10.4,23.3,40.2],[9.6,23.0,41.0],[11.7,24.8,42.6],[10.1,23.3,41.1],[6.0,19.1,37.3],[4.9,16.7,33.5],[4.6,17.0,34.1],[5.2,17.4,33.6]],"m_2052":[[3.6,17.4,37.1],[5.2,21.2,43.1],[5.8,20.6,41.2],[7.5,22.9,44.7],[7.3,22.6,44.8],[7.2,22.9,45.7],[8.7,23.8,46.4],[7.9,22.6,44.9],[5.1,19.7,42.1],[3.2,17.4,38.7],[3.5,17.8,39.7],[3.8,17.8,38.7]]}};
 </script>
+<script src="../../assets/atlas-city.js"></script>
 </body>
 </html>

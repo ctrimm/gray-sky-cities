@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rochester, MN in 2032 and 2052: gray-sky forecast (170 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Rochester, MN averaged 172 total gray days a year in 1991-2020. TimesFM extrapolates a median of 170 in 2032 (80% PI 137-213) and 165 in 2052 (80% PI 128-223).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/rochester-mn/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Rochester, MN forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/rochester-mn/">
+<meta http-equiv="refresh" content="0; url=../../../city/rochester-mn/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/rochester-mn/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Mid city · pop. 124,292 · station ROCHESTER, MN · coverage 99%</p>
-<h1>Rochester, MN</h1>
-<p class="subhead">Rochester, MN averaged 172 total gray days a year in 1991-2020. TimesFM extrapolates a median of 170 in 2032 (80% PI 137-213) and 165 in 2052 (80% PI 128-223).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">172</div>
-<div class="muted small">total gray days/yr · rank #113 of 190<br>
-year-to-year SD 27 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">170</div>
-<div class="muted small">80% PI 137-213 · shift -2 d<br>
-P(grayer than average) 48% · rank #102</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">165</div>
-<div class="muted small">80% PI 128-223 · shift -7 d<br>
-P(grayer than average) 44% · rank #103</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 27 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>38</td><td>40 (+1)</td><td>38 (+0)</td></tr><tr><td class="city">Rain</td><td>89</td><td>91 (+2)</td><td>93 (+4)</td></tr><tr><td class="city">Dry overcast</td><td>45</td><td>40 (-5)</td><td>34 (-11)</td></tr><tr><td class="city">Partly cloudy</td><td>48</td><td>50 (+2)</td><td>44 (-3)</td></tr><tr><td class="city">Blue/clear</td><td>145</td><td>145 (-0)</td><td>155 (+10)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=rochester-mn">Compare Rochester in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../san-antonio-tx/">&larr; Less gray in 2032: San Antonio, TX (169)</a></span><span><a href="../daytona-beach-fl/">Grayer in 2032: Daytona Beach, FL (171) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"rochester-mn","city":"Rochester","state":"MN","obs":{"total":172.5,"rank":113,"sd":27.2,"b":[38.5,89.2,44.8,47.7,144.9]},"f2032":{"q":[136.9,152.1,170.5,191.1,213.1],"b":[39.6,91.0,39.9,49.8,144.7],"p_grayer":0.476,"rank":102},"f2052":{"q":[127.7,144.9,165.3,192.8,222.8],"b":[38.5,93.1,33.7,44.5,155.2],"p_grayer":0.435,"rank":103}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/rochester-mn/#forecast">Continue to Rochester, MN forecast</a>.</p>
+<script>location.replace("../../../city/rochester-mn/#forecast");</script>
 </body>
 </html>

@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Great Falls, MT in 2032 and 2052: gray-sky forecast (114 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Great Falls, MT averaged 134 total gray days a year in 1991-2020. TimesFM extrapolates a median of 114 in 2032 (80% PI 83-158) and 112 in 2052 (80% PI 76-173).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/great-falls-mt/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Great Falls, MT forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/great-falls-mt/">
+<meta http-equiv="refresh" content="0; url=../../../city/great-falls-mt/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/great-falls-mt/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Small city · pop. 60,208 · station GREAT FALLS, MT · coverage 96%</p>
-<h1>Great Falls, MT</h1>
-<p class="subhead">Great Falls, MT averaged 134 total gray days a year in 1991-2020. TimesFM extrapolates a median of 114 in 2032 (80% PI 83-158) and 112 in 2052 (80% PI 76-173).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">134</div>
-<div class="muted small">total gray days/yr · rank #42 of 190<br>
-year-to-year SD 36 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">114</div>
-<div class="muted small">80% PI 83-158 · shift -20 d<br>
-P(grayer than average) 25% · rank #30</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">112</div>
-<div class="muted small">80% PI 76-173 · shift -21 d<br>
-P(grayer than average) 30% · rank #30</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 36 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>46</td><td>46 (+0)</td><td>44 (-3)</td></tr><tr><td class="city">Rain</td><td>57</td><td>52 (-5)</td><td>54 (-4)</td></tr><tr><td class="city">Dry overcast</td><td>30</td><td>15 (-15)</td><td>15 (-15)</td></tr><tr><td class="city">Partly cloudy</td><td>64</td><td>50 (-14)</td><td>58 (-6)</td></tr><tr><td class="city">Blue/clear</td><td>168</td><td>202 (+34)</td><td>194 (+27)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=great-falls-mt">Compare Great Falls in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../boise-city-id/">&larr; Less gray in 2032: Boise City, ID (112)</a></span><span><a href="../cheyenne-wy/">Grayer in 2032: Cheyenne, WY (114) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"great-falls-mt","city":"Great Falls","state":"MT","obs":{"total":133.8,"rank":42,"sd":36.5,"b":[46.5,57.4,29.9,63.8,167.5]},"f2032":{"q":[82.7,97.5,113.8,134.0,157.5],"b":[46.5,52.4,14.9,49.6,201.6],"p_grayer":0.252,"rank":30},"f2052":{"q":[75.8,93.6,112.5,139.5,172.6],"b":[43.9,53.5,15.2,58.1,194.4],"p_grayer":0.303,"rank":30}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/great-falls-mt/#forecast">Continue to Great Falls, MT forecast</a>.</p>
+<script>location.replace("../../../city/great-falls-mt/#forecast");</script>
 </body>
 </html>

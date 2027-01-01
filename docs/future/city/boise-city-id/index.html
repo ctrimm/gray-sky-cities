@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boise City, ID in 2032 and 2052: gray-sky forecast (112 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Boise City, ID averaged 121 total gray days a year in 1991-2020. TimesFM extrapolates a median of 112 in 2032 (80% PI 75-155) and 110 in 2052 (80% PI 67-169).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/boise-city-id/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Boise City, ID forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/boise-city-id/">
+<meta http-equiv="refresh" content="0; url=../../../city/boise-city-id/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/boise-city-id/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Mid city · pop. 238,429 · station BOISE, ID · coverage 98%</p>
-<h1>Boise City, ID</h1>
-<p class="subhead">Boise City, ID averaged 121 total gray days a year in 1991-2020. TimesFM extrapolates a median of 112 in 2032 (80% PI 75-155) and 110 in 2052 (80% PI 67-169).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">121</div>
-<div class="muted small">total gray days/yr · rank #29 of 190<br>
-year-to-year SD 32 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">112</div>
-<div class="muted small">80% PI 75-155 · shift -8 d<br>
-P(grayer than average) 40% · rank #29</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">110</div>
-<div class="muted small">80% PI 67-169 · shift -10 d<br>
-P(grayer than average) 41% · rank #29</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 32 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>18</td><td>20 (+1)</td><td>19 (+0)</td></tr><tr><td class="city">Rain</td><td>72</td><td>76 (+4)</td><td>75 (+3)</td></tr><tr><td class="city">Dry overcast</td><td>30</td><td>17 (-14)</td><td>17 (-14)</td></tr><tr><td class="city">Partly cloudy</td><td>41</td><td>34 (-7)</td><td>34 (-8)</td></tr><tr><td class="city">Blue/clear</td><td>203</td><td>218 (+15)</td><td>221 (+18)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=boise-city-id">Compare Boise City in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../wichita-falls-tx/">&larr; Less gray in 2032: Wichita Falls, TX (110)</a></span><span><a href="../great-falls-mt/">Grayer in 2032: Great Falls, MT (114) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"boise-city-id","city":"Boise City","state":"ID","obs":{"total":120.7,"rank":29,"sd":31.7,"b":[18.5,71.8,30.4,41.0,203.3]},"f2032":{"q":[74.6,93.5,112.3,132.9,155.0],"b":[19.6,76.0,16.7,34.4,218.3],"p_grayer":0.398,"rank":29},"f2052":{"q":[66.8,88.9,110.5,137.9,169.2],"b":[18.9,74.7,16.9,33.5,221.0],"p_grayer":0.407,"rank":29}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/boise-city-id/#forecast">Continue to Boise City, ID forecast</a>.</p>
+<script>location.replace("../../../city/boise-city-id/#forecast");</script>
 </body>
 </html>

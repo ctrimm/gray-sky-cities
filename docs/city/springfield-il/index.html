@@ -1,328 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-horizon="2032">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%235b6670%27/%3E%3Crect width=%278%27 height=%2716%27 rx=%273%27 fill=%27%232f7fc4%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Springfield, IL gray-sky days: 159 gray, 158 blue per year</title>
-<meta name="description" content="Springfield, IL averages 159 total gray days a year (16 snow, 99 rain, 43 dry overcast), with 48 partly cloudy and 158 blue/clear days. That ranks #86 of 190 cities from least to most gray, #38 among mid cities.">
+<title>Springfield, IL gray-sky days: 159 gray, 158 blue per year; 2032/2052 extrapolation</title>
+<meta name="description" content="Springfield, IL averages 159 total gray days a year (16 snow, 99 rain, 43 dry overcast), with 48 partly cloudy and 158 blue/clear days. That ranks #86 of 190 cities from least to most gray, #38 among mid cities. TimesFM extrapolates a median of 158 gray days in 2032 (80% PI 127-198) and 152 in 2052 (80% PI 115-207); statistical extrapolation, not a climate model.">
 <link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/springfield-il/">
-<style>
-:root{--ink:#1a2733;--muted:#5b6670;--blue:#2f7fc4;--line:#d8e2ea;--bg:#f7fafc;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-main{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
-h1{font-size:2rem;line-height:1.15;margin:8px 0 10px}
-h2{font-size:1.35rem;margin:36px 0 10px}
-p{margin:8px 0}
-.lede{font-size:1.08rem;color:#33424f}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
-.caveats{border-left:4px solid #c47f2f}
-.callout{border-left:4px solid var(--blue)}
-img.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0}
-.chartbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 6px}
-.chartscroll{overflow-y:auto;max-height:78vh;border:1px solid var(--line);border-radius:10px;background:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:8px 2px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
-.mapwrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
-#usmap{width:100%;height:auto;display:block}
-#usmap .state{fill:#eef3f7;stroke:#b9c9d6;stroke-width:.7}
-#usmap .dot{stroke:#fff;stroke-width:.8;opacity:.9;cursor:pointer}
-#usmap .hit{fill:transparent;cursor:pointer}
-#usmap .dot:focus{outline:none;stroke:#1a2733;stroke-width:2;opacity:1}
-#usmap .dot:hover,#usmap .dot:focus{stroke:#1a2733;stroke-width:1.6;opacity:1}
-#maptip{position:absolute;pointer-events:none;background:#1a2733;color:#fff;border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.4;max-width:280px;display:none;z-index:5}
-.gradbar{height:12px;border-radius:6px;margin:10px 2px 4px}
-.gradlabels{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.controls input[type=search]{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;min-width:210px;flex:1 1 210px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:10px 14px;font-size:.95rem;cursor:pointer;color:var(--ink);min-height:44px}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.tablewrap{overflow:auto;max-height:75vh;background:#fff;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
-th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #edf2f6}
-thead th{position:sticky;top:0;z-index:3;background:#eef4f9;cursor:pointer;user-select:none;box-shadow:0 1px 0 var(--line)}
-thead th:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.backlink{display:inline-block;margin:4px 0 2px;font-weight:600}
-.prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
-.prevnext a{font-weight:600}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-td:nth-child(2),th:nth-child(2){position:sticky;left:0;background:#fff;z-index:2}
-thead th:nth-child(2){background:#eef4f9;z-index:4}
-tbody tr:hover td{background:#f2f8fc}
-.badge{display:inline-block;padding:1px 7px;border-radius:999px;background:#e3eef7;color:#205a86;font-size:.8rem}
-.gray{font-weight:700}
-.muted{color:var(--muted);font-size:.92rem}
-a{color:#205a86}
-footer{margin-top:44px;color:var(--muted);font-size:.92rem}
-.addcmp{border:1px solid var(--line);background:#fff;border-radius:999px;width:32px;height:32px;line-height:1;cursor:pointer;font-size:1rem;color:#205a86;vertical-align:middle;margin-left:6px}
-.addcmp:hover{background:#e3eef7}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#e3eef7;color:#174a6e;border-radius:999px;padding:6px 8px 6px 14px;font-weight:600}
-.chip button{border:0;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:1rem;line-height:1;color:#174a6e}
-.cmpsearch{position:relative;flex:1 1 240px}
-.cmpsearch input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
-.cmpresults{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(26,39,51,.16);z-index:10;overflow:hidden;display:none}
-.cmpresults button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;padding:11px 14px;font-size:.98rem;cursor:pointer;text-align:left;color:var(--ink)}
-.cmpresults button:hover{background:#f2f8fc}
-.cmptablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.cmptable th,.cmptable td{text-align:right}
-.cmptable th:first-child,.cmptable td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
-.cmptable thead th:first-child{background:#eef4f9}
-td.best{background:#e6f4ea;font-weight:700}
-td.worst{background:#fdecec;font-weight:700}
-.citylink{cursor:pointer;color:#205a86;font-weight:600;text-decoration:none}
-.citylink:hover{text-decoration:underline}
-#detail{display:none}
-#detail.open{display:block}
-.detailhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
-.detailhead h2{margin:0}
-.closebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.95rem;min-height:40px}
-.statgrid{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-size:.95rem}
-.statgrid b{display:block;font-size:1.15rem}
-.heatwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.heat{display:grid;grid-template-columns:44px repeat(12,minmax(30px,1fr));gap:2px;min-width:520px;font-size:.78rem}
-.heat .hc{height:18px;border-radius:3px}
-.heat .hl{display:flex;align-items:center;color:var(--muted)}
-.heat .hm{text-align:center;color:var(--muted)}
-.replayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.replayctl input[type=range]{flex:1 1 180px;min-height:36px}
-.playbtn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer;min-height:44px;min-width:96px}
-.yearread{font-size:1.5rem;font-weight:700;min-width:74px}
-.tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(26,39,51,.14);font-size:.9rem}
-.tip b{display:block;margin-bottom:4px}
-.tip .row{display:flex;justify-content:space-between;gap:18px}
-@media (min-width:641px){
-  #tbl{table-layout:fixed}
-  #tbl th:nth-child(1){width:6%}#tbl th:nth-child(2){width:19%}
-  #tbl th:nth-child(3){width:7%}#tbl th:nth-child(4){width:11%}
-  #tbl th:nth-child(5){width:6%}#tbl th:nth-child(6){width:6%}
-  #tbl th:nth-child(7){width:10%}#tbl th:nth-child(8){width:7%}
-  #tbl th:nth-child(9){width:6%}#tbl th:nth-child(10){width:7%}
-  #tbl th:nth-child(11){width:8%}#tbl th:nth-child(12){width:7%}
-  #tbl td{overflow:hidden;text-overflow:ellipsis}
-  #tbl td:nth-child(2){overflow:visible}
-}
-@media (max-width:640px){
-  main{padding:14px 10px 48px}
-  h1{font-size:1.55rem}
-  h2{font-size:1.18rem;margin:28px 0 8px}
-  .card{padding:12px 12px}
-  .lede{font-size:1rem}
-  table{font-size:.86rem}
-  th,td{padding:7px 7px}
-  [data-key="pop"],[data-key="coverage"],[data-key="tier_rank"],[data-key="years"],
-  [data-key="tier"],[data-key="partly"],[data-key="dry"]{display:none}
-  #tbl th{white-space:normal;font-size:.78rem;line-height:1.25}
-  #tbl th,#tbl td{padding:7px 4px}
-  #tbl td:nth-child(2){white-space:normal;min-width:112px;line-height:1.3}
-  #tbl{font-size:.84rem}
-  .addcmp{width:34px;height:34px;margin-left:4px}
-  .controls input[type=search]{min-width:0}
-  .seg{flex:1 1 auto}
-  .seg button{flex:1;padding:10px 6px}
-  .chartscroll{max-height:70vh}
-}
-</style>
+<link rel="stylesheet" href="../../assets/atlas.css">
 </head>
 <body>
+<header class="topbar">
+<a class="brand" href="../../">Gray-Sky Cities</a>
+
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>
 <main>
 <a class="backlink" href="../../">&larr; All 190 cities</a>
+<p class="eyebrow">Mid city · pop. 112,989 · station SPRINGFIELD, IL · coverage 98%</p>
 <h1>Springfield, IL</h1>
-<p class="lede">Springfield, IL averages 159 total gray days a year (16 snow, 99 rain, 43 dry overcast), with 48 partly cloudy and 158 blue/clear days. That ranks #86 of 190 cities from least to most gray, #38 among mid cities.</p>
+<p class="subhead">Springfield, IL averages 159 total gray days a year (16 snow, 99 rain, 43 dry overcast), with 48 partly cloudy and 158 blue/clear days. That ranks #86 of 190 cities from least to most gray, #38 among mid cities. TimesFM extrapolates a median of 158 gray days in 2032 (80% PI 127-198) and 152 in 2052 (80% PI 115-207); statistical extrapolation, not a climate model.</p>
 <p>Population 112,989 (mid tier, city-proper). Weather station: SPRINGFIELD, IL; 98% of days 1991-2020 were classified. In the older NOAA CCD ledger Springfield averages 167 overcast, 94 partly cloudy, and 104 clear days over a 48-year record. Seasonally, January is the grayest month (53% of days gray) and July the least gray (31%). Year to year, total gray ranged from 124 days in 2002 to 225 in 1992.</p>
-<p><a href="../../?compare=Springfield,IL">Compare Springfield with other cities</a> &middot;
-<a href="../../">See the full ranking, map, and table</a></p>
-<section class="card" aria-label="Seasonal detail">
+<p><a href="../../?compare=Springfield,IL#compare">Compare Springfield with other cities</a> ·
+<a href="#forecast">Jump to the 2032/2052 forecast</a> ·
+<a href="../../">Full ranking, map, and table</a></p>
+
+<section id="observed" aria-label="Observed seasonal detail">
+<h2>Observed 1991-2020: seasons, heatmap, replay</h2>
+<div class="card">
 <div id="detail-body"><p class="muted">Loading seasonal data...</p></div>
+</div>
 </section>
+
+<section id="forecast" aria-label="Forecast">
+<h2>Forecast: statistical extrapolation to 2032 and 2052</h2>
+<p>TimesFM extrapolation of this city's 1991-2020 station record.
+<strong>Statistical extrapolation, not a climate model</strong>: no physics,
+no emissions scenarios. Medians are shown with 80% prediction intervals;
+an interval crossing the 1991-2020 average means no statistically distinct
+shift.</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">159</div>
+<div class="muted small">total gray days/yr · rank #86 of 190<br>
+year-to-year SD 25 d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">158</div>
+<div class="muted small">80% PI 127-198 · shift -0 d<br>
+P(grayer than average) 50% · rank #85</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">152</div>
+<div class="muted small">80% PI 115-207 · shift -6 d<br>
+P(grayer than average) 44% · rank #77</div></div>
+</div>
+<div class="epistemic-strip">Historical year-to-year standard deviation is 25 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
+
+<h3>Trajectory 1991-2052</h3>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h3>Five-bucket composition shift</h3>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on
+the left. White whiskers mark the 80% interval for total gray; the dashed
+line is the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032 median</th><th>2052 median</th></tr></thead><tbody><tr><td class="city">Snow</td><td>16</td><td>16 (-0)</td><td>16 (-0)</td></tr><tr><td class="city">Rain</td><td>99</td><td>106 (+7)</td><td>104 (+4)</td></tr><tr><td class="city">Dry overcast</td><td>43</td><td>36 (-7)</td><td>33 (-10)</td></tr><tr><td class="city">Partly cloudy</td><td>48</td><td>47 (-1)</td><td>45 (-4)</td></tr><tr><td class="city">Blue/clear</td><td>158</td><td>159 (+1)</td><td>168 (+10)</td></tr><tr><td class="city"><strong>Total gray</strong></td><td><strong>159</strong></td><td><strong>158</strong> [127-198]</td><td><strong>152</strong> [115-207]</td></tr></tbody></table></div>
+
+<h3>Seasonal shift, <span class="horizon-year">2032</span></h3>
+<p>Gray share of days by month: observed curve versus extrapolated median
+with 80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+</section>
+
 <div class="card caveats">
-<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one bucket
-under a priority rule: snow (at least 0.1 in) first, then rain (at least 0.01 in with
-no measurable snow), then dry overcast, partly cloudy, or blue/clear by average
-daylight sky cover. Buckets sum to 365 by construction, not as an official NOAA
-count. Sky cover comes mostly from ASOS ceilometers at the airport station, which
-see clouds below about 12,000 feet, so blue days run higher than in the older
-human-observer NOAA table. Method and sources are on the
-<a href="../../">main page</a> and in the
+<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one
+bucket under a priority rule: snow (at least 0.1 in) first, then rain (at
+least 0.01 in with no measurable snow), then dry overcast, partly cloudy, or
+blue/clear by average daylight sky cover. Buckets sum to 365 by construction,
+not as an official NOAA count. Sky cover comes mostly from ASOS ceilometers
+at the airport station, which see clouds below about 12,000 feet, so blue
+days run higher than in the older human-observer NOAA table. Everything past
+2020 is TimesFM statistical extrapolation with 80% prediction intervals, not
+a climate projection. Method and sources are on the
+<a href="../../#sources">main page</a> and in the
 <a href="https://github.com/ctrimm/gray-sky-cities">repository</a>.</div>
 <nav class="prevnext" aria-label="Neighboring cities by total gray">
 <span><a href="../oklahoma-city-ok/">&larr; Less gray: Oklahoma City, OK (158)</a></span><span><a href="../asheville-nc/">Grayer: Asheville, NC (159) &rarr;</a></span>
 </nav>
-<footer>Built from NOAA and Census public data. Rankings are reproducible under the
-stated choices, not official NOAA counts.</footer>
+<footer>Built from NOAA and Census public data. Rankings are reproducible
+under the stated choices, not official NOAA counts. Forecasts are TimesFM
+statistical extrapolation, not climate projections.</footer>
 </main>
 <script src="../../vendor/prop-types.min.js"></script>
 <script src="../../vendor/react.production.min.js"></script>
 <script src="../../vendor/react-dom.production.min.js"></script>
 <script src="../../vendor/Recharts.js"></script>
 <script>
-const CITY = {"city":"Springfield","state":"IL","tier":"mid","slug":"springfield-il","pop":112989,"lat":39.845,"lon":-89.684,"station":"SPRINGFIELD, IL","fb":{"overall":86,"tier_rank":38,"snow":16.3,"rain":99.2,"dry":43.1,"partly":48.5,"blue":158.0,"total":158.6,"coverage":0.9825},"ccd":{"overall":127,"tier_rank":62,"blue":104.0,"partly":94.0,"overcast":167.0,"rain":99.1,"snow":16.2,"years":48}};
-const BUCKETS = [
-  ["blue","Blue/clear","#2f7fc4"],["partly","Partly cloudy","#b9d6ea"],
-  ["dry","Dry overcast","#5b6670"],["rain","Rain","#2e8b6e"],
-  ["snow","Snow","#d9e6f2"]];
-/* ---------------- City detail ---------------- */
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-let detailRoot = null;
-(function(){
-  if(!window.React || !window.Recharts) return;
-  const e = React.createElement;
-  const R = window.Recharts;
-  const STOPS = [[0.13,[47,127,196]],[0.33,[127,179,217]],[0.51,[201,205,210]],
-                 [0.66,[122,128,138]],[0.82,[58,63,71]]];
-  function shareColor(share){
-    for(let i = 0; i < STOPS.length - 1; i++){
-      const a = STOPS[i], b = STOPS[i + 1];
-      if(share <= b[0] || i === STOPS.length - 2){
-        const t = Math.max(0, Math.min(1, (share - a[0]) / (b[0] - a[0])));
-        const rgb = a[1].map((v, j) => Math.round(v + (b[1][j] - v) * t));
-        return "rgb(" + rgb.join(",") + ")";
-      }
-    }
-  }
-  function MonthTip(props){
-    if(!props.active || !props.payload || !props.payload.length) return null;
-    const d = props.payload[0].payload;
-    return e("div", {className:"tip"}, e("b", null, d.month),
-      BUCKETS.map(b => e("div", {className:"row", key:b[0]},
-        e("span", null, b[1]), e("span", null, d[b[0]].toFixed(1) + " days"))),
-      e("div", {className:"row"}, e("span", null, e("b", null, "Gray share")),
-        e("span", null, e("b", null, Math.round(d.grayShare) + "%"))));
-  }
-  function Detail(props){
-    const r = props.city, d = props.data;
-    const [yearIdx, setYearIdx] = React.useState(29);
-    const [playing, setPlaying] = React.useState(false);
-    const [speed, setSpeed] = React.useState(1);
-    React.useEffect(() => { setYearIdx(29); setPlaying(false); }, [r.city, r.state]);
-    React.useEffect(() => {
-      if(!playing) return;
-      const id = setInterval(() =>
-        setYearIdx(i => (i + 1) % 30), 900 / speed);
-      return () => clearInterval(id);
-    }, [playing, speed]);
-    if(!d) return e("p", {className:"muted"}, "No seasonal data for this city.");
-    const monthData = d.m.map((m, i) => ({
-      month: MONTHS[i], snow: m[0], rain: m[1], dry: m[2], partly: m[3],
-      blue: m[4], grayShare: (m[0] + m[1] + m[2]) / MONTH_DAYS[i] * 100}));
-    const yearData = d.y.map((y, i) => ({
-      year: 1991 + i, snow: y[0], rain: y[1], dry: y[2], partly: y[3],
-      blue: y[4], total: y[5]}));
-    const cur = yearData[yearIdx];
-    const avg = {label: "1991-2020 avg", snow: r.fb.snow, rain: r.fb.rain,
-      dry: r.fb.dry, partly: r.fb.partly, blue: r.fb.blue, total: r.fb.total};
-    const replayData = [{...cur, label: String(cur.year)}, avg];
-    const narrow = window.innerWidth < 640;
-    const stat = (label, value) =>
-      e("span", {key: label}, e("b", null, value), label);
-    return e("div", null,
-      e("div", {className:"statgrid"},
-        stat("tier", r.tier),
-        stat("population", r.pop.toLocaleString("en-US")),
-        stat("total gray days/yr", Math.round(r.fb.total)),
-        stat("blue days/yr", Math.round(r.fb.blue)),
-        stat("overall rank (least gray = 1)", "#" + r.fb.overall + " of 190"),
-        stat("tier rank", "#" + r.fb.tier_rank),
-        stat("station", r.station),
-        stat("days classified", Math.round(r.fb.coverage * 100) + "%")),
-      e("h3", null, "Seasonal pattern: average days per month"),
-      e(R.ResponsiveContainer, {width:"100%", height: narrow ? 300 : 340},
-        e(R.ComposedChart, {data: monthData, margin:{top:8, right:8, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
-          e(R.XAxis, {dataKey:"month", tick:{fontSize:11}, interval:0}),
-          e(R.YAxis, {tick:{fontSize:11}}),
-          e(R.YAxis, {yAxisId:"share", orientation:"right", domain:[0,100],
-            tick:{fontSize:11}, tickFormatter: v => v + "%"}),
-          e(R.Tooltip, {content: e(MonthTip)}),
-          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-            stackId:"days", fill:b[2], isAnimationActive:false})),
-          e(R.Line, {yAxisId:"share", dataKey:"grayShare", name:"Gray share",
-            stroke:"#1a2733", strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
-      e("p", {className:"muted"},
-        "Stacked bars are average days in each month; the dark line is the share of the month that is gray (snow + rain + dry overcast)."),
-      e("h3", null, "Heatmap: gray days by month and year"),
-      e("div", {className:"heatwrap"}, e("div", {className:"heat"},
-        e("span", {className:"hl", key:"corner"}, ""),
-        MONTHS.map(m => e("span", {className:"hm", key:m}, m)),
-        d.h.map((rowH, yi) => [
-          e("span", {className:"hl", key:"y" + yi}, String(1991 + yi))
-        ].concat(rowH.map((g, mi) =>
-          e("span", {className:"hc", key: yi + "-" + mi,
-            title: MONTHS[mi] + " " + (1991 + yi) + ": " +
-              (g < 0 ? "insufficient data" : g.toFixed(1) + " gray days of " + MONTH_DAYS[mi]),
-            style:{background: g < 0 ? "#e8edf1" : shareColor(g / MONTH_DAYS[mi])}})))))),
-      e("p", {className:"muted"},
-        "Darker is grayer. Hover a cell for the exact count; pale gray cells had too few classified days."),
-      e("h3", null, "Year-by-year replay"),
-      e("div", {className:"replayctl"},
-        e("button", {className:"playbtn",
-          onClick: () => setPlaying(p => !p)}, playing ? "Pause" : "Play"),
-        e("span", {className:"yearread"}, String(cur.year)),
-        e("input", {type:"range", min:0, max:29, value:yearIdx,
-          "aria-label":"Replay year",
-          onChange: ev => { setPlaying(false); setYearIdx(Number(ev.target.value)); }}),
-        e("span", {className:"seg", role:"group", "aria-label":"Replay speed"},
-          [0.5, 1, 2, 4].map(sp =>
-            e("button", {key:sp, "aria-pressed": speed === sp ? "true" : "false",
-              onClick: () => setSpeed(sp)}, sp + "x")))),
-      e("p", null, cur.year + ": ", e("b", null, Math.round(cur.total) + " total gray days"),
-        d.yc && d.yc[yearIdx] < 0.8
-          ? " (only " + Math.round(d.yc[yearIdx] * 100) +
-            "% of days classified this year; scaled up, treat with care)"
-          : "",
-        " vs " + Math.round(avg.total) + " in the 1991-2020 average (" +
-        (cur.total >= avg.total ? "+" : "") + Math.round(cur.total - avg.total) + ")."),
-      e(R.ResponsiveContainer, {width:"100%", height:170},
-        e(R.BarChart, {data: replayData, layout:"vertical",
-            margin:{top:4, right:18, bottom:4, left:6}},
-          e(R.XAxis, {type:"number", domain:[0,365],
-            ticks:[0,60,120,180,240,300,365], tick:{fontSize:11}}),
-          e(R.YAxis, {type:"category", dataKey:"label", width:96,
-            interval:0, tick:{fontSize:11}}),
-          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-            stackId:"days", fill:b[2], isAnimationActive:false})))),
-      e(R.ResponsiveContainer, {width:"100%", height:190},
-        e(R.LineChart, {data: yearData, margin:{top:8, right:18, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
-          e(R.XAxis, {dataKey:"year", tick:{fontSize:11},
-            ticks:[1991,1995,2000,2005,2010,2015,2020]}),
-          e(R.YAxis, {tick:{fontSize:11}, domain:["dataMin - 15", "dataMax + 15"]}),
-          e(R.Tooltip, {formatter: v => [Math.round(v) + " days", "Total gray"]}),
-          e(R.ReferenceLine, {y: avg.total, stroke:"#5b6670", strokeDasharray:"5 5"}),
-          e(R.Line, {dataKey:"total", name:"Total gray", stroke:"#2f7fc4",
-            strokeWidth:2, isAnimationActive:false,
-            dot: (p) => p.payload.year === cur.year
-              ? e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:6,
-                  fill:"#c47f2f", stroke:"#fff", strokeWidth:2})
-              : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:"#2f7fc4"})}))),
-      e("p", {className:"muted"},
-        "Dashed line is the 30-year average; the orange dot is the replay year. Individual years vary a lot; a single gray year is weather, not climate."));
-  }
-  window.renderDetail = function(cityRow, data){
-    if(!detailRoot)
-      detailRoot = ReactDOM.createRoot(document.getElementById("detail-body"));
-    detailRoot.render(e(Detail, {city: cityRow, data: data,
-      key: cityRow.city + cityRow.state}));
-  };
-})();
-
-fetch("../../data/monthly-yearly.json").then(r => r.json()).then(all => {
-  const d = all[CITY.city + ", " + CITY.state];
-  if(window.renderDetail) window.renderDetail(CITY, d);
-}).catch(() => {
-  document.getElementById("detail-body").innerHTML =
-    '<p class="muted">Seasonal data failed to load.</p>';
-});
-document.addEventListener("keydown", ev => {
-  const ae = document.activeElement;
-  if(ev.key === "Escape" && !(ae && (ae.tagName === "TEXTAREA" ||
-      (ae.tagName === "INPUT" && /text|search/.test(ae.type)))))
-    location.href = "../../";
-});
+window.CITY={"city":"Springfield","state":"IL","tier":"mid","slug":"springfield-il","pop":112989,"lat":39.845,"lon":-89.684,"station":"SPRINGFIELD, IL","fb":{"overall":86,"tier_rank":38,"snow":16.3,"rain":99.2,"dry":43.1,"partly":48.5,"blue":158.0,"total":158.6,"coverage":0.9825},"ccd":{"overall":127,"tier_rank":62,"blue":104.0,"partly":94.0,"overcast":167.0,"rain":99.1,"snow":16.2,"years":48},"fc":{"sd":25.4,"f2032":{"q":[126.6,142.4,158.5,177.0,197.7],"b":[16.2,106.2,36.1,47.1,159.4],"p":0.499,"rank":85},"f2052":{"q":[114.6,133.4,152.2,177.6,206.9],"b":[15.9,103.5,32.7,44.8,168.0],"p":0.437,"rank":77}}};
+window.CITY_DETAIL={"m":[[5.1,4.8,6.6,4.5,10.0],[4.3,4.6,5.0,3.8,10.3],[1.9,8.8,4.5,4.5,11.3],[0.3,11.2,3.4,3.1,12.0],[0.0,12.4,2.6,4.4,11.6],[0.0,10.6,1.6,4.0,13.8],[0.0,8.4,1.1,4.5,17.0],[0.0,8.4,1.6,4.4,16.6],[0.0,7.3,2.1,3.4,17.2],[0.1,9.0,3.2,4.1,14.6],[1.0,7.9,4.8,3.4,12.9],[3.6,5.8,6.5,4.4,10.7]],"y":[[16.0,100.0,95.0,83.0,71.0,211.0],[19.0,105.0,101.0,72.0,68.0,225.0],[27.0,115.0,81.0,79.0,63.0,223.0],[15.0,87.0,75.0,79.0,109.0,177.0],[15.6,100.6,77.8,73.6,97.5,194.0],[26.1,80.1,74.5,61.5,122.9,180.7],[15.0,93.0,47.0,45.0,165.0,155.0],[12.0,108.3,39.1,37.1,168.5,159.4],[18.0,82.2,25.1,47.1,192.5,125.3],[16.0,93.3,41.1,51.1,163.4,150.4],[8.0,98.3,32.1,41.1,185.5,138.4],[8.0,89.2,27.1,41.1,199.5,124.3],[18.0,94.0,28.0,49.0,176.0,140.0],[16.0,103.3,22.1,62.2,161.4,141.4],[20.1,84.2,33.1,34.1,193.5,137.4],[9.0,103.0,43.0,31.0,179.0,155.0],[15.0,94.3,33.1,36.1,186.5,142.4],[24.1,100.3,28.1,29.1,183.5,152.5],[20.0,111.0,27.0,47.0,160.0,158.0],[18.0,104.0,37.0,27.0,179.0,159.0],[17.0,105.0,34.0,41.0,168.0,156.0],[11.0,90.0,27.0,39.0,198.0,128.0],[19.0,96.0,32.0,48.0,170.0,147.0],[28.1,96.3,44.1,38.1,158.4,168.5],[17.0,108.0,31.0,38.0,171.0,156.0],[13.0,96.0,38.0,47.0,171.0,147.0],[9.0,105.0,28.0,41.0,182.0,142.0],[14.0,102.0,32.0,53.0,164.0,148.0],[15.0,115.0,32.0,43.0,160.0,162.0],[14.0,107.0,42.0,47.0,155.0,163.0]],"h":[[21.0,20.0,21.0,22.0,26.0,12.0,9.0,13.0,16.0,16.0,21.0,14.0],[21.0,22.0,23.0,22.0,14.0,17.0,23.0,9.0,13.0,15.0,26.0,20.0],[21.0,16.0,23.0,20.0,14.0,19.0,17.0,15.0,19.0,14.0,22.0,23.0],[20.0,14.0,14.0,18.0,12.0,12.0,14.0,15.0,8.0,15.0,15.0,20.0],[22.0,10.0,16.0,21.0,21.0,15.0,10.0,14.0,12.0,16.0,15.0,25.8],[22.1,17.1,23.2,-1,-1,-1,-1,-1,8.0,9.0,15.0,16.0],[14.0,16.0,14.0,10.0,16.0,12.0,4.0,15.0,8.0,8.0,19.0,19.0],[20.7,14.0,19.0,16.0,15.0,16.0,8.0,5.0,10.0,14.0,12.0,10.0],[17.6,14.0,7.0,18.0,13.0,12.0,8.0,9.0,5.0,5.0,3.0,14.0],[11.0,14.0,12.0,11.0,15.0,10.0,9.0,12.0,11.0,12.0,17.0,16.5],[15.0,15.0,13.0,14.0,17.0,8.0,7.0,11.4,9.0,8.0,11.0,10.0],[10.0,8.0,13.0,12.0,15.0,9.3,6.0,8.0,7.0,16.0,12.0,8.0],[12.0,13.0,12.0,13.0,21.0,11.0,8.0,7.0,7.0,9.0,15.0,12.0],[13.4,10.0,17.0,6.0,18.0,9.0,12.0,12.0,3.0,17.0,16.0,8.0],[19.0,14.0,12.0,14.0,8.0,8.0,7.0,11.0,10.0,8.0,11.0,15.5],[16.0,9.0,19.0,14.0,12.0,10.0,10.0,13.0,13.0,10.0,15.0,14.0],[18.0,10.0,14.0,12.0,10.0,13.0,7.0,10.3,7.0,12.0,6.0,23.0],[13.0,18.7,13.0,15.0,15.0,13.0,11.0,6.0,12.0,8.0,14.0,14.0],[14.0,10.0,10.0,17.0,12.0,13.0,11.0,13.0,8.0,20.0,11.0,19.0],[17.0,14.0,17.0,14.0,18.0,16.0,9.0,6.0,12.0,5.0,11.0,20.0],[19.0,14.0,17.0,16.0,10.0,17.0,5.0,3.0,13.0,11.0,14.0,17.0],[16.0,15.0,12.0,11.0,6.0,6.0,6.0,9.0,9.0,13.0,6.0,19.0],[11.0,14.0,15.0,16.0,18.0,13.0,9.0,3.0,8.0,15.0,11.0,14.0],[16.5,13.0,11.0,14.0,12.0,14.0,6.0,16.0,10.0,15.0,19.0,22.0],[16.0,14.0,11.0,13.0,17.0,17.0,11.0,7.0,6.0,10.0,14.0,20.0],[10.0,10.0,17.0,13.0,14.0,6.0,16.0,15.0,9.0,11.0,10.0,16.0],[19.0,10.0,17.0,13.0,13.0,10.0,9.0,9.0,2.0,16.0,11.0,13.0],[15.0,17.0,13.0,12.0,10.0,12.0,9.0,9.0,7.0,14.0,16.0,14.0],[17.0,15.0,15.0,17.0,18.0,15.0,5.0,10.0,12.0,14.0,13.0,11.0],[21.0,17.0,18.0,16.0,24.0,8.0,11.0,5.0,8.0,12.0,10.0,13.0]],"yc":[1.0,1.0,1.0,1.0,0.964,0.537,1.0,0.997,0.997,0.997,0.997,0.997,1.0,0.997,0.997,1.0,0.997,0.997,1.0,1.0,1.0,1.0,1.0,0.997,1.0,1.0,1.0,1.0,1.0,1.0]};
+window.CITY_FC={"slug":"springfield-il","city":"Springfield","state":"IL","obs":{"total":158.6,"rank":86,"sd":25.4,"b":[16.3,99.2,43.1,48.5,158.0]},"f2032":{"q":[126.6,142.4,158.5,177.0,197.7],"b":[16.2,106.2,36.1,47.1,159.4],"p_grayer":0.499,"rank":85},"f2052":{"q":[114.6,133.4,152.2,177.6,206.9],"b":[15.9,103.5,32.7,44.8,168.0],"p_grayer":0.437,"rank":77},"series":{"obs_y":[211.0,225.0,223.0,177.0,194.0,180.7,155.0,159.4,125.3,150.4,138.4,124.3,140.0,141.4,137.4,155.0,142.4,152.5,158.0,159.0,156.0,128.0,147.0,168.5,156.0,147.0,142.0,148.0,162.0,163.0],"fc_y":[[137.7,147.7,157.6,168.0,179.9],[134.2,145.1,156.8,169.0,182.1],[131.3,143.2,155.8,169.5,183.9],[129.9,142.5,155.3,169.2,185.4],[128.7,141.6,155.0,170.2,186.8],[128.7,142.2,155.8,171.0,188.8],[127.5,141.4,156.0,172.3,190.7],[127.3,142.5,156.5,173.5,193.0],[126.5,142.0,156.8,174.4,194.1],[126.0,141.8,157.5,174.8,195.1],[125.4,141.5,157.9,175.7,195.9],[126.6,142.4,158.5,177.0,197.7],[125.9,142.0,158.1,177.2,198.0],[125.3,141.9,158.3,178.0,200.0],[122.7,140.0,157.2,176.7,199.8],[123.8,141.2,157.8,178.1,201.7],[123.0,140.7,158.4,179.0,202.9],[123.9,141.5,159.1,179.9,204.1],[122.7,140.7,159.2,180.6,205.9],[121.2,140.4,158.7,180.0,205.9],[122.1,140.8,159.3,181.3,207.4],[123.6,141.3,160.2,182.2,207.9],[126.0,143.9,162.6,184.6,211.1],[127.2,145.3,163.9,186.1,213.5],[126.6,143.5,162.7,186.3,212.7],[121.8,141.2,160.8,184.2,212.8],[121.6,139.3,158.7,183.0,210.2],[120.4,138.8,158.4,182.6,211.9],[117.3,136.3,156.0,180.1,209.7],[117.4,135.9,154.9,179.9,209.2],[115.2,133.3,153.1,177.8,207.6],[114.6,133.4,152.2,177.6,206.9]],"m_obs":[53.2,49.6,49.0,49.7,48.4,40.7,30.6,32.3,31.3,39.7,45.7,51.3],"m_2032":[[31.0,48.9,69.1],[31.2,51.2,73.7],[27.8,45.9,66.4],[27.8,47.0,68.4],[25.4,43.9,64.9],[20.7,39.9,61.9],[14.3,33.0,54.6],[12.8,31.7,53.4],[15.3,34.5,56.7],[20.4,38.2,59.0],[26.7,44.6,65.7],[30.9,47.9,67.6]],"m_2052":[[25.1,47.1,72.4],[25.5,50.2,78.3],[22.5,45.0,70.8],[22.7,46.1,72.8],[20.4,43.4,70.0],[17.8,41.0,68.3],[13.1,35.8,62.7],[12.6,35.1,61.8],[14.7,37.5,64.4],[17.9,39.8,65.6],[22.9,44.7,70.8],[26.2,46.5,71.0]]}};
 </script>
+<script src="../../assets/atlas-city.js"></script>
 </body>
 </html>

@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Des Moines, IA in 2032 and 2052: gray-sky forecast (198 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Des Moines, IA averaged 198 total gray days a year in 1991-2020. TimesFM extrapolates a median of 198 in 2032 (80% PI 178-218) and 198 in 2052 (80% PI 177-218).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/des-moines-ia/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Des Moines, IA forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/des-moines-ia/">
+<meta http-equiv="refresh" content="0; url=../../../city/des-moines-ia/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/des-moines-ia/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Mid city · pop. 212,086 · station DES MOINES, IA · coverage 99%</p>
-<h1>Des Moines, IA</h1>
-<p class="subhead">Des Moines, IA averaged 198 total gray days a year in 1991-2020. TimesFM extrapolates a median of 198 in 2032 (80% PI 178-218) and 198 in 2052 (80% PI 177-218).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">198</div>
-<div class="muted small">total gray days/yr · rank #151 of 190<br>
-year-to-year SD 13 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">198</div>
-<div class="muted small">80% PI 178-218 · shift +0 d<br>
-P(grayer than average) 50% · rank #142</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">198</div>
-<div class="muted small">80% PI 177-218 · shift +0 d<br>
-P(grayer than average) 50% · rank #147</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 13 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>25</td><td>28 (+2)</td><td>25 (-1)</td></tr><tr><td class="city">Rain</td><td>89</td><td>89 (-0)</td><td>89 (+0)</td></tr><tr><td class="city">Dry overcast</td><td>83</td><td>81 (-2)</td><td>84 (+1)</td></tr><tr><td class="city">Partly cloudy</td><td>90</td><td>96 (+6)</td><td>96 (+6)</td></tr><tr><td class="city">Blue/clear</td><td>77</td><td>71 (-6)</td><td>72 (-6)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=des-moines-ia">Compare Des Moines in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../south-bend-in/">&larr; Less gray in 2032: South Bend, IN (195)</a></span><span><a href="../spokane-wa/">Grayer in 2032: Spokane, WA (198) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"des-moines-ia","city":"Des Moines","state":"IA","obs":{"total":197.6,"rank":151,"sd":13.3,"b":[25.3,89.2,83.1,90.1,77.2]},"f2032":{"q":[177.9,187.4,197.7,208.1,217.7],"b":[27.6,89.1,80.9,95.9,71.4],"p_grayer":0.502,"rank":142},"f2052":{"q":[177.0,187.0,197.6,208.3,218.5],"b":[24.6,89.2,83.8,95.8,71.6],"p_grayer":0.5,"rank":147}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/des-moines-ia/#forecast">Continue to Des Moines, IA forecast</a>.</p>
+<script>location.replace("../../../city/des-moines-ia/#forecast");</script>
 </body>
 </html>

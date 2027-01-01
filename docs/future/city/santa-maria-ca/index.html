@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa Maria, CA in 2032 and 2052: gray-sky forecast (77 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Santa Maria, CA averaged 84 total gray days a year in 1991-2020. TimesFM extrapolates a median of 77 in 2032 (80% PI 49-109) and 78 in 2052 (80% PI 44-113).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/santa-maria-ca/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Santa Maria, CA forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/santa-maria-ca/">
+<meta http-equiv="refresh" content="0; url=../../../city/santa-maria-ca/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/santa-maria-ca/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Mid city · pop. 111,390 · station SANTA MARIA, CA · coverage 99%</p>
-<h1>Santa Maria, CA</h1>
-<p class="subhead">Santa Maria, CA averaged 84 total gray days a year in 1991-2020. TimesFM extrapolates a median of 77 in 2032 (80% PI 49-109) and 78 in 2052 (80% PI 44-113).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">84</div>
-<div class="muted small">total gray days/yr · rank #9 of 190<br>
-year-to-year SD 18 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">77</div>
-<div class="muted small">80% PI 49-109 · shift -7 d<br>
-P(grayer than average) 38% · rank #11</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">78</div>
-<div class="muted small">80% PI 44-113 · shift -7 d<br>
-P(grayer than average) 41% · rank #11</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 18 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>0</td><td>0 (+0)</td><td>0 (+0)</td></tr><tr><td class="city">Rain</td><td>47</td><td>47 (-0)</td><td>46 (-2)</td></tr><tr><td class="city">Dry overcast</td><td>37</td><td>30 (-7)</td><td>32 (-5)</td></tr><tr><td class="city">Partly cloudy</td><td>120</td><td>116 (-4)</td><td>120 (-0)</td></tr><tr><td class="city">Blue/clear</td><td>160</td><td>172 (+12)</td><td>167 (+7)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=santa-maria-ca">Compare Santa Maria in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../pueblo-co/">&larr; Less gray in 2032: Pueblo, CO (76)</a></span><span><a href="../phoenix-az/">Grayer in 2032: Phoenix, AZ (77) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"santa-maria-ca","city":"Santa Maria","state":"CA","obs":{"total":84.5,"rank":9,"sd":18.1,"b":[0.0,47.2,37.3,120.1,160.4]},"f2032":{"q":[49.0,62.5,77.1,93.1,109.2],"b":[0.0,46.7,30.4,115.7,172.2],"p_grayer":0.384,"rank":11},"f2052":{"q":[44.0,60.4,77.8,95.6,113.4],"b":[0.0,45.6,32.2,120.0,167.2],"p_grayer":0.406,"rank":11}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/santa-maria-ca/#forecast">Continue to Santa Maria, CA forecast</a>.</p>
+<script>location.replace("../../../city/santa-maria-ca/#forecast");</script>
 </body>
 </html>

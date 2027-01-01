@@ -152,3 +152,42 @@ Decisions:
   Screenshot/user-tested desktop 1280x900 + mobile 390x844: horizon
   toggle, play/scrub across 2020 fold, metric modes, search, city pages;
   zero console errors, no mobile overflow after fixes.
+
+## 2027-01-01: Meld - one unified Noctilucent Atlas site
+
+The light observed site and the dark /future/ Forecast Atlas are now one
+site under the Noctilucent Atlas identity everywhere. scripts/build_site.py
+is the single builder; scripts/build_future.py is a retired stub that
+delegates to it; shared assets moved from scripts/future/ to scripts/site/
+(atlas.css, atlas-home.js, atlas-city.js) and are copied to docs/assets/
+at build time. Old /future/ and /future/city/<slug>/ URLs are
+meta-refresh redirects (to ../ and ../../../city/<slug>/#forecast);
+sitemap is 191 URLs with no /future/.
+
+Kept from the observed site: five-bucket + CCD ledgers and caveats,
+Recharts overall/by-tier charts, compare bucket bars + table (now with
+2032/2052 median [80% PI] and P(grayer) rows), sticky-header table with
+search/sort/tier filter/CCD toggle (plus sortable 2032 and 2052 median
+[80% PI] columns, muted when the interval crosses the average),
+Pittsburgh callout (now with its forecast), sources, downloadable PNGs,
+city seasonal/heatmap/replay, prev/next by observed gray, ?city=
+redirect, ?compare=City,ST sharing (slug form from /future/ links also
+accepted).
+
+Kept from /future/: dark design system and horizon refocus (cyan 2032,
+violet 2052), hero honesty plaque and uncertainty telemetry, map year
+scrubber 1991-2052 with regime pill, uncertainty halos, and
+Total/Shift/Uncertainty encodings, Shifting Skies dumbbells with
+hollow null-crossing dots, compare trajectories with 80% bands, city
+horizon triad / fan chart / bucket shift / seasonal ribbon (now the
+#forecast section of each city page), model card.
+
+Dropped: the separate /future/ explorer table with whisker column (the
+main table absorbed its forecast columns; dumbbells carry the whisker
+story), the Observed/Forecast realm pills (replaced by section nav +
+horizon toggle), and per-page JSON fetches on city pages (each embeds
+its own seasonal + forecast slices, ~16 KB HTML; the homepage still
+lazy-fetches future-series.json for scrubber/compare). Honesty rules
+unchanged: intervals wherever forecasts appear, hollow/muted
+null-crossing shifts, "statistical extrapolation, not a climate model"
+labeling, caveats up front.

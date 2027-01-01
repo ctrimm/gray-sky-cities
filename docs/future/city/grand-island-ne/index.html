@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grand Island, NE in 2032 and 2052: gray-sky forecast (123 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Grand Island, NE averaged 133 total gray days a year in 1991-2020. TimesFM extrapolates a median of 123 in 2032 (80% PI 83-177) and 118 in 2052 (80% PI 74-188).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/grand-island-ne/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Grand Island, NE forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/grand-island-ne/">
+<meta http-equiv="refresh" content="0; url=../../../city/grand-island-ne/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/grand-island-ne/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Small city · pop. 53,943 · station GRAND ISLAND, NE · coverage 94%</p>
-<h1>Grand Island, NE</h1>
-<p class="subhead">Grand Island, NE averaged 133 total gray days a year in 1991-2020. TimesFM extrapolates a median of 123 in 2032 (80% PI 83-177) and 118 in 2052 (80% PI 74-188).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">133</div>
-<div class="muted small">total gray days/yr · rank #39 of 190<br>
-year-to-year SD 42 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">123</div>
-<div class="muted small">80% PI 83-177 · shift -10 d<br>
-P(grayer than average) 40% · rank #38</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">118</div>
-<div class="muted small">80% PI 74-188 · shift -16 d<br>
-P(grayer than average) 37% · rank #37</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 42 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>18</td><td>21 (+2)</td><td>17 (-1)</td></tr><tr><td class="city">Rain</td><td>76</td><td>71 (-5)</td><td>69 (-6)</td></tr><tr><td class="city">Dry overcast</td><td>39</td><td>31 (-8)</td><td>31 (-8)</td></tr><tr><td class="city">Partly cloudy</td><td>49</td><td>44 (-6)</td><td>43 (-7)</td></tr><tr><td class="city">Blue/clear</td><td>183</td><td>198 (+16)</td><td>205 (+22)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=grand-island-ne">Compare Grand Island in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../san-francisco-ca/">&larr; Less gray in 2032: San Francisco, CA (122)</a></span><span><a href="../helena-mt/">Grayer in 2032: Helena, MT (125) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"grand-island-ne","city":"Grand Island","state":"NE","obs":{"total":133.1,"rank":39,"sd":42.1,"b":[18.3,75.6,39.2,49.4,182.6]},"f2032":{"q":[83.2,101.0,122.7,147.4,177.1],"b":[20.7,70.6,31.4,43.8,198.5],"p_grayer":0.395,"rank":38},"f2052":{"q":[73.5,94.1,117.5,148.4,188.1],"b":[17.3,69.4,30.8,42.6,204.9],"p_grayer":0.374,"rank":37}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/grand-island-ne/#forecast">Continue to Grand Island, NE forecast</a>.</p>
+<script>location.replace("../../../city/grand-island-ne/#forecast");</script>
 </body>
 </html>

@@ -1,4 +1,5 @@
-/* Noctilucent Atlas - /future/ design system (Neon review, implemented).
+/* Noctilucent Atlas design system (Neon review, implemented) - the unified
+   gray-sky cities site: observed 1991-2020 record + TimesFM extrapolation.
    Dark-mode-first twilight observatory. See NEON_REVIEW.md. */
 :root{
   --bg-void:#090d14;--bg-surface:#101722;--bg-elevated:#172131;--bg-hover:#1e2b40;
@@ -52,6 +53,7 @@ a:hover{text-decoration:underline}
   backdrop-filter:blur(14px) saturate(125%);border-bottom:1px solid var(--border-subtle)}
 .topbar .brand{font-family:var(--font-display);font-weight:600;color:var(--ink-primary);
   letter-spacing:-.02em;white-space:nowrap}
+.topbar .brand:hover{text-decoration:none;color:var(--horizon-accent)}
 .topbar nav{display:flex;gap:6px;align-items:center}
 .realm{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.06em;
   padding:6px 10px;border-radius:999px;border:1px solid var(--border-subtle);
@@ -107,15 +109,15 @@ input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
 .mapstage{position:relative;background:var(--bg-surface);
   border:1px solid var(--border-subtle);border-radius:16px;padding:10px;
   box-shadow:inset 0 1px 0 var(--specular-top)}
-#futuremap{width:100%;height:auto;display:block}
-#futuremap .state{fill:#131c2b;stroke:#24344c;stroke-width:.7}
-#futuremap .inset-box{fill:none;stroke:var(--border-strong);stroke-dasharray:3 4}
-#futuremap .inset-label{fill:var(--ink-muted);font-family:var(--font-mono);
+#atlasmap{width:100%;height:auto;display:block}
+#atlasmap .state{fill:#131c2b;stroke:#24344c;stroke-width:.7}
+#atlasmap .inset-box{fill:none;stroke:var(--border-strong);stroke-dasharray:3 4}
+#atlasmap .inset-label{fill:var(--ink-muted);font-family:var(--font-mono);
   font-size:9px;letter-spacing:.14em}
-#futuremap .dot{cursor:pointer;stroke:#090d14;stroke-width:.8}
-#futuremap .dot:focus{outline:none;stroke:var(--horizon-accent);stroke-width:2}
-#futuremap .halo{pointer-events:none}
-#futuremap .hit{fill:transparent;cursor:pointer}
+#atlasmap .dot{cursor:pointer;stroke:#090d14;stroke-width:.8}
+#atlasmap .dot:focus{outline:none;stroke:var(--horizon-accent);stroke-width:2}
+#atlasmap .halo{pointer-events:none}
+#atlasmap .hit{fill:transparent;cursor:pointer}
 .map-hud{position:absolute;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
   background:var(--bg-glass);backdrop-filter:blur(14px) saturate(125%);
   border:1px solid var(--border-subtle);border-radius:12px;padding:8px 12px;
@@ -165,7 +167,7 @@ input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
 
 /* Shifting skies */
 .shift-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.dumbbell-row{display:grid;grid-template-columns:118px 1fr 86px;gap:10px;
+.dumbbell-row{display:grid;grid-template-columns:136px 1fr 86px;gap:10px;
   align-items:center;padding:6px 0;border-bottom:1px solid var(--border-subtle)}
 .dumbbell-row .city{font-size:.9rem;color:var(--ink-primary)}
 .dumbbell-row .city a{color:var(--ink-primary)}
@@ -231,6 +233,94 @@ footer{color:var(--ink-muted);font-size:.86rem;margin-top:48px;
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap}
 
+
+/* ---- Merged observed-site components, dark variants ---- */
+.lede{font-size:1.08rem;color:var(--ink-secondary);max-width:62ch}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);
+  border-radius:14px;padding:16px 18px;margin:16px 0;
+  box-shadow:inset 0 1px 0 var(--specular-top)}
+.card.caveats{border-left:3px solid var(--signal-caveat);
+  background:linear-gradient(0deg,var(--signal-caveat-bg),var(--signal-caveat-bg)),var(--bg-surface)}
+.card.callout{border-left:3px solid var(--horizon-accent)}
+.card h2{margin-top:0}
+.chartscroll{overflow-y:auto;max-height:78vh;border:1px solid var(--border-subtle);
+  border-radius:14px;background:var(--bg-surface)}
+.chartscroll .recharts-wrapper{margin:0 auto}
+img.chart{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--border-subtle);border-radius:14px;margin:12px 0}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;
+  background:var(--bg-hover);color:var(--ink-secondary);font-size:.78rem;
+  font-family:var(--font-mono)}
+.gray{font-weight:700;color:var(--ink-primary)}
+.citylink{color:var(--ink-primary);font-weight:600}
+.addcmp{appearance:none;border:1px solid var(--border-strong);
+  background:var(--bg-elevated);color:var(--horizon-accent);border-radius:999px;
+  width:32px;height:32px;line-height:1;cursor:pointer;font-size:1rem;
+  vertical-align:middle;margin-left:6px}
+.addcmp:hover{background:var(--bg-hover)}
+.cmpsearch{position:relative;flex:1 1 240px;max-width:420px}
+.cmpsearch input{width:100%}
+.cmpresults{position:absolute;left:0;right:0;top:calc(100% + 4px);
+  background:var(--bg-elevated);border:1px solid var(--border-strong);
+  border-radius:12px;box-shadow:0 12px 32px rgba(4,8,15,.5);z-index:20;
+  overflow:hidden;display:none}
+.cmpresults button{display:flex;justify-content:space-between;align-items:center;
+  width:100%;border:0;background:transparent;padding:11px 14px;font-size:.98rem;
+  cursor:pointer;text-align:left;color:var(--ink-primary);font:inherit}
+.cmpresults button:hover{background:var(--bg-hover)}
+.cmptablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--border-subtle);border-radius:14px;background:var(--bg-surface)}
+.cmptable th{position:static;cursor:default}
+.cmptable th:first-child,.cmptable td:first-child{text-align:left;position:sticky;
+  left:0;background:var(--bg-surface);z-index:1}
+.cmptable thead th:first-child{background:var(--bg-elevated)}
+td.best{background:rgba(46,184,155,.16);color:var(--ink-primary);font-weight:700}
+td.worst{background:rgba(234,140,114,.16);color:var(--ink-primary);font-weight:700}
+.tip{background:var(--bg-elevated);border:1px solid var(--border-strong);
+  border-radius:10px;padding:10px 12px;box-shadow:0 12px 32px rgba(4,8,15,.5);
+  font-size:.9rem;color:var(--ink-secondary)}
+.tip b{display:block;margin-bottom:4px;color:var(--ink-primary)}
+.tip .row{display:flex;justify-content:space-between;gap:18px}
+.fc-cell .med{font-weight:700;color:var(--ink-primary)}
+.fc-cell .pi{display:block;color:var(--ink-muted);font-size:.74rem}
+#tbl td.city,#tbl th.city{text-align:left}
+#tbl{font-size:.86rem}
+#tbl th,#tbl td{padding:8px 6px}
+#tbl th{white-space:normal;line-height:1.3}
+#tbl td.city{white-space:normal;min-width:148px;line-height:1.3}
+#tbl th:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:-2px}
+.backlink{display:inline-block;margin:20px 0 2px;font-weight:600}
+.statgrid{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-size:.92rem}
+.statgrid b{display:block;font-size:1.12rem;color:var(--ink-primary);
+  font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.heatwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.heat{display:grid;grid-template-columns:44px repeat(12,minmax(30px,1fr));
+  gap:2px;min-width:520px;font-size:.78rem}
+.heat .hc{height:18px;border-radius:3px}
+.heat .hl{display:flex;align-items:center;color:var(--ink-muted);
+  font-family:var(--font-mono)}
+.heat .hm{text-align:center;color:var(--ink-muted);font-family:var(--font-mono)}
+.replayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.replayctl input[type=range]{flex:1 1 180px;min-height:36px;accent-color:var(--horizon-accent)}
+.yearread{font-family:var(--font-mono);font-size:1.5rem;font-weight:700;
+  min-width:74px;color:var(--ink-primary)}
+section{scroll-margin-top:72px}
+h2[id]{scroll-margin-top:72px}
+@media (max-width:640px){
+  .chartscroll{max-height:70vh}
+  #tbl [data-key="pop"],#tbl [data-key="coverage"],#tbl [data-key="tier_rank"],
+  #tbl [data-key="years"],#tbl [data-key="tier"],#tbl [data-key="partly"],
+  #tbl [data-key="dry"],#tbl [data-key="snow"],#tbl [data-key="rain"],
+  #tbl [data-key="blue"]{display:none}
+  #tbl th{white-space:normal;line-height:1.25}
+  #tbl th,#tbl td{padding:7px 4px}
+  #tbl td.city{white-space:normal;min-width:96px;line-height:1.3}
+  .fc-cell .pi{font-size:.68rem}
+  .controls #q{flex:1 1 100%}
+  .addcmp{width:34px;height:34px;margin-left:4px}
+  .cmpsearch{max-width:none}
+}
+
 @media (max-width:1024px){
   .hero{grid-template-columns:1fr}
   .shift-grid{grid-template-columns:1fr}
@@ -238,19 +328,17 @@ footer{color:var(--ink-muted);font-size:.86rem;margin-top:48px;
 @media (max-width:640px){
   main{padding:0 14px 56px}
   .topbar{gap:6px;padding:6px 10px;height:auto;min-height:56px;flex-wrap:wrap}
-  .topbar .brand{display:none}
-  .topbar .realm:first-child{display:none}
+  .topbar nav{display:none}
   .realm{padding:5px 8px;font-size:.66rem}
   .seg button{padding:8px 10px;font-size:.74rem}
   .telemetry{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .telemetry .v{font-size:1.15rem}
   .map-hud{position:static;margin-bottom:8px;backdrop-filter:none}
-  .map-hud.tr{display:none}
+  .map-hud.tr{display:flex}
   .year-readout{font-size:1.4rem}
   .triad{grid-template-columns:1fr}
   .dumbbell-row{grid-template-columns:96px 1fr 74px}
   th,td{padding:8px 7px}
-  [data-col="pop"],[data-col="tier"],[data-col="obs"],[data-col="rank"]{display:none}
   .controls input[type=search]{min-width:0;flex:1}
   .btn,.seg button{min-height:44px}
 }

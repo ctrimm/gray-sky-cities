@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Louisville, KY in 2032 and 2052: gray-sky forecast (205 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Louisville, KY averaged 203 total gray days a year in 1991-2020. TimesFM extrapolates a median of 205 in 2032 (80% PI 185-222) and 205 in 2052 (80% PI 183-222).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/louisville-ky/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Louisville, KY forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/louisville-ky/">
+<meta http-equiv="refresh" content="0; url=../../../city/louisville-ky/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/louisville-ky/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Large city · pop. 641,962 · station LOUISVILLE, KY · coverage 97%</p>
-<h1>Louisville, KY</h1>
-<p class="subhead">Louisville, KY averaged 203 total gray days a year in 1991-2020. TimesFM extrapolates a median of 205 in 2032 (80% PI 185-222) and 205 in 2052 (80% PI 183-222).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">203</div>
-<div class="muted small">total gray days/yr · rank #156 of 190<br>
-year-to-year SD 13 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">205</div>
-<div class="muted small">80% PI 185-222 · shift +2 d<br>
-P(grayer than average) 56% · rank #156</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">205</div>
-<div class="muted small">80% PI 183-222 · shift +2 d<br>
-P(grayer than average) 55% · rank #160</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 13 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>13</td><td>12 (-1)</td><td>12 (-1)</td></tr><tr><td class="city">Rain</td><td>115</td><td>118 (+3)</td><td>117 (+2)</td></tr><tr><td class="city">Dry overcast</td><td>75</td><td>75 (+0)</td><td>76 (+1)</td></tr><tr><td class="city">Partly cloudy</td><td>100</td><td>104 (+4)</td><td>106 (+6)</td></tr><tr><td class="city">Blue/clear</td><td>62</td><td>55 (-7)</td><td>54 (-8)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=louisville-ky">Compare Louisville in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../muskegon-mi/">&larr; Less gray in 2032: Muskegon, MI (204)</a></span><span><a href="../harrisburg-pa/">Grayer in 2032: Harrisburg, PA (205) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"louisville-ky","city":"Louisville","state":"KY","obs":{"total":202.7,"rank":156,"sd":12.6,"b":[12.6,114.8,75.3,100.2,62.1]},"f2032":{"q":[185.1,195.0,205.1,214.2,221.7],"b":[11.7,118.0,75.4,104.5,55.4],"p_grayer":0.559,"rank":156},"f2052":{"q":[183.4,194.1,204.7,214.1,222.2],"b":[11.5,117.3,75.9,105.9,54.4],"p_grayer":0.547,"rank":160}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/louisville-ky/#forecast">Continue to Louisville, KY forecast</a>.</p>
+<script>location.replace("../../../city/louisville-ky/#forecast");</script>
 </body>
 </html>

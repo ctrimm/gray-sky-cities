@@ -1,82 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-horizon="2032">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Long Beach, CA in 2032 and 2052: gray-sky forecast (54 gray days, TimesFM extrapolation)</title>
-<meta name="description" content="Long Beach, CA averaged 75 total gray days a year in 1991-2020. TimesFM extrapolates a median of 54 in 2032 (80% PI 29-89) and 58 in 2052 (80% PI 24-105).">
-<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/future/city/long-beach-ca/">
-<link rel="stylesheet" href="../../future.css">
+<title>Moved: Long Beach, CA forecast</title>
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/city/long-beach-ca/">
+<meta http-equiv="refresh" content="0; url=../../../city/long-beach-ca/#forecast">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar">
-<span class="brand">Gray-Sky Cities</span>
-<nav aria-label="Realm">
-<a class="realm" href="../../../">Observed 1991-2020</a>
-<a class="realm active" href="../../" aria-current="page">Forecast Atlas</a>
-</nav>
-<span class="spacer"></span>
-<span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
-</span>
-</header>
-<main>
-<p style="margin-top:20px"><a href="../../">&larr; Forecast Atlas</a> ·
-<a href="../../../city/long-beach-ca/">View 1991-2020 observed page</a></p>
-<p class="eyebrow">Mid city · pop. 450,469 · station LONG BEACH, CA · coverage 100%</p>
-<h1>Long Beach, CA</h1>
-<p class="subhead">Long Beach, CA averaged 75 total gray days a year in 1991-2020. TimesFM extrapolates a median of 54 in 2032 (80% PI 29-89) and 58 in 2052 (80% PI 24-105).</p>
-<div class="triad">
-<div class="card"><div class="lab">1991-2020 observed</div>
-<div class="big">75</div>
-<div class="muted small">total gray days/yr · rank #5 of 190<br>
-year-to-year SD 22 d</div></div>
-<div class="card f32"><div class="lab">2032 extrapolation</div>
-<div class="big">54</div>
-<div class="muted small">80% PI 29-89 · shift -21 d<br>
-P(grayer than average) 22% · rank #4</div></div>
-<div class="card f52"><div class="lab">2052 extrapolation</div>
-<div class="big">58</div>
-<div class="muted small">80% PI 24-105 · shift -17 d<br>
-P(grayer than average) 32% · rank #5</div></div>
-</div>
-<div class="epistemic-strip">Historical year-to-year standard deviation is 22 gray days. The 2032 80% interval overlaps the 1991-2020 average and the 2052 interval overlaps it: treat the median shift as weak signal inside wide statistical fog.</div>
-
-<h2>Trajectory 1991-2052</h2>
-<p>Solid line: observed yearly total gray. Dashed line and nested bands:
-TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
-is where observation ends.</p>
-<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
-
-<h2>Five-bucket composition shift</h2>
-<p>Observed versus extrapolated bucket medians, gray buckets contiguous on the
-left. White whiskers mark the 80% interval for total gray; the dashed line is
-the 1991-2020 average.</p>
-<div class="chartbox"><div id="bucket-chart"></div></div>
-<div class="tablewrap" style="max-height:none"><table><thead><tr><th class="city">Bucket</th><th>1991-2020</th><th>2032</th><th>2052</th></tr></thead><tbody><tr><td class="city">Snow</td><td>0</td><td>0 (+0)</td><td>0 (+0)</td></tr><tr><td class="city">Rain</td><td>35</td><td>33 (-2)</td><td>34 (-0)</td></tr><tr><td class="city">Dry overcast</td><td>40</td><td>21 (-19)</td><td>23 (-17)</td></tr><tr><td class="city">Partly cloudy</td><td>116</td><td>88 (-28)</td><td>110 (-7)</td></tr><tr><td class="city">Blue/clear</td><td>174</td><td>223 (+49)</td><td>198 (+24)</td></tr></tbody></table></div>
-
-<h2>Seasonal shift, <span class="horizon-year">2032</span></h2>
-<p>Gray share of days by month: observed curve versus extrapolated median with
-80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
-<div class="chartbox"><div id="seasonal-chart"></div></div>
-<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
-<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
-
-<p style="margin-top:28px"><a href="../../?compare=long-beach-ca">Compare Long Beach in the Forecast Atlas</a></p>
-<nav class="prevnext" aria-label="Neighboring cities by 2032 projected gray">
-<span><a href="../bakersfield-ca/">&larr; Less gray in 2032: Bakersfield, CA (51)</a></span><span><a href="../roswell-nm/">Grayer in 2032: Roswell, NM (56) &rarr;</a></span>
-</nav>
-<footer>TimesFM statistical extrapolation from 1991-2020 NOAA station data (not
-a physical climate model). Intervals crossing the historical average indicate
-no statistically distinct shift.</footer>
-</main>
-<script src="../../../vendor/prop-types.min.js"></script>
-<script src="../../../vendor/react.production.min.js"></script>
-<script src="../../../vendor/react-dom.production.min.js"></script>
-<script src="../../../vendor/Recharts.js"></script>
-<script>window.CITY_FC={"slug":"long-beach-ca","city":"Long Beach","state":"CA","obs":{"total":74.6,"rank":5,"sd":22.3,"b":[0.0,34.9,39.7,116.3,174.0]},"f2032":{"q":[29.3,40.4,53.8,71.2,89.4],"b":[0.0,33.2,20.6,88.2,223.0],"p_grayer":0.222,"rank":4},"f2052":{"q":[23.8,38.8,57.5,80.6,105.0],"b":[0.0,34.4,23.1,109.7,197.8],"p_grayer":0.315,"rank":5}};</script>
-<script src="../../future-city.js"></script>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="../../../city/long-beach-ca/#forecast">Continue to Long Beach, CA forecast</a>.</p>
+<script>location.replace("../../../city/long-beach-ca/#forecast");</script>
 </body>
 </html>

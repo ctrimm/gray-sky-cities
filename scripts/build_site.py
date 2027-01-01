@@ -1,13 +1,31 @@
 #!/usr/bin/env python3
-"""Generate the GitHub Pages site in docs/ from the bundled CSVs.
+"""Generate the unified GitHub Pages site in docs/.
 
-Index page plus one static subroute per city at docs/city/<slug>/index.html
-(clean shareable URLs on GitHub Pages, no JS routing). Interactive pages:
-Recharts stacked-bar charts and a pre-rendered SVG US map (state outlines
-projected at build time from scripts/data/states-10m.json, us-atlas /
-Census TIGER), embedded JSON data, vendored JS shared from docs/vendor/
-(prop-types, React, ReactDOM, Recharts UMD builds; no CDN), chart PNGs
-copied into docs/ as downloads. Re-run after regenerating data or charts.
+One site, one identity: the Noctilucent Atlas dark twilight design (Neon
+review, NEON_REVIEW.md) covers both the observed 1991-2020 record and the
+TimesFM extrapolation to 2032/2052. This builder generates everything:
+
+- docs/index.html - hero + epistemic honesty plaque, map with 1991-2052
+  year scrubber (regime pill flips at 2020, uncertainty halos in forecast
+  years, Total/Shift/Uncertainty encodings), Recharts overall + by-tier
+  rankings, Shifting Skies dumbbells, compare (bucket bars + trajectories
+  with 80% bands, shareable ?compare=), sticky-header data table with
+  search/sort/tier filter/CCD toggle plus 2032 and 2052 median [80% PI]
+  columns, Pittsburgh callout, caveats/sources, downloadable PNGs.
+- docs/city/<slug>/index.html - observed seasonal/heatmap/replay plus a
+  forecast section (id="forecast": horizon triad, fan chart, bucket
+  composition shift, seasonal ribbon), prev/next by observed gray.
+- docs/future/index.html and docs/future/city/<slug>/index.html -
+  meta-refresh redirects into the unified site (the old /future/ Forecast
+  Atlas URLs keep working). No other /future/ assets are emitted.
+- docs/assets/{atlas.css,atlas-home.js,atlas-city.js} copied from
+  scripts/site/; docs/data/{forecast.json,future-series.json,
+  monthly-yearly.json}; sitemap.xml (191 URLs, no /future/), robots.txt.
+
+Forecasts are a statistical extrapolation, not a climate projection;
+intervals are rendered wherever a forecast number appears. Re-run after
+regenerating data or charts. scripts/build_future.py is retired and just
+delegates here.
 """
 import csv
 import json
@@ -19,6 +37,7 @@ import shutil
 REPO = pathlib.Path(__file__).resolve().parent.parent
 DATA = REPO / "src/gray_sky_mcp/data"
 DOCS = REPO / "docs"
+SITE = "https://ctrimm.github.io/gray-sky-cities"
 
 
 def read_csv(name):
@@ -29,6 +48,9 @@ def read_csv(name):
 fb = read_csv("gray-sky-five-bucket.csv")
 ccd = read_csv("gray-sky-rankings.csv")
 assert len(fb) == len(ccd) == 190
+forecast = json.loads((DATA / "forecast.json").read_text(encoding="utf-8"))
+fc_cities = forecast["cities"]
+monthly = json.loads((DATA / "monthly-yearly.json").read_text(encoding="utf-8"))
 
 fb_sorted = sorted(fb, key=lambda r: float(r["total_gray"]))
 fb_overall = {(r["city"], r["state"]): i + 1 for i, r in enumerate(fb_sorted)}
@@ -36,19 +58,31 @@ ccd_sorted = sorted(ccd, key=lambda r: float(r["overcast_cloudy_days"]))
 ccd_overall = {(r["city"], r["state"]): i + 1 for i, r in enumerate(ccd_sorted)}
 ccd_by_key = {(r["city"], r["state"]): r for r in ccd}
 
+
 def slugify(city, state):
     base = re.sub(r"[^a-z0-9]+", "-", city.lower()).strip("-")
     st = "dc" if state == "D.C." else state.lower()
     return f"{base}-{st}"
 
 
+def fc_summary(c):
+    def horizon(h):
+        return {"q": [round(v, 1) for v in h["q"]],
+                "b": [round(v, 1) for v in h["b"]],
+                "p": round(h["p_grayer"], 3), "rank": h["rank"]}
+    return {"sd": round(c["obs"]["sd"], 1),
+            "f2032": horizon(c["f2032"]), "f2052": horizon(c["f2052"])}
+
+
 rows = []
-for r in fb_sorted:
+for r in fb_sorted:  # least -> most observed total gray (map dot order)
     key = (r["city"], r["state"])
     c = ccd_by_key[key]
+    slug = slugify(r["city"], r["state"])
+    assert slug in fc_cities, f"no forecast for {slug}"
     rows.append({
         "city": r["city"], "state": r["state"], "tier": r["tier"],
-        "slug": slugify(r["city"], r["state"]),
+        "slug": slug,
         "pop": int(r["pop"]), "lat": float(r["lat"]), "lon": float(r["lon"]),
         "station": r["station"],
         "fb": {
@@ -69,35 +103,55 @@ for r in fb_sorted:
             "snow": float(c["snow_days_1991_2020"]),
             "years": int(c["cloud_record_years"]),
         },
+        "fc": fc_summary(fc_cities[slug]),
     })
+assert len(rows) == len(fc_cities) == 190
+by_slug = {r["slug"]: r for r in rows}
+
+# Year-by-year series for the map scrubber + compare trajectories,
+# lazy-fetched by the homepage. City pages embed only their own slice.
+series = {slug: {"obs_y": c["obs_y"], "fc_y": c["fc_y"], "m_obs": c["m_obs"],
+                 "m_2032": c["m_2032"], "m_2052": c["m_2052"]}
+          for slug, c in fc_cities.items()}
 
 # ---------------------------------------------------------------- US map ---
 # Albers conic projection, d3 geoAlbersUsa arrangement: CONUS plus Alaska
 # (0.35 scale) and Hawaii insets along the bottom. State outlines are
 # decoded from the vendored us-atlas topojson and projected here so the
-# page needs no geo libraries at runtime.
+# page needs no geo libraries at runtime. Dark variant with uncertainty
+# halos (halo radius/opacity driven by atlas-home.js in forecast years).
 
 def albers(lon0, lat0, phi1, phi2):
     p1, p2, p0 = map(math.radians, (phi1, phi2, lat0))
     n = 0.5 * (math.sin(p1) + math.sin(p2))
-    theta = lambda lon: n * math.radians(lon - lon0)
     c = math.cos(p1) ** 2 + 2 * n * math.sin(p1)
     rho = lambda lat: math.sqrt(max(c - 2 * n * math.sin(math.radians(lat)), 0)) / n
     rho0 = rho(lat0)
 
     def project(lon, lat):
-        t, r = theta(lon), rho(lat)
+        t = n * math.radians(lon - lon0)
+        r = rho(lat)
         return (r * math.sin(t), rho0 - r * math.cos(t))
     return project
 
 
-PROJ = {
-    "conus": albers(-96, 37.5, 29.5, 45.5),
-    "ak": albers(-154, 58.5, 55, 65),
-    "hi": albers(-157, 19.9, 8, 18),
-}
+PROJ = {"conus": albers(-96, 37.5, 29.5, 45.5),
+        "ak": albers(-154, 58.5, 55, 65),
+        "hi": albers(-157, 19.9, 8, 18)}
 REGION = {"02": "ak", "15": "hi"}  # FIPS: Alaska, Hawaii; 72 Puerto Rico skipped
 MAP_W, MAP_H = 960, 600
+RAMP = [(48, (56, 152, 236)), (115, (107, 184, 232)), (175, (159, 176, 196)),
+        (235, (108, 122, 140)), (292, (59, 70, 87))]
+
+
+def ramp_color(v):
+    v = max(48, min(292, v))
+    for (v0, c0), (v1, c1) in zip(RAMP, RAMP[1:]):
+        if v <= v1:
+            t = (v - v0) / (v1 - v0)
+            rgb = tuple(round(a + (b - a) * t) for a, b in zip(c0, c1))
+            return "#%02x%02x%02x" % rgb
+    return "#3b4657"
 
 
 def decode_topojson(path):
@@ -126,11 +180,9 @@ def decode_topojson(path):
         if geom["id"] in ("60", "66", "69", "72", "78"):  # territories
             continue
         polys = geom["arcs"] if geom["type"] == "MultiPolygon" else [geom["arcs"]]
-        states.append({
-            "id": geom["id"], "name": geom["properties"]["name"],
-            "region": REGION.get(geom["id"], "conus"),
-            "polys": [[ring(r) for r in poly] for poly in polys],
-        })
+        states.append({"id": geom["id"], "name": geom["properties"]["name"],
+                       "region": REGION.get(geom["id"], "conus"),
+                       "polys": [[ring(r) for r in poly] for poly in polys]})
     return states
 
 
@@ -158,13 +210,12 @@ def build_map_svg():
             pts += [p for poly in s["proj"] for ring in poly for p in ring]
         projected[region] = pts
     # CONUS fills the frame; AK/HI insets overlay the empty bottom-left.
-    # AK raw extent is wide (Aleutians); fit by width so it stays compact.
     boxes = {"conus": (4, 0, MAP_W - 8, 508),
              "ak": (2, MAP_H - 172, 238, 168),
              "hi": (246, MAP_H - 112, 152, 108)}
     tf = {r: fit_transform(projected[r], boxes[r]) for r in PROJ}
 
-    def path_d(polys):
+    def path_d(polys, tf_cur):
         out = []
         for poly in polys:
             for ring in poly:
@@ -178,238 +229,238 @@ def build_map_svg():
                     out.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
         return "".join(out)
 
-    parts = [f'<svg id="usmap" viewBox="0 0 {MAP_W} {MAP_H}" role="img" '
-             'aria-label="Map of the United States with 190 cities colored by total gray days">']
+    parts = [f'<svg id="atlasmap" viewBox="0 0 {MAP_W} {MAP_H}" role="img" '
+             'aria-label="Map of the United States with 190 cities colored by '
+             'total gray days, scrubbed from 1991 to 2052">',
+             '<defs>'
+             '<radialGradient id="halo-2032"><stop offset="0%" stop-color="#5cc8ff" '
+             'stop-opacity="0.48"/><stop offset="55%" stop-color="#5cc8ff" '
+             'stop-opacity="0.18"/><stop offset="100%" stop-color="#5cc8ff" '
+             'stop-opacity="0"/></radialGradient>'
+             '<radialGradient id="halo-2052"><stop offset="0%" stop-color="#b4a0ff" '
+             'stop-opacity="0.48"/><stop offset="55%" stop-color="#b4a0ff" '
+             'stop-opacity="0.18"/><stop offset="100%" stop-color="#b4a0ff" '
+             'stop-opacity="0"/></radialGradient></defs>']
     for s in states:
-        tf_cur = tf[s["region"]]
-        parts.append(f'<path class="state" d="{path_d(s["proj"])}">'
+        parts.append(f'<path class="state" d="{path_d(s["proj"], tf[s["region"]])}">'
                      f'<title>{s["name"]}</title></path>')
+    parts.append('<rect class="inset-box" x="2" y="424" width="240" height="174" rx="8"/>'
+                 '<text class="inset-label" x="10" y="440">ALASKA</text>'
+                 '<rect class="inset-box" x="246" y="484" width="156" height="114" rx="8"/>'
+                 '<text class="inset-label" x="254" y="500">HAWAII</text>')
     radius = {"small": 3.4, "mid": 4.4, "large": 5.6}
-    hits, dots = [], []
+    halos, hits, dots = [], [], []
     for r in rows:  # least gray first so grayest dots draw on top
         region = {"AK": "ak", "HI": "hi"}.get(r["state"], "conus")
         x, y = tf[region](PROJ[region](r["lon"], r["lat"]))
-        f = r["fb"]
-        info = (f'{r["city"]}, {r["state"]} ({r["tier"]}) - {f["total"]:.0f} total gray days '
-                f'(snow {f["snow"]:.0f}, rain {f["rain"]:.0f}, dry overcast {f["dry"]:.0f}, '
-                f'partly {f["partly"]:.0f}, blue {f["blue"]:.0f})')
-        # Invisible larger hit circles go under all dots (see below) so a
-        # neighbor's hit area never steals an exact click on a dot.
-        hits.append(
-            f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="18" '
-            f'data-city="{r["city"]}, {r["state"]}" data-slug="{r["slug"]}" '
-            f'data-info="{info}"></circle>')
+        f32 = r["fc"]["f2032"]["q"]
+        halos.append(f'<circle class="halo" cx="{x:.1f}" cy="{y:.1f}" r="0" opacity="0"/>')
+        # Invisible larger hit circles go under all dots so a neighbor's
+        # hit area never steals an exact click on a dot.
+        hits.append(f'<circle class="hit" cx="{x:.1f}" cy="{y:.1f}" r="18"/>')
         dots.append(
             f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="{radius[r["tier"]]}" '
-            f'fill="{gray_color(f["total"])}" data-city="{r["city"]}, {r["state"]}" '
-            f'data-slug="{r["slug"]}" data-info="{info}" tabindex="0" role="link" '
-            f'aria-label="{r["city"]}, {r["state"]}: {f["total"]:.0f} total gray days. Open city page.">'
-            f'<title>{r["city"]}, {r["state"]}: {f["total"]:.0f} total gray days</title></circle>')
-    parts.extend(hits)
-    parts.extend(dots)
-    parts.append("</svg>")
+            f'fill="{ramp_color(f32[2])}" tabindex="0" role="link" '
+            f'aria-label="{r["city"]}, {r["state"]}: {r["fb"]["total"]:.0f} gray days '
+            f'1991-2020, {f32[2]:.0f} extrapolated for 2032 (80% PI '
+            f'{f32[0]:.0f}-{f32[4]:.0f}). Open city page.">'
+            f'<title>{r["city"]}, {r["state"]}</title></circle>')
+    parts += ['<g id="map-halos">'] + halos + ['</g><g id="map-hits">'] + hits + \
+             ['</g><g id="map-dots">'] + dots + ['</g></svg>']
     return "".join(parts)
 
 
-COLOR_STOPS = [(48, (47, 127, 196)), (120, (127, 179, 217)),
-               (185, (201, 205, 210)), (240, (122, 128, 138)),
-               (292, (58, 63, 71))]
-
-
-def gray_color(total):
-    for (v0, c0), (v1, c1) in zip(COLOR_STOPS, COLOR_STOPS[1:]):
-        if total <= v1:
-            t = (total - v0) / (v1 - v0)
-            rgb = tuple(round(a + (b - a) * t) for a, b in zip(c0, c1))
-            return "#%02x%02x%02x" % rgb
-    return "#%02x%02x%02x" % COLOR_STOPS[-1][1]
-
-
 MAP_SVG = build_map_svg()
-GRADIENT = ",".join(f"{gray_color(v)} {round((v - 48) / 244 * 100)}%"
-                    for v, _ in COLOR_STOPS)
+GRADIENT = ",".join(f"{ramp_color(v)} {round((v - 48) / 244 * 100)}%"
+                    for v, _ in RAMP)
+FAVICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg "
+           "xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E"
+           "%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E"
+           "%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E\">")
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+               "August", "September", "October", "November", "December"]
+MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 
-TEMPLATE = r"""<!DOCTYPE html>
-<html lang="en">
+
+def topbar(root, nav):
+    links = ""
+    if nav:
+        links = ('<nav aria-label="Sections">'
+                 '<a class="realm" href="#map">Map</a>'
+                 '<a class="realm" href="#rankings">Rankings</a>'
+                 '<a class="realm" href="#shifting">Shifting skies</a>'
+                 '<a class="realm" href="#compare">Compare</a>'
+                 '<a class="realm" href="#table">Table</a></nav>')
+    return f"""<header class="topbar">
+<a class="brand" href="{root}">Gray-Sky Cities</a>
+{links}
+<span class="spacer"></span>
+<span class="seg" role="group" aria-label="Forecast horizon">
+<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+</span>
+</header>"""
+
+
+INDEX_TEMPLATE = """<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%235b6670%27/%3E%3Crect width=%278%27 height=%2716%27 rx=%273%27 fill=%27%232f7fc4%27/%3E%3C/svg%3E">
+__FAVICON__
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gray-sky cities: U.S. cities ranked least to most gray</title>
-<meta name="description" content="190 U.S. cities ranked by gray-sky days: snow, rain, dry overcast, partly cloudy, and blue-sky days summing to 365, from NOAA station records 1991-2020.">
-<style>
-:root{--ink:#1a2733;--muted:#5b6670;--blue:#2f7fc4;--line:#d8e2ea;--bg:#f7fafc;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-main{max-width:1120px;margin:0 auto;padding:24px 18px 64px}
-h1{font-size:2rem;line-height:1.15;margin:8px 0 10px}
-h2{font-size:1.35rem;margin:36px 0 10px}
-p{margin:8px 0}
-.lede{font-size:1.08rem;color:#33424f}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
-.caveats{border-left:4px solid #c47f2f}
-.callout{border-left:4px solid var(--blue)}
-img.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0}
-.chartbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 6px}
-.chartscroll{overflow-y:auto;max-height:78vh;border:1px solid var(--line);border-radius:10px;background:#fff}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:8px 2px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
-.mapwrap{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
-#usmap{width:100%;height:auto;display:block}
-#usmap .state{fill:#eef3f7;stroke:#b9c9d6;stroke-width:.7}
-#usmap .dot{stroke:#fff;stroke-width:.8;opacity:.9;cursor:pointer}
-#usmap .hit{fill:transparent;cursor:pointer}
-#usmap .dot:focus{outline:none;stroke:#1a2733;stroke-width:2;opacity:1}
-#usmap .dot:hover,#usmap .dot:focus{stroke:#1a2733;stroke-width:1.6;opacity:1}
-#maptip{position:absolute;pointer-events:none;background:#1a2733;color:#fff;border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.4;max-width:280px;display:none;z-index:5}
-.gradbar{height:12px;border-radius:6px;margin:10px 2px 4px}
-.gradlabels{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.controls input[type=search]{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;min-width:210px;flex:1 1 210px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:#fff;padding:10px 14px;font-size:.95rem;cursor:pointer;color:var(--ink);min-height:44px}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.tablewrap{overflow:auto;max-height:75vh;background:#fff;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
-table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
-th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #edf2f6}
-thead th{position:sticky;top:0;z-index:3;background:#eef4f9;cursor:pointer;user-select:none;box-shadow:0 1px 0 var(--line)}
-thead th:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.backlink{display:inline-block;margin:4px 0 2px;font-weight:600}
-.prevnext{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
-.prevnext a{font-weight:600}
-th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-td:nth-child(2),th:nth-child(2){position:sticky;left:0;background:#fff;z-index:2}
-thead th:nth-child(2){background:#eef4f9;z-index:4}
-tbody tr:hover td{background:#f2f8fc}
-.badge{display:inline-block;padding:1px 7px;border-radius:999px;background:#e3eef7;color:#205a86;font-size:.8rem}
-.gray{font-weight:700}
-.muted{color:var(--muted);font-size:.92rem}
-a{color:#205a86}
-footer{margin-top:44px;color:var(--muted);font-size:.92rem}
-.addcmp{border:1px solid var(--line);background:#fff;border-radius:999px;width:32px;height:32px;line-height:1;cursor:pointer;font-size:1rem;color:#205a86;vertical-align:middle;margin-left:6px}
-.addcmp:hover{background:#e3eef7}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#e3eef7;color:#174a6e;border-radius:999px;padding:6px 8px 6px 14px;font-weight:600}
-.chip button{border:0;background:#fff;border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:1rem;line-height:1;color:#174a6e}
-.cmpsearch{position:relative;flex:1 1 240px}
-.cmpsearch input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem}
-.cmpresults{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(26,39,51,.16);z-index:10;overflow:hidden;display:none}
-.cmpresults button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;padding:11px 14px;font-size:.98rem;cursor:pointer;text-align:left;color:var(--ink)}
-.cmpresults button:hover{background:#f2f8fc}
-.cmptablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.cmptable th,.cmptable td{text-align:right}
-.cmptable th:first-child,.cmptable td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
-.cmptable thead th:first-child{background:#eef4f9}
-td.best{background:#e6f4ea;font-weight:700}
-td.worst{background:#fdecec;font-weight:700}
-.citylink{cursor:pointer;color:#205a86;font-weight:600;text-decoration:none}
-.citylink:hover{text-decoration:underline}
-#detail{display:none}
-#detail.open{display:block}
-.detailhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
-.detailhead h2{margin:0}
-.closebtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:.95rem;min-height:40px}
-.statgrid{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0;font-size:.95rem}
-.statgrid b{display:block;font-size:1.15rem}
-.heatwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.heat{display:grid;grid-template-columns:44px repeat(12,minmax(30px,1fr));gap:2px;min-width:520px;font-size:.78rem}
-.heat .hc{height:18px;border-radius:3px}
-.heat .hl{display:flex;align-items:center;color:var(--muted)}
-.heat .hm{text-align:center;color:var(--muted)}
-.replayctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-.replayctl input[type=range]{flex:1 1 180px;min-height:36px}
-.playbtn{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer;min-height:44px;min-width:96px}
-.yearread{font-size:1.5rem;font-weight:700;min-width:74px}
-.tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(26,39,51,.14);font-size:.9rem}
-.tip b{display:block;margin-bottom:4px}
-.tip .row{display:flex;justify-content:space-between;gap:18px}
-@media (min-width:641px){
-  #tbl{table-layout:fixed}
-  #tbl th:nth-child(1){width:6%}#tbl th:nth-child(2){width:19%}
-  #tbl th:nth-child(3){width:7%}#tbl th:nth-child(4){width:11%}
-  #tbl th:nth-child(5){width:6%}#tbl th:nth-child(6){width:6%}
-  #tbl th:nth-child(7){width:10%}#tbl th:nth-child(8){width:7%}
-  #tbl th:nth-child(9){width:6%}#tbl th:nth-child(10){width:7%}
-  #tbl th:nth-child(11){width:8%}#tbl th:nth-child(12){width:7%}
-  #tbl td{overflow:hidden;text-overflow:ellipsis}
-  #tbl td:nth-child(2){overflow:visible}
-}
-@media (max-width:640px){
-  main{padding:14px 10px 48px}
-  h1{font-size:1.55rem}
-  h2{font-size:1.18rem;margin:28px 0 8px}
-  .card{padding:12px 12px}
-  .lede{font-size:1rem}
-  table{font-size:.86rem}
-  th,td{padding:7px 7px}
-  [data-key="pop"],[data-key="coverage"],[data-key="tier_rank"],[data-key="years"],
-  [data-key="tier"],[data-key="partly"],[data-key="dry"]{display:none}
-  #tbl th{white-space:normal;font-size:.78rem;line-height:1.25}
-  #tbl th,#tbl td{padding:7px 4px}
-  #tbl td:nth-child(2){white-space:normal;min-width:112px;line-height:1.3}
-  #tbl{font-size:.84rem}
-  .addcmp{width:34px;height:34px;margin-left:4px}
-  .controls input[type=search]{min-width:0}
-  .seg{flex:1 1 auto}
-  .seg button{flex:1;padding:10px 6px}
-  .chartscroll{max-height:70vh}
-}
-</style>
+<title>Gray-sky cities: 190 U.S. cities ranked least to most gray, observed 1991-2020 and extrapolated to 2032 and 2052</title>
+<meta name="description" content="190 U.S. cities ranked by gray-sky days (snow, rain, dry overcast, partly cloudy, blue; summing to 365) from NOAA station records 1991-2020, with TimesFM statistical extrapolation to 2032 and 2052 and 80% prediction intervals. Not a climate model.">
+<link rel="canonical" href="__SITE__/">
+<link rel="stylesheet" href="assets/atlas.css">
 </head>
 <body>
+__TOPBAR__
 <main>
-<h1>Gray-sky cities</h1>
-<p><a href="future/"><strong>New: Forecast Atlas</strong> - TimesFM extrapolation of
-these records to 2032 and 2052, with uncertainty intervals (statistical
-extrapolation, not a climate model).</a></p>
-<p class="lede">190 U.S. cities ranked from least to most gray, where every day of the year
-lands in exactly one of five buckets: <strong>snow, rain, dry overcast, partly cloudy,
-or blue/clear</strong>. The buckets sum to 365. Total gray is snow + rain + dry overcast.</p>
-<p>Rainy and snowy days are usually cloudy too, so the five categories only sum to 365
-under a priority rule applied to daily records, 1991-2020: a day with measurable snow
-counts as snow; otherwise a day with measurable rain counts as rain; otherwise the day
-is classified by its average daylight sky cover (overcast, partly cloudy, or blue).
-Cities are grouped by city-proper population: small 25,000-99,999 (63 cities),
-mid-size 100,000-499,999 (91), large 500,000+ (36). Yuma, Arizona is the least gray
-city overall at 48 gray days a year; Hilo, Hawaii is the grayest at 292, almost all rain.</p>
+<section class="hero">
+<div>
+<p class="eyebrow">Gray-sky cities · 190 NOAA stations · observed 1991-2020, extrapolated to 2052</p>
+<h1>How gray is it, and how gray could it get?</h1>
+<p class="subhead">190 U.S. cities ranked from least to most gray, where every
+day of the year lands in exactly one of five buckets: <strong>snow, rain, dry
+overcast, partly cloudy, or blue/clear</strong>. The buckets sum to 365; total
+gray is snow + rain + dry overcast. Then we fed thirty years of daily NOAA
+records into Google's TimesFM time-series model to extrapolate each city to
+2032 and 2052. Every median comes with an 80% prediction interval, because in
+weather history the range is the honest answer.</p>
+<div class="telemetry">
+<div class="stat"><div class="v" id="stat-shift">-</div>
+<div class="k">Median city shift, <span class="horizon-year">2032</span> vs 1991-2020</div></div>
+<div class="stat"><div class="v" id="stat-clear">-</div>
+<div class="k">Cities whose 80% interval clears their average</div></div>
+<div class="stat"><div class="v" id="stat-width">-</div>
+<div class="k">Median 80% interval half-width</div></div>
+</div>
+</div>
+<aside class="plaque" aria-label="What this forecast is and is not">
+<h2>Statistical extrapolation, not a climate model</h2>
+<svg class="fold-schematic" viewBox="0 0 320 64" aria-hidden="true">
+<line x1="8" y1="40" x2="150" y2="36" stroke="#e2eaf4" stroke-width="2"/>
+<line x1="150" y1="8" x2="150" y2="56" stroke="#f0b454" stroke-dasharray="4 3"/>
+<path d="M150,36 L312,14 L312,54 Z" fill="rgba(92,200,255,.14)"/>
+<line x1="150" y1="36" x2="312" y2="34" stroke="#5cc8ff" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="8" y="60" fill="#a8b7ca" font-size="9" font-family="monospace">1991-2020 OBSERVED</text>
+<text x="196" y="60" fill="#a8b7ca" font-size="9" font-family="monospace">2021-2052 EXTRAPOLATED FAN</text>
+</svg>
+<p>TimesFM reads each city's 1991-2020 station series as a numerical sequence
+and projects its statistical patterns forward. It knows nothing about physics,
+greenhouse gas pathways, ocean oscillations, or regional warming feedbacks.</p>
+<ul>
+<li><strong>What this shows:</strong> where each city's historical cloud and
+precipitation trends point if statistical dynamics continue, and how wide the
+uncertainty grows by 2032 and 2052.</li>
+<li><strong>What this is not:</strong> a physical climate projection like CMIP6
+or the National Climate Assessment. An 80% band crossing the historical
+average is honest statistical fog, not a forecast. Hollow or muted marks
+everywhere on this page mean exactly that.</li>
+<li><strong>Why intervals widen:</strong> thirty annual observations are a
+short baseline for noisy weather. By 2052, compounding variance outweighs
+small trend slopes in most cities. Instrument changes (human observers to
+ASOS ceilometers) also contaminate the trends being extrapolated.</li>
+</ul>
+</aside>
+</section>
+
+<p>Rainy and snowy days are usually cloudy too, so the five categories only sum
+to 365 under a priority rule applied to daily records, 1991-2020: a day with
+measurable snow counts as snow; otherwise a day with measurable rain counts
+as rain; otherwise the day is classified by its average daylight sky cover
+(overcast, partly cloudy, or blue). Cities are grouped by city-proper
+population: small 25,000-99,999 (63 cities), mid-size 100,000-499,999 (91),
+large 500,000+ (36). Yuma, Arizona is the least gray city overall at 48 gray
+days a year; Hilo, Hawaii is the grayest at 292, almost all rain.</p>
 
 <div class="card caveats">
 <strong>Read this before quoting a number.</strong>
 <ul>
-<li>The universe is cities with a NOAA Comparative Climatic Data station record, not
-literally every U.S. city. There is no official sky-cover day count for every place.</li>
-<li>Stations are mostly airports, which can differ from downtown near coasts, lakes,
-and mountains.</li>
-<li>Sky cover in 1991-2020 comes mostly from ASOS ceilometers, which see clouds below
-about 12,000 feet; the older NOAA table came from human observers seeing the whole sky.
-That inflates blue days in the interior West (Tucson: 275 blue here vs 193 clear in the
-NOAA table). Total gray is more stable across methods than the blue/partly split, and
-one-or-two-day rank gaps are noise.</li>
-<li>The 365-day sum is by construction of the priority rule, not an official NOAA count.</li>
+<li>The universe is cities with a NOAA Comparative Climatic Data station
+record, not literally every U.S. city. There is no official sky-cover day
+count for every place.</li>
+<li>Stations are mostly airports, which can differ from downtown near coasts,
+lakes, and mountains.</li>
+<li>Sky cover in 1991-2020 comes mostly from ASOS ceilometers, which see
+clouds below about 12,000 feet; the older NOAA table came from human
+observers seeing the whole sky. That inflates blue days in the interior West
+(Tucson: 275 blue here vs 193 clear in the NOAA table). Total gray is more
+stable across methods than the blue/partly split, and one-or-two-day rank
+gaps are noise.</li>
+<li>The 365-day sum is by construction of the priority rule, not an official
+NOAA count.</li>
+<li>Everything past 2020 is TimesFM statistical extrapolation with 80%
+prediction intervals, not a climate projection. No city's 80% interval
+clears its 1991-2020 average at either horizon; the intervals are the
+headline.</li>
 </ul>
 </div>
 
-<h2>Where the gray is</h2>
-<p>Each dot is a city, colored by total gray days and sized by tier
-(small, mid-size, large). Hover or tap a dot for its five buckets.</p>
-<div class="mapwrap">
+<h2 id="map">The map, 1991 to 2052</h2>
+<p>Each dot is a city, colored by total gray days and sized by tier (small,
+mid-size, large). Scrub or play through observed years into the extrapolation:
+the regime pill flips at 2020, and after 2020 each city blooms an uncertainty
+halo sized by its 80% interval; mistier means less certain. Switch the
+encoding to see shift versus the 1991-2020 average (muted dots have intervals
+crossing that average), or interval width itself. Hover or tap a dot for its
+numbers; click to open the city page.</p>
+<div class="mapstage">
+<div class="map-hud tl"><span class="year-readout" id="year-readout">2032</span>
+<span class="regime fc" id="regime-pill">EXTRAPOLATED · TIMESFM</span></div>
+<div class="map-hud tr"><span class="seg" role="group" aria-label="Map encoding">
+<button data-metric="total" aria-pressed="true">Total gray</button>
+<button data-metric="delta" aria-pressed="false">Shift</button>
+<button data-metric="pi" aria-pressed="false">Uncertainty</button>
+</span></div>
 __MAP_SVG__
 <div id="maptip" role="status"></div>
 <div class="gradbar" style="background:linear-gradient(90deg,__GRADIENT__)"></div>
 <div class="gradlabels"><span>48 gray days (Yuma, AZ)</span><span>total gray days per year</span><span>292 (Hilo, HI)</span></div>
+<div class="inspector" id="inspector"></div>
+<div class="scrubber">
+<div class="scrub-row">
+<button class="btn primary" id="play-btn">Play</button>
+<span class="seg" role="group" aria-label="Playback speed">
+<button data-speed="0.5" aria-pressed="false">0.5x</button>
+<button data-speed="1" aria-pressed="true">1x</button>
+<button data-speed="2" aria-pressed="false">2x</button>
+<button data-speed="4" aria-pressed="false">4x</button>
+</span>
+<div class="scrub-track">
+<div class="scrub-rail"></div><div class="scrub-fill" id="scrub-fill"></div>
+<div class="scrub-fold"></div><div class="scrub-thumb" id="scrub-thumb"></div>
+<input type="range" id="year-range" min="1991" max="2052" step="1" value="2032"
+aria-label="Year, 1991 observed to 2052 extrapolated">
+</div>
+</div>
+<div class="scrub-ticks" aria-hidden="true">
+<span style="left:0%">1991</span><span style="left:14.8%">2000</span>
+<span style="left:31.1%">2010</span><span style="left:47.5%">2020</span>
+<span style="left:67.2%">2032</span><span style="left:100%">2052</span>
+</div>
+<div class="bookmarks">
+<button class="btn" data-bookmark="avg">1991-2020 avg</button>
+<button class="btn" data-bookmark="2020">2020</button>
+<button class="btn" data-bookmark="2032">2032</button>
+<button class="btn" data-bookmark="2052">2052</button>
+<span class="muted small" id="baseline-note"></span>
+</div>
+<p class="sr-only" aria-live="polite" id="scrub-live"></p>
+</div>
 </div>
 
-<h2>All 190 cities, least to most total gray</h2>
+<h2 id="rankings">All 190 cities, least to most total gray (1991-2020)</h2>
 <div class="legend" aria-hidden="true">
-<span><i class="sw" style="background:#2f7fc4"></i>Blue/clear</span>
-<span><i class="sw" style="background:#b9d6ea"></i>Partly cloudy</span>
-<span><i class="sw" style="background:#5b6670"></i>Dry overcast</span>
-<span><i class="sw" style="background:#2e8b6e"></i>Rain</span>
-<span><i class="sw" style="background:#d9e6f2"></i>Snow</span>
+<span><i class="sw" style="background:#3898ec"></i>Blue/clear</span>
+<span><i class="sw" style="background:#7fb4dc"></i>Partly cloudy</span>
+<span><i class="sw" style="background:#6c7a8c"></i>Dry overcast</span>
+<span><i class="sw" style="background:#2eb89b"></i>Rain</span>
+<span><i class="sw" style="background:#d6e4f2"></i>Snow</span>
 </div>
 <div class="chartscroll"><div id="chart-overall"><p class="muted" style="padding:12px">Loading chart...</p></div></div>
-<p class="muted">Scroll inside the chart to see all 190 cities. Hover or tap a bar for the full breakdown.</p>
+<p class="muted">Scroll inside the chart to see all 190 cities. Hover or tap a
+bar for the full breakdown; click a bar to open that city's page.</p>
 
 <h2>Least and most gray within each size tier</h2>
 <div class="controls">
@@ -420,10 +471,32 @@ __MAP_SVG__
 </div>
 <div class="chartbox"><div id="chart-tier"><p class="muted" style="padding:12px">Loading chart...</p></div></div>
 
-<h2>Compare cities</h2>
-<p>Pick up to four cities to see them side by side. Click any city name, map dot, or chart bar to open that city's page with seasonal detail. The selection is in the URL,
-so a comparison link can be shared. You can also add a city from the table below
-with its + button.</p>
+<h2 id="shifting">Shifting skies</h2>
+<p>Biggest projected moves in <span class="horizon-year">2032</span>, ranked by
+median shift versus the 1991-2020 average. The bar is the 80% interval, the
+bright core the 50% interval, the dot the median. Hollow dots cross zero: no
+statistically distinct shift. Toggle 2032/2052 in the top bar.</p>
+<div class="controls">
+<span class="seg" role="group" aria-label="Size tier">
+<button data-shift-tier="all" aria-pressed="true">All</button>
+<button data-shift-tier="small" aria-pressed="false">Small</button>
+<button data-shift-tier="mid" aria-pressed="false">Mid-size</button>
+<button data-shift-tier="large" aria-pressed="false">Large</button>
+</span>
+<button class="btn" id="confident-toggle" aria-pressed="false">Stronger signals only (80% PI clears zero)</button>
+</div>
+<p class="muted small" id="shift-note"></p>
+<div class="shift-grid">
+<section class="panel"><h3>Projected clearer</h3><div id="shift-clearer"></div></section>
+<section class="panel"><h3>Projected grayer</h3><div id="shift-grayer"></div></section>
+</div>
+
+<h2 id="compare">Compare cities</h2>
+<p>Pick up to four cities: observed five-bucket bars, trajectories from 1991
+through the 2052 extrapolation with 80% bands, and a side-by-side table. The
+selection is in the URL, so a comparison link can be shared. You can also add
+a city from the table below with its + button, and click any city name, map
+dot, or chart bar to open that city's page.</p>
 <div class="controls">
 <div class="cmpsearch">
 <input type="search" id="cmpq" placeholder="Add a city to compare" aria-label="Add a city to compare" autocomplete="off">
@@ -433,12 +506,20 @@ with its + button.</p>
 </div>
 <div class="chips" id="cmpchips"></div>
 <div class="chartbox"><div id="chart-compare"></div></div>
-<div class="cmptablewrap" style="margin-top:12px"><table class="cmptable" id="cmptable"></table></div>
+<div class="chartbox"><div id="compare-chart"><p class="muted" style="padding:12px">Loading trajectories...</p></div></div>
+<div class="cmptablewrap"><table class="cmptable" id="cmptable"></table></div>
+<p class="micro">Trajectories past 2020 are TimesFM statistical extrapolation
+from 1991-2020 NOAA station data (not a physical climate model). Bands are 80%
+prediction intervals; intervals crossing the historical average indicate no
+statistically distinct shift.</p>
 
-<h2>Explore the data</h2>
-<p>Two datasets: the <strong>five-bucket</strong> classification above (sums to 365), and
-the <strong>NOAA CCD ledger</strong>, where blue + partly + overcast sum to about 365 and
-rain/snow are an overlapping overlay. Click a column header to sort.</p>
+<h2 id="table">Explore the data</h2>
+<p>Two observed datasets: the <strong>five-bucket</strong> classification above
+(sums to 365), and the <strong>NOAA CCD ledger</strong>, where blue + partly +
+overcast sum to about 365 and rain/snow are an overlapping overlay. The last
+two columns are the TimesFM extrapolation: median total gray with its 80%
+prediction interval, muted when the interval crosses the 1991-2020 average.
+Click a column header to sort.</p>
 <div class="controls">
 <input type="search" id="q" placeholder="Search city or state" aria-label="Search city or state">
 <span class="seg" id="tierSeg" role="group" aria-label="Size tier filter">
@@ -453,18 +534,21 @@ rain/snow are an overlapping overlay. Click a column header to sort.</p>
 <p class="muted" id="tblnote"></p>
 
 <div class="card callout">
-<h2 style="margin-top:0">Is Pittsburgh the cloudiest city?</h2>
-<p>By overcast days, no: Pittsburgh averages 203 cloudy days in the NOAA table, behind
-Juneau (280), Seattle (226), Portland (222), Buffalo (208), and others. Its reputation
-comes from sunshine: about 42% of possible sunshine and roughly 2,021 sunshine hours a
-year, the fewest of any major U.S. metro in the NOAA-based rankings that circulate, with
-only 59 clear days. In the five-bucket accounting Pittsburgh has 36 blue days and 240
-total gray days, fourth-grayest among mid-size cities behind Syracuse, Anchorage, and
-Rochester. Seattle and Portland pile up more fully overcast days; Pittsburgh's partly
-cloudy days are darker and its winters are especially sunless.</p>
+<h2>Is Pittsburgh the cloudiest city?</h2>
+<p>By overcast days, no: Pittsburgh averages 203 cloudy days in the NOAA
+table, behind Juneau (280), Seattle (226), Portland (222), Buffalo (208), and
+others. Its reputation comes from sunshine: about 42% of possible sunshine
+and roughly 2,021 sunshine hours a year, the fewest of any major U.S. metro
+in the NOAA-based rankings that circulate, with only 59 clear days. In the
+five-bucket accounting Pittsburgh has 36 blue days and 240 total gray days,
+fourth-grayest among mid-size cities behind Syracuse, Anchorage, and
+Rochester. Seattle and Portland pile up more fully overcast days; Pittsburgh's
+partly cloudy days are darker and its winters are especially sunless.</p>
+<p>__PITTSBURGH_FC__ <a href="city/pittsburgh-pa/#forecast">Pittsburgh's
+forecast section</a> shows the full fan.</p>
 </div>
 
-<h2>Sources and method</h2>
+<h2 id="sources">Sources, method, and model card</h2>
 <ul>
 <li>Sky ledger and station universe: <a href="https://www.ncei.noaa.gov/products/land-based-station/comparative-climatic-data">NOAA/NCEI Comparative Climatic Data</a> (clear 0-3/10, partly 4-7/10, cloudy 8-10/10 average daylight sky cover; station period of record through 2023).</li>
 <li>Hourly sky observations 1991-2020: NOAA Integrated Surface Database, <a href="https://www.ncei.noaa.gov/data/global-hourly/doc/isd-lite-format-document.pdf">ISD-lite format documentation</a> (ISD-lite 1991-2012, full ISD cloud layers 2013-2020).</li>
@@ -472,660 +556,395 @@ cloudy days are darker and its winters are especially sunless.</p>
 <li>Population tiers: <a href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census Vintage 2025 incorporated-place estimates</a>, July 1, 2025 (Hilo and Kahului use 2020 Census CDP populations).</li>
 <li>Map outlines: <a href="https://github.com/topojson/us-atlas">us-atlas</a> state boundaries derived from U.S. Census Bureau TIGER cartographic boundary files, Albers projection with Alaska and Hawaii insets.</li>
 </ul>
-<p>Full methodology, exactness limits, data files, build scripts, and a local MCP server
-for querying the rankings live in the
-<a href="https://github.com/ctrimm/gray-sky-cities">gray-sky-cities repository</a>.</p>
+<div class="panel">
+<p><strong>Forecast model:</strong> __MODEL__. <strong>Inputs:</strong> per
+city, the 1991-2020 yearly five-bucket series and total-gray series (30
+points) plus the monthly total-gray series (360 points).
+<strong>Outputs:</strong> quantile forecasts 2021-2052; bucket composition is
+anchored to the total-gray median and renormalized to sum to 365. Seasonal
+shape comes from the monthly model.</p>
+<p><strong>Limits:</strong> thirty annual observations, weather noise,
+instrument changes from human observers to ASOS ceilometers, airport stations,
+and no physical climate drivers. Treat 2052 especially as a statement about
+uncertainty, not a prediction. Statistical extrapolation, not a climate
+projection.</p>
+</div>
+<p>Full methodology, exactness limits, data files
+(<a href="data/forecast.json">forecast.json</a>,
+<a href="data/future-series.json">future-series.json</a>,
+<a href="data/monthly-yearly.json">monthly-yearly.json</a>), build scripts, a
+local MCP server for querying the rankings, and the
+<a href="https://github.com/ctrimm/gray-sky-cities/blob/main/NEON_REVIEW.md">Neon
+design review</a> behind this atlas live in the
+<a href="https://github.com/ctrimm/gray-sky-cities">gray-sky-cities
+repository</a>.</p>
 
 <h2>Downloadable charts</h2>
-<p class="muted">Static versions of the charts above, for slides and print.</p>
+<p class="muted">Static versions of the observed rankings, for slides and print.</p>
 <p><a href="gray-sky-all-cities.png" download>Download the all-cities chart (PNG)</a></p>
 <a href="gray-sky-all-cities.png"><img class="chart" src="gray-sky-all-cities.png" alt="Stacked bars for all 190 cities sorted least to most total gray days, split into blue, partly cloudy, dry overcast, rain, and snow days"></a>
 <p><a href="gray-sky-five-bucket.png" download>Download the by-tier chart (PNG)</a></p>
 <a href="gray-sky-five-bucket.png"><img class="chart" src="gray-sky-five-bucket.png" alt="Stacked bars showing the eight least gray and eight most gray cities in each size tier"></a>
 
-<footer>Built from NOAA and Census public data. Rankings are reproducible under the stated
-choices, not official NOAA counts.</footer>
+<footer>Built from NOAA and Census public data. Observed rankings are
+reproducible under the stated choices, not official NOAA counts. Forecasts are
+TimesFM statistical extrapolation with 80% prediction intervals, not climate
+projections.</footer>
 </main>
 <script src="vendor/prop-types.min.js"></script>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="vendor/Recharts.js"></script>
-<script>
-const DATA = __DATA_JSON__;
-const BUCKETS = [
-  ["blue","Blue/clear","#2f7fc4"],["partly","Partly cloudy","#b9d6ea"],
-  ["dry","Dry overcast","#5b6670"],["rain","Rain","#2e8b6e"],
-  ["snow","Snow","#d9e6f2"]];
-const byKey = {};
-DATA.forEach(r => byKey[r.city + ", " + r.state] = r);
-function chartRow(r){
-  return {label: r.city + ", " + r.state, city: r.city, state: r.state,
-    tier: r.tier, slug: r.slug, blue: r.fb.blue, partly: r.fb.partly, dry: r.fb.dry,
-    rain: r.fb.rain, snow: r.fb.snow, total: r.fb.total,
-    overall: r.fb.overall, tierRank: r.fb.tier_rank};
-}
-
-/* ---------------- Recharts ---------------- */
-(function(){
-  if(!window.React || !window.Recharts){
-    document.querySelectorAll("#chart-overall,#chart-tier,#chart-compare")
-      .forEach(el => el.innerHTML = '<p class="muted" style="padding:12px">Chart library failed to load; the table and downloadable charts below have the same data.</p>');
-    return;
-  }
-  const e = React.createElement;
-  const R = window.Recharts;
-  function Tip(props){
-    if(!props.active || !props.payload || !props.payload.length) return null;
-    const d = props.payload[0].payload;
-    const rows = BUCKETS.map(b =>
-      e("div", {className:"row", key:b[0]},
-        e("span", null, b[1]), e("span", null, Math.round(d[b[0]]) + " days")));
-    rows.push(e("div", {className:"row", key:"total"},
-      e("span", null, e("b", null, "Total gray")),
-      e("span", null, e("b", null, Math.round(d.total) + " days"))));
-    return e("div", {className:"tip"},
-      e("b", null, d.city + ", " + d.state + " (" + d.tier + ", #" + d.overall + " of 190)"),
-      rows);
-  }
-  function stacked(data, height, labelWidth){
-    return e(R.ResponsiveContainer, {width:"100%", height:height},
-      e(R.BarChart, {data:data, layout:"vertical",
-          margin:{top:6, right:18, bottom:6, left:6}, barCategoryGap:"18%"},
-        e(R.XAxis, {type:"number", domain:[0,365],
-          tick:{fontSize:11}, ticks:[0,60,120,180,240,300,365],
-          label:{value:"days per year", position:"insideBottomRight", offset:-2, fontSize:11}}),
-        e(R.YAxis, {type:"category", dataKey:"label", width:labelWidth,
-          interval:0, tick:{fontSize:11}}),
-        e(R.CartesianGrid, {horizontal:false, stroke:"#e3ecf3"}),
-        e(R.Tooltip, {content:e(Tip), cursor:{fill:"rgba(47,127,196,.08)"}}),
-        BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-          stackId:"days", fill:b[2], isAnimationActive:false,
-          cursor:"pointer",
-          onClick: (d) => { location.href = "city/" + d.slug + "/"; }}))));
-  }
-  const narrow = window.innerWidth < 640;
-  ReactDOM.createRoot(document.getElementById("chart-overall"))
-    .render(stacked(DATA.map(chartRow), 190 * 24 + 40, narrow ? 118 : 168));
-  const tierRoot = ReactDOM.createRoot(document.getElementById("chart-tier"));
-  window.renderTierChart = function(tier){
-    const inTier = DATA.filter(r => r.tier === tier);
-    const show = inTier.slice(0, 8).concat(inTier.slice(-8));
-    tierRoot.render(stacked(show.map(chartRow), 16 * 32 + 50, narrow ? 118 : 168));
-  };
-  window.renderTierChart("mid");
-  const cmpRoot = ReactDOM.createRoot(document.getElementById("chart-compare"));
-  window.renderCompareChart = function(cities){
-    if(!cities.length){
-      cmpRoot.render(e("p", {className:"muted", style:{padding:"12px"}},
-        "Add a city above to compare."));
-      return;
-    }
-    cmpRoot.render(stacked(cities.map(chartRow),
-      Math.max(170, cities.length * 68 + 50), narrow ? 118 : 168));
-  };
-})();
-document.querySelectorAll("#chartTierSeg button").forEach(b =>
-  b.addEventListener("click", () => {
-    document.querySelectorAll("#chartTierSeg button").forEach(x =>
-      x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    if(window.renderTierChart) window.renderTierChart(b.dataset.tier);
-  }));
-
-/* ---------------- Map tooltip ---------------- */
-(function(){
-  const tip = document.getElementById("maptip");
-  const wrap = document.querySelector(".mapwrap");
-  function show(dot){
-    tip.textContent = dot.dataset.info;
-    tip.style.display = "block";
-    const wr = wrap.getBoundingClientRect(), dr = dot.getBoundingClientRect();
-    let x = dr.left - wr.left + 14, y = dr.top - wr.top - 10;
-    x = Math.min(x, wr.width - 290);
-    tip.style.left = Math.max(4, x) + "px";
-    tip.style.top = Math.max(4, y) + "px";
-  }
-  document.querySelectorAll("#usmap .dot, #usmap .hit").forEach(dot => {
-    dot.addEventListener("mouseenter", () => show(dot));
-    dot.addEventListener("click", () => {
-      location.href = "city/" + dot.dataset.slug + "/"; });
-    dot.addEventListener("mouseleave", () => tip.style.display = "none");
-    dot.addEventListener("focus", () => show(dot));
-    dot.addEventListener("blur", () => tip.style.display = "none");
-    dot.addEventListener("keydown", ev => {
-      if(ev.key === "Enter" || ev.key === " "){
-        ev.preventDefault();
-        location.href = "city/" + dot.dataset.slug + "/";
-      }
-    });
-  });
-})();
-
-/* ---------------- Compare ---------------- */
-const compare = {cities: []};
-const cmpChips = document.getElementById("cmpchips");
-const cmpTable = document.getElementById("cmptable");
-const cmpMsg = document.getElementById("cmpmsg");
-function cmpKey(r){ return r.city + ", " + r.state; }
-function setCompare(cities, push){
-  compare.cities = cities.slice(0, 4);
-  cmpChips.innerHTML = compare.cities.map(r =>
-    '<span class="chip"><a class="citylink" href="city/' + r.slug + '/">' + cmpKey(r) + "</a>" +
-    '<button aria-label="Remove ' + cmpKey(r) + '" data-remove="' + cmpKey(r) +
-    '">&times;</button></span>').join("");
-  cmpChips.querySelectorAll("button").forEach(b =>
-    b.addEventListener("click", () =>
-      setCompare(compare.cities.filter(r => cmpKey(r) !== b.dataset.remove), true)));
-  if(window.renderCompareChart) window.renderCompareChart(compare.cities);
-  renderCompareTable();
-  if(push){
-    const u = new URL(location.href);
-    if(compare.cities.length)
-      u.searchParams.set("compare", compare.cities.map(r =>
-        r.city + "," + r.state).join(";"));
-    else u.searchParams.delete("compare");
-    history.replaceState(null, "", u.pathname + u.search);
-  }
-}
-function renderCompareTable(){
-  const cs = compare.cities;
-  if(!cs.length){ cmpTable.innerHTML = ""; return; }
-  const totals = cs.map(r => r.fb.total);
-  const least = Math.min.apply(null, totals), most = Math.max.apply(null, totals);
-  const rowsDef = [
-    ["Tier", r => r.tier, null],
-    ["Population", r => r.pop.toLocaleString("en-US"), null],
-    ["Blue/clear", r => Math.round(r.fb.blue), "blue"],
-    ["Partly cloudy", r => Math.round(r.fb.partly), null],
-    ["Dry overcast", r => Math.round(r.fb.dry), null],
-    ["Rain", r => Math.round(r.fb.rain), null],
-    ["Snow", r => Math.round(r.fb.snow), null],
-    ["Total gray", r => Math.round(r.fb.total), "total"],
-    ["Overall rank (least gray = 1)", r => "#" + r.fb.overall + " of 190", null],
-    ["Tier rank", r => "#" + r.fb.tier_rank, null],
-    ["NOAA CCD overcast days", r => Math.round(r.ccd.overcast), null]
-  ];
-  let html = "<thead><tr><th>Measure</th>" +
-    cs.map(r => "<th>" + cmpKey(r) + "</th>").join("") + "</tr></thead><tbody>";
-  rowsDef.forEach(def => {
-    html += "<tr><td>" + def[0] + "</td>" + cs.map(r => {
-      let cls = "";
-      if(def[2] === "total" && cs.length > 1){
-        if(r.fb.total === least) cls = ' class="best"';
-        if(r.fb.total === most) cls = ' class="worst"';
-      }
-      return "<td" + cls + ">" + def[1](r) + "</td>";
-    }).join("") + "</tr>";
-  });
-  cmpTable.innerHTML = html + "</tbody>";
-}
-function addCompare(r){
-  if(compare.cities.some(c => cmpKey(c) === cmpKey(r))){
-    cmpMsg.textContent = cmpKey(r) + " is already in the comparison.";
-    return;
-  }
-  if(compare.cities.length >= 4){
-    cmpMsg.textContent = "Four cities max; remove one first.";
-    return;
-  }
-  cmpMsg.textContent = "";
-  setCompare(compare.cities.concat([r]), true);
-}
-window.addCompareByKey = function(key){
-  const r = byKey[key];
-  if(r){ addCompare(r); document.getElementById("cmpchips")
-    .scrollIntoView({behavior:"smooth", block:"center"}); }
-};
-(function(){
-  const input = document.getElementById("cmpq");
-  const box = document.getElementById("cmpresults");
-  input.addEventListener("input", () => {
-    const q = input.value.trim().toLowerCase();
-    if(q.length < 2){ box.style.display = "none"; return; }
-    const hits = DATA.filter(r =>
-      (r.city + " " + r.state).toLowerCase().includes(q)).slice(0, 8);
-    box.innerHTML = hits.map(r =>
-      '<button data-key="' + cmpKey(r) + '"><span>' + cmpKey(r) +
-      ' <span class="badge">' + r.tier + '</span></span><span class="muted">' +
-      Math.round(r.fb.total) + " gray</span></button>").join("");
-    box.style.display = hits.length ? "block" : "none";
-    box.querySelectorAll("button").forEach(b =>
-      b.addEventListener("click", () => {
-        addCompare(byKey[b.dataset.key]);
-        input.value = ""; box.style.display = "none";
-      }));
-  });
-  document.addEventListener("click", ev => {
-    if(!box.contains(ev.target) && ev.target !== input)
-      box.style.display = "none";
-  });
-  const param = new URLSearchParams(location.search).get("compare");
-  let initial = [];
-  if(param){
-    initial = param.split(";").map(s => {
-      const i = s.lastIndexOf(",");
-      return i < 0 ? null
-        : byKey[s.slice(0, i).trim() + ", " + s.slice(i + 1).trim()];
-    }).filter(Boolean);
-  }
-  if(!initial.length)
-    initial = ["Pittsburgh, PA", "Seattle, WA", "Phoenix, AZ"]
-      .map(k => byKey[k]).filter(Boolean);
-  setCompare(initial, false);
-})();
-
-/* Old ?city=City,ST links redirect to the city's subroute. */
-(function(){
-  const param = new URLSearchParams(location.search).get("city");
-  if(param){
-    const i = param.lastIndexOf(",");
-    const key = i < 0 ? param
-      : param.slice(0, i).trim() + ", " + param.slice(i + 1).trim();
-    if(byKey[key]) location.replace("city/" + byKey[key].slug + "/");
-  }
-  document.addEventListener("keydown", ev => {
-    if(ev.key === "Escape"){
-      const box = document.getElementById("cmpresults");
-      if(box) box.style.display = "none";
-      if(document.activeElement) document.activeElement.blur();
-    }
-  });
-})();
-
-/* ---------------- Data table ---------------- */
-const COLS = {
- fb: [
-  ["overall","Rank"],["city","City"],["tier","Tier"],["pop","Population"],
-  ["snow","Snow"],["rain","Rain"],["dry","Dry overcast"],["partly","Partly"],
-  ["blue","Blue"],["total","Gray"],["tier_rank","Tier rank"],["coverage","Coverage"]],
- ccd: [
-  ["overall","Rank"],["city","City"],["tier","Tier"],["pop","Population"],
-  ["blue","Blue/clear"],["partly","Partly"],["overcast","Overcast"],
-  ["rain","Rain (overlay)"],["snow","Snow (overlay)"],["tier_rank","Tier rank"],
-  ["years","Cloud record (yrs)"]]
-};
-const NOTES = {
- fb: "Five-bucket priority classification, 1991-2020, scaled to 365 days. Coverage is the share of days classified; median 98%, minimum 81% (Denver).",
- ccd: "NOAA CCD sky means over each station's period of record (blue + partly + overcast = 364-366 after rounding); rain/snow are a 1991-2020 GHCN overlay and double-count sky days if added."
-};
-let state = {tier:"all", ds:"fb", q:"", sortKey:"overall", sortDir:1};
-const thead = document.querySelector("#tbl thead");
-const tbody = document.querySelector("#tbl tbody");
-function val(row, key){
-  if(key==="city") return row.city + ", " + row.state;
-  if(key==="tier") return row.tier;
-  if(key==="pop") return row.pop;
-  return row[state.ds][key];
-}
-function fmt(row, key){
-  const v = val(row, key);
-  if(key==="city") return '<a class="citylink" href="city/' + row.slug + '/">' + v + "</a>" +
-    '<button class="addcmp" title="Add to comparison" aria-label="Add ' + v +
-    ' to comparison" data-add="' + v + '">+</button>';
-  if(key==="tier") return '<span class="badge">' + v + "</span>";
-  if(key==="pop") return v.toLocaleString("en-US");
-  if(key==="coverage") return Math.round(v*100) + "%";
-  if(key==="total" || key==="overcast") return '<span class="gray">' + Math.round(v) + "</span>";
-  return Math.round(v);
-}
-function render(){
-  const cols = COLS[state.ds];
-  thead.innerHTML = "<tr>" + cols.map(c =>
-    '<th data-key="' + c[0] + '" tabindex="0" scope="col"' +
-    (state.sortKey===c[0]
-      ? ' aria-sort="' + (state.sortDir>0 ? "ascending" : "descending") + '"' : "") +
-    ">" + c[1] +
-    (state.sortKey===c[0] ? (state.sortDir>0 ? " &#9650;" : " &#9660;") : "") +
-    "</th>").join("") + "</tr>";
-  thead.querySelectorAll("th").forEach(th => {
-    const sort = () => {
-      const k = th.dataset.key;
-      if(state.sortKey===k) state.sortDir *= -1; else {state.sortKey=k; state.sortDir=1;}
-      render();
-    };
-    th.addEventListener("click", sort);
-    th.addEventListener("keydown", ev => {
-      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); sort(); }
-    });
-  });
-  let rows = DATA.filter(r =>
-    (state.tier==="all" || r.tier===state.tier) &&
-    (r.city + " " + r.state).toLowerCase().includes(state.q));
-  rows.sort((a,b) => {
-    const va = val(a, state.sortKey), vb = val(b, state.sortKey);
-    return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * state.sortDir;
-  });
-  tbody.innerHTML = rows.map(r =>
-    "<tr>" + cols.map(c =>
-      '<td data-key="' + c[0] + '">' + fmt(r, c[0]) + "</td>").join("") +
-    "</tr>").join("");
-  tbody.querySelectorAll(".addcmp").forEach(b =>
-    b.addEventListener("click", () => window.addCompareByKey(b.dataset.add)));
-  document.getElementById("count").textContent = rows.length + " of 190 cities";
-  document.getElementById("tblnote").textContent = NOTES[state.ds];
-}
-document.getElementById("q").addEventListener("input", e => {
-  state.q = e.target.value.trim().toLowerCase(); render();
-});
-function seg(id, attr, apply){
-  document.querySelectorAll("#" + id + " button").forEach(b =>
-    b.addEventListener("click", () => {
-      document.querySelectorAll("#" + id + " button").forEach(x =>
-        x.setAttribute("aria-pressed", x===b ? "true" : "false"));
-      apply(b.dataset[attr]); render();
-    }));
-}
-seg("tierSeg", "tier", v => state.tier = v);
-seg("dsSeg", "ds", v => { state.ds = v; state.sortKey = "overall"; state.sortDir = 1; });
-render();
-</script>
+<script>window.ATLAS_DATA=__DATA_JSON__;</script>
+<script src="assets/atlas-home.js"></script>
 </body>
 </html>
 """
 
 
-DETAIL_JS = r'''/* ---------------- City detail ---------------- */
-const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-let detailRoot = null;
-(function(){
-  if(!window.React || !window.Recharts) return;
-  const e = React.createElement;
-  const R = window.Recharts;
-  const STOPS = [[0.13,[47,127,196]],[0.33,[127,179,217]],[0.51,[201,205,210]],
-                 [0.66,[122,128,138]],[0.82,[58,63,71]]];
-  function shareColor(share){
-    for(let i = 0; i < STOPS.length - 1; i++){
-      const a = STOPS[i], b = STOPS[i + 1];
-      if(share <= b[0] || i === STOPS.length - 2){
-        const t = Math.max(0, Math.min(1, (share - a[0]) / (b[0] - a[0])));
-        const rgb = a[1].map((v, j) => Math.round(v + (b[1][j] - v) * t));
-        return "rgb(" + rgb.join(",") + ")";
-      }
-    }
-  }
-  function MonthTip(props){
-    if(!props.active || !props.payload || !props.payload.length) return null;
-    const d = props.payload[0].payload;
-    return e("div", {className:"tip"}, e("b", null, d.month),
-      BUCKETS.map(b => e("div", {className:"row", key:b[0]},
-        e("span", null, b[1]), e("span", null, d[b[0]].toFixed(1) + " days"))),
-      e("div", {className:"row"}, e("span", null, e("b", null, "Gray share")),
-        e("span", null, e("b", null, Math.round(d.grayShare) + "%"))));
-  }
-  function Detail(props){
-    const r = props.city, d = props.data;
-    const [yearIdx, setYearIdx] = React.useState(29);
-    const [playing, setPlaying] = React.useState(false);
-    const [speed, setSpeed] = React.useState(1);
-    React.useEffect(() => { setYearIdx(29); setPlaying(false); }, [r.city, r.state]);
-    React.useEffect(() => {
-      if(!playing) return;
-      const id = setInterval(() =>
-        setYearIdx(i => (i + 1) % 30), 900 / speed);
-      return () => clearInterval(id);
-    }, [playing, speed]);
-    if(!d) return e("p", {className:"muted"}, "No seasonal data for this city.");
-    const monthData = d.m.map((m, i) => ({
-      month: MONTHS[i], snow: m[0], rain: m[1], dry: m[2], partly: m[3],
-      blue: m[4], grayShare: (m[0] + m[1] + m[2]) / MONTH_DAYS[i] * 100}));
-    const yearData = d.y.map((y, i) => ({
-      year: 1991 + i, snow: y[0], rain: y[1], dry: y[2], partly: y[3],
-      blue: y[4], total: y[5]}));
-    const cur = yearData[yearIdx];
-    const avg = {label: "1991-2020 avg", snow: r.fb.snow, rain: r.fb.rain,
-      dry: r.fb.dry, partly: r.fb.partly, blue: r.fb.blue, total: r.fb.total};
-    const replayData = [{...cur, label: String(cur.year)}, avg];
-    const narrow = window.innerWidth < 640;
-    const stat = (label, value) =>
-      e("span", {key: label}, e("b", null, value), label);
-    return e("div", null,
-      e("div", {className:"statgrid"},
-        stat("tier", r.tier),
-        stat("population", r.pop.toLocaleString("en-US")),
-        stat("total gray days/yr", Math.round(r.fb.total)),
-        stat("blue days/yr", Math.round(r.fb.blue)),
-        stat("overall rank (least gray = 1)", "#" + r.fb.overall + " of 190"),
-        stat("tier rank", "#" + r.fb.tier_rank),
-        stat("station", r.station),
-        stat("days classified", Math.round(r.fb.coverage * 100) + "%")),
-      e("h3", null, "Seasonal pattern: average days per month"),
-      e(R.ResponsiveContainer, {width:"100%", height: narrow ? 300 : 340},
-        e(R.ComposedChart, {data: monthData, margin:{top:8, right:8, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
-          e(R.XAxis, {dataKey:"month", tick:{fontSize:11}, interval:0}),
-          e(R.YAxis, {tick:{fontSize:11}}),
-          e(R.YAxis, {yAxisId:"share", orientation:"right", domain:[0,100],
-            tick:{fontSize:11}, tickFormatter: v => v + "%"}),
-          e(R.Tooltip, {content: e(MonthTip)}),
-          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-            stackId:"days", fill:b[2], isAnimationActive:false})),
-          e(R.Line, {yAxisId:"share", dataKey:"grayShare", name:"Gray share",
-            stroke:"#1a2733", strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
-      e("p", {className:"muted"},
-        "Stacked bars are average days in each month; the dark line is the share of the month that is gray (snow + rain + dry overcast)."),
-      e("h3", null, "Heatmap: gray days by month and year"),
-      e("div", {className:"heatwrap"}, e("div", {className:"heat"},
-        e("span", {className:"hl", key:"corner"}, ""),
-        MONTHS.map(m => e("span", {className:"hm", key:m}, m)),
-        d.h.map((rowH, yi) => [
-          e("span", {className:"hl", key:"y" + yi}, String(1991 + yi))
-        ].concat(rowH.map((g, mi) =>
-          e("span", {className:"hc", key: yi + "-" + mi,
-            title: MONTHS[mi] + " " + (1991 + yi) + ": " +
-              (g < 0 ? "insufficient data" : g.toFixed(1) + " gray days of " + MONTH_DAYS[mi]),
-            style:{background: g < 0 ? "#e8edf1" : shareColor(g / MONTH_DAYS[mi])}})))))),
-      e("p", {className:"muted"},
-        "Darker is grayer. Hover a cell for the exact count; pale gray cells had too few classified days."),
-      e("h3", null, "Year-by-year replay"),
-      e("div", {className:"replayctl"},
-        e("button", {className:"playbtn",
-          onClick: () => setPlaying(p => !p)}, playing ? "Pause" : "Play"),
-        e("span", {className:"yearread"}, String(cur.year)),
-        e("input", {type:"range", min:0, max:29, value:yearIdx,
-          "aria-label":"Replay year",
-          onChange: ev => { setPlaying(false); setYearIdx(Number(ev.target.value)); }}),
-        e("span", {className:"seg", role:"group", "aria-label":"Replay speed"},
-          [0.5, 1, 2, 4].map(sp =>
-            e("button", {key:sp, "aria-pressed": speed === sp ? "true" : "false",
-              onClick: () => setSpeed(sp)}, sp + "x")))),
-      e("p", null, cur.year + ": ", e("b", null, Math.round(cur.total) + " total gray days"),
-        d.yc && d.yc[yearIdx] < 0.8
-          ? " (only " + Math.round(d.yc[yearIdx] * 100) +
-            "% of days classified this year; scaled up, treat with care)"
-          : "",
-        " vs " + Math.round(avg.total) + " in the 1991-2020 average (" +
-        (cur.total >= avg.total ? "+" : "") + Math.round(cur.total - avg.total) + ")."),
-      e(R.ResponsiveContainer, {width:"100%", height:170},
-        e(R.BarChart, {data: replayData, layout:"vertical",
-            margin:{top:4, right:18, bottom:4, left:6}},
-          e(R.XAxis, {type:"number", domain:[0,365],
-            ticks:[0,60,120,180,240,300,365], tick:{fontSize:11}}),
-          e(R.YAxis, {type:"category", dataKey:"label", width:96,
-            interval:0, tick:{fontSize:11}}),
-          BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
-            stackId:"days", fill:b[2], isAnimationActive:false})))),
-      e(R.ResponsiveContainer, {width:"100%", height:190},
-        e(R.LineChart, {data: yearData, margin:{top:8, right:18, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"#e3ecf3"}),
-          e(R.XAxis, {dataKey:"year", tick:{fontSize:11},
-            ticks:[1991,1995,2000,2005,2010,2015,2020]}),
-          e(R.YAxis, {tick:{fontSize:11}, domain:["dataMin - 15", "dataMax + 15"]}),
-          e(R.Tooltip, {formatter: v => [Math.round(v) + " days", "Total gray"]}),
-          e(R.ReferenceLine, {y: avg.total, stroke:"#5b6670", strokeDasharray:"5 5"}),
-          e(R.Line, {dataKey:"total", name:"Total gray", stroke:"#2f7fc4",
-            strokeWidth:2, isAnimationActive:false,
-            dot: (p) => p.payload.year === cur.year
-              ? e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:6,
-                  fill:"#c47f2f", stroke:"#fff", strokeWidth:2})
-              : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:"#2f7fc4"})}))),
-      e("p", {className:"muted"},
-        "Dashed line is the 30-year average; the orange dot is the replay year. Individual years vary a lot; a single gray year is weather, not climate."));
-  }
-  window.renderDetail = function(cityRow, data){
-    if(!detailRoot)
-      detailRoot = ReactDOM.createRoot(document.getElementById("detail-body"));
-    detailRoot.render(e(Detail, {city: cityRow, data: data,
-      key: cityRow.city + cityRow.state}));
-  };
-})();
-'''
-
-CSS = TEMPLATE.split("<style>")[1].split("</style>")[0]
-SITE = "https://ctrimm.github.io/gray-sky-cities"
-MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
-               "August", "September", "October", "November", "December"]
-MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
-
-CITY_TEMPLATE = r"""<!DOCTYPE html>
-<html lang="en">
+CITY_TEMPLATE = """<!DOCTYPE html>
+<html lang="en" data-horizon="2032">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%235b6670%27/%3E%3Crect width=%278%27 height=%2716%27 rx=%273%27 fill=%27%232f7fc4%27/%3E%3C/svg%3E">
+__FAVICON__
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__CANON__">
-<style>__CSS__</style>
+<link rel="stylesheet" href="../../assets/atlas.css">
 </head>
 <body>
+__TOPBAR__
 <main>
 <a class="backlink" href="../../">&larr; All 190 cities</a>
+<p class="eyebrow">__TIER__ city · pop. __POP__ · station __STATION__ · coverage __COV__%</p>
 <h1>__HEADING__</h1>
-<p class="lede">__SUMMARY__</p>
+<p class="subhead">__SUMMARY__</p>
 <p>__DETAIL_TEXT__</p>
-<p><a href="__COMPARE_HREF__">Compare __CITY__ with other cities</a> &middot;
-<a href="../../">See the full ranking, map, and table</a></p>
-<section class="card" aria-label="Seasonal detail">
+<p><a href="__COMPARE_HREF__">Compare __CITY__ with other cities</a> ·
+<a href="#forecast">Jump to the 2032/2052 forecast</a> ·
+<a href="../../">Full ranking, map, and table</a></p>
+
+<section id="observed" aria-label="Observed seasonal detail">
+<h2>Observed 1991-2020: seasons, heatmap, replay</h2>
+<div class="card">
 <div id="detail-body"><p class="muted">Loading seasonal data...</p></div>
+</div>
 </section>
+
+<section id="forecast" aria-label="Forecast">
+<h2>Forecast: statistical extrapolation to 2032 and 2052</h2>
+<p>TimesFM extrapolation of this city's 1991-2020 station record.
+<strong>Statistical extrapolation, not a climate model</strong>: no physics,
+no emissions scenarios. Medians are shown with 80% prediction intervals;
+an interval crossing the 1991-2020 average means no statistically distinct
+shift.</p>
+<div class="triad">
+<div class="card"><div class="lab">1991-2020 observed</div>
+<div class="big">__OBS_TOTAL__</div>
+<div class="muted small">total gray days/yr · rank #__OBS_RANK__ of 190<br>
+year-to-year SD __OBS_SD__ d</div></div>
+<div class="card f32"><div class="lab">2032 extrapolation</div>
+<div class="big">__F32_MED__</div>
+<div class="muted small">80% PI __F32_PI__ · shift __F32_SHIFT__ d<br>
+P(grayer than average) __F32_P__% · rank #__F32_RANK__</div></div>
+<div class="card f52"><div class="lab">2052 extrapolation</div>
+<div class="big">__F52_MED__</div>
+<div class="muted small">80% PI __F52_PI__ · shift __F52_SHIFT__ d<br>
+P(grayer than average) __F52_P__% · rank #__F52_RANK__</div></div>
+</div>
+<div class="epistemic-strip">__EPISTEMIC__</div>
+
+<h3>Trajectory 1991-2052</h3>
+<p>Solid line: observed yearly total gray. Dashed line and nested bands:
+TimesFM median with 50% and 80% prediction intervals. The amber fold at 2020
+is where observation ends.</p>
+<div class="chartbox"><div id="fan-chart"><p class="muted" style="padding:12px">Loading trajectory...</p></div></div>
+
+<h3>Five-bucket composition shift</h3>
+<p>Observed versus extrapolated bucket medians, gray buckets contiguous on
+the left. White whiskers mark the 80% interval for total gray; the dashed
+line is the 1991-2020 average.</p>
+<div class="chartbox"><div id="bucket-chart"></div></div>
+__BUCKET_TABLE__
+
+<h3>Seasonal shift, <span class="horizon-year">2032</span></h3>
+<p>Gray share of days by month: observed curve versus extrapolated median
+with 80% ribbon (monthly TimesFM model). Toggle 2032/2052 in the top bar.</p>
+<div class="chartbox"><div id="seasonal-chart"></div></div>
+<div id="seasonal-strip" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px"></div>
+<p class="micro">Monthly shift in gray-share percentage points versus 1991-2020.</p>
+</section>
+
 <div class="card caveats">
-<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one bucket
-under a priority rule: snow (at least 0.1 in) first, then rain (at least 0.01 in with
-no measurable snow), then dry overcast, partly cloudy, or blue/clear by average
-daylight sky cover. Buckets sum to 365 by construction, not as an official NOAA
-count. Sky cover comes mostly from ASOS ceilometers at the airport station, which
-see clouds below about 12,000 feet, so blue days run higher than in the older
-human-observer NOAA table. Method and sources are on the
-<a href="../../">main page</a> and in the
+<strong>How to read this.</strong> Every day of 1991-2020 lands in exactly one
+bucket under a priority rule: snow (at least 0.1 in) first, then rain (at
+least 0.01 in with no measurable snow), then dry overcast, partly cloudy, or
+blue/clear by average daylight sky cover. Buckets sum to 365 by construction,
+not as an official NOAA count. Sky cover comes mostly from ASOS ceilometers
+at the airport station, which see clouds below about 12,000 feet, so blue
+days run higher than in the older human-observer NOAA table. Everything past
+2020 is TimesFM statistical extrapolation with 80% prediction intervals, not
+a climate projection. Method and sources are on the
+<a href="../../#sources">main page</a> and in the
 <a href="https://github.com/ctrimm/gray-sky-cities">repository</a>.</div>
 <nav class="prevnext" aria-label="Neighboring cities by total gray">
 <span>__PREV__</span><span>__NEXT__</span>
 </nav>
-<footer>Built from NOAA and Census public data. Rankings are reproducible under the
-stated choices, not official NOAA counts.</footer>
+<footer>Built from NOAA and Census public data. Rankings are reproducible
+under the stated choices, not official NOAA counts. Forecasts are TimesFM
+statistical extrapolation, not climate projections.</footer>
 </main>
 <script src="../../vendor/prop-types.min.js"></script>
 <script src="../../vendor/react.production.min.js"></script>
 <script src="../../vendor/react-dom.production.min.js"></script>
 <script src="../../vendor/Recharts.js"></script>
 <script>
-const CITY = __CITY_JSON__;
-const BUCKETS = [
-  ["blue","Blue/clear","#2f7fc4"],["partly","Partly cloudy","#b9d6ea"],
-  ["dry","Dry overcast","#5b6670"],["rain","Rain","#2e8b6e"],
-  ["snow","Snow","#d9e6f2"]];
-__DETAIL_JS__
-fetch("../../data/monthly-yearly.json").then(r => r.json()).then(all => {
-  const d = all[CITY.city + ", " + CITY.state];
-  if(window.renderDetail) window.renderDetail(CITY, d);
-}).catch(() => {
-  document.getElementById("detail-body").innerHTML =
-    '<p class="muted">Seasonal data failed to load.</p>';
-});
-document.addEventListener("keydown", ev => {
-  const ae = document.activeElement;
-  if(ev.key === "Escape" && !(ae && (ae.tagName === "TEXTAREA" ||
-      (ae.tagName === "INPUT" && /text|search/.test(ae.type)))))
-    location.href = "../../";
-});
+window.CITY=__CITY_JSON__;
+window.CITY_DETAIL=__DETAIL_JSON__;
+window.CITY_FC=__FC_JSON__;
 </script>
+<script src="../../assets/atlas-city.js"></script>
 </body>
 </html>
 """
 
 
-def city_page(r, prev_r, next_r, monthly):
+def signed(v):
+    return f"{v:+.0f}"
+
+
+def city_page(r, prev_r, next_r):
     f, c = r["fb"], r["ccd"]
+    slug = r["slug"]
+    fc = fc_cities[slug]
+    f32, f52 = fc["f2032"], fc["f2052"]
     name = f'{r["city"]}, {r["state"]}'
     d = monthly.get(name, {})
     summary = (
         f'{name} averages {f["total"]:.0f} total gray days a year '
-        f'({f["snow"]:.0f} snow, {f["rain"]:.0f} rain, {f["dry"]:.0f} dry overcast), '
-        f'with {f["partly"]:.0f} partly cloudy and {f["blue"]:.0f} blue/clear days. '
-        f'That ranks #{f["overall"]} of 190 cities from least to most gray, '
-        f'#{f["tier_rank"]} among {r["tier"]} cities.')
+        f'({f["snow"]:.0f} snow, {f["rain"]:.0f} rain, {f["dry"]:.0f} dry '
+        f'overcast), with {f["partly"]:.0f} partly cloudy and {f["blue"]:.0f} '
+        f'blue/clear days. That ranks #{f["overall"]} of 190 cities from least '
+        f'to most gray, #{f["tier_rank"]} among {r["tier"]} cities. TimesFM '
+        f'extrapolates a median of {f32["q"][2]:.0f} gray days in 2032 '
+        f'(80% PI {f32["q"][0]:.0f}-{f32["q"][4]:.0f}) and {f52["q"][2]:.0f} '
+        f'in 2052 (80% PI {f52["q"][0]:.0f}-{f52["q"][4]:.0f}); statistical '
+        f'extrapolation, not a climate model.')
     detail_text = (
         f'Population {r["pop"]:,} ({r["tier"]} tier, city-proper). '
         f'Weather station: {r["station"]}; {f["coverage"] * 100:.0f}% of days '
         f'1991-2020 were classified. In the older NOAA CCD ledger {r["city"]} '
-        f'averages {c["overcast"]:.0f} overcast, {c["partly"]:.0f} partly cloudy, '
-        f'and {c["blue"]:.0f} clear days over a {c["years"]}-year record.')
+        f'averages {c["overcast"]:.0f} overcast, {c["partly"]:.0f} partly '
+        f'cloudy, and {c["blue"]:.0f} clear days over a {c["years"]}-year '
+        f'record.')
     if d.get("m"):
-        shares = [(m[0] + m[1] + m[2]) / MONTH_DAYS[i] for i, m in enumerate(d["m"])]
+        shares = [(m[0] + m[1] + m[2]) / MONTH_DAYS[i]
+                  for i, m in enumerate(d["m"])]
         gi = max(range(12), key=lambda i: shares[i])
         bi = min(range(12), key=lambda i: shares[i])
         detail_text += (
             f' Seasonally, {MONTH_NAMES[gi]} is the grayest month '
-            f'({shares[gi] * 100:.0f}% of days gray) and {MONTH_NAMES[bi]} the '
-            f'least gray ({shares[bi] * 100:.0f}%).')
+            f'({shares[gi] * 100:.0f}% of days gray) and {MONTH_NAMES[bi]} '
+            f'the least gray ({shares[bi] * 100:.0f}%).')
     if d.get("y"):
         totals = [y[5] for y in d["y"]]
         detail_text += (
-            f' Year to year, total gray ranged from {min(totals):.0f} days in '
-            f'{1991 + totals.index(min(totals))} to {max(totals):.0f} in '
+            f' Year to year, total gray ranged from {min(totals):.0f} days '
+            f'in {1991 + totals.index(min(totals))} to {max(totals):.0f} in '
             f'{1991 + totals.index(max(totals))}.')
+    clears32 = f32["q"][0] > f["total"] or f32["q"][4] < f["total"]
+    clears52 = f52["q"][0] > f["total"] or f52["q"][4] < f["total"]
+    epi = (
+        f'Historical year-to-year standard deviation is {fc["obs"]["sd"]:.0f} '
+        f'gray days. The 2032 80% interval '
+        f'{"clears" if clears32 else "overlaps"} the 1991-2020 average and '
+        f'the 2052 interval {"clears" if clears52 else "overlaps"} it: '
+        + ("a comparatively distinct statistical signal."
+           if clears32 and clears52 else
+           "treat the median shift as weak signal inside wide statistical "
+           "fog."))
+    if r["fb"]["coverage"] < 0.90:
+        epi += (f' Station coverage in 1991-2020 was '
+                f'{f["coverage"] * 100:.0f}%; missing days add uncertainty '
+                'beyond the plotted band.')
+    bucket_names = ["Snow", "Rain", "Dry overcast", "Partly cloudy",
+                    "Blue/clear"]
+    bt = ['<div class="tablewrap" style="max-height:none"><table><thead><tr>'
+          '<th class="city">Bucket</th><th>1991-2020</th><th>2032 median</th>'
+          '<th>2052 median</th></tr></thead><tbody>']
+    for i, bn in enumerate(bucket_names):
+        bt.append(
+            f'<tr><td class="city">{bn}</td><td>{fc["obs"]["b"][i]:.0f}</td>'
+            f'<td>{f32["b"][i]:.0f} ({signed(f32["b"][i] - fc["obs"]["b"][i])})</td>'
+            f'<td>{f52["b"][i]:.0f} ({signed(f52["b"][i] - fc["obs"]["b"][i])})</td></tr>')
+    bt.append(
+        f'<tr><td class="city"><strong>Total gray</strong></td>'
+        f'<td><strong>{f["total"]:.0f}</strong></td>'
+        f'<td><strong>{f32["q"][2]:.0f}</strong> [{f32["q"][0]:.0f}-'
+        f'{f32["q"][4]:.0f}]</td>'
+        f'<td><strong>{f52["q"][2]:.0f}</strong> [{f52["q"][0]:.0f}-'
+        f'{f52["q"][4]:.0f}]</td></tr>')
+    bt.append("</tbody></table></div>")
     prev_html = (f'<a href="../{prev_r["slug"]}/">&larr; Less gray: '
-                 f'{prev_r["city"]}, {prev_r["state"]} ({prev_r["fb"]["total"]:.0f})</a>'
-                 if prev_r else "")
+                 f'{prev_r["city"]}, {prev_r["state"]} '
+                 f'({prev_r["fb"]["total"]:.0f})</a>' if prev_r else "")
     next_html = (f'<a href="../{next_r["slug"]}/">Grayer: '
-                 f'{next_r["city"]}, {next_r["state"]} ({next_r["fb"]["total"]:.0f}) &rarr;</a>'
-                 if next_r else "")
+                 f'{next_r["city"]}, {next_r["state"]} '
+                 f'({next_r["fb"]["total"]:.0f}) &rarr;</a>' if next_r else "")
+    city_fc = {"slug": slug, "city": r["city"], "state": r["state"],
+               "obs": fc["obs"], "f2032": f32, "f2052": f52,
+               "series": series[slug]}
     return (CITY_TEMPLATE
-            .replace("__TITLE__", f"{name} gray-sky days: {f['total']:.0f} gray, "
-                                  f"{f['blue']:.0f} blue per year")
+            .replace("__FAVICON__", FAVICON)
+            .replace("__TOPBAR__", topbar("../../", nav=False))
+            .replace("__TITLE__",
+                     f"{name} gray-sky days: {f['total']:.0f} gray, "
+                     f"{f['blue']:.0f} blue per year; 2032/2052 extrapolation")
             .replace("__DESC__", summary)
-            .replace("__CANON__", f"{SITE}/city/{r['slug']}/")
-            .replace("__CSS__", CSS)
+            .replace("__CANON__", f"{SITE}/city/{slug}/")
+            .replace("__TIER__", r["tier"].capitalize())
+            .replace("__POP__", f'{r["pop"]:,}')
+            .replace("__STATION__", r["station"])
+            .replace("__COV__", f'{f["coverage"] * 100:.0f}')
             .replace("__HEADING__", name)
             .replace("__SUMMARY__", summary)
             .replace("__DETAIL_TEXT__", detail_text)
-            .replace("__COMPARE_HREF__", f'../../?compare={r["city"]},{r["state"]}')
+            .replace("__COMPARE_HREF__",
+                     f'../../?compare={r["city"]},{r["state"]}#compare')
             .replace("__CITY__", r["city"])
+            .replace("__OBS_TOTAL__", f'{f["total"]:.0f}')
+            .replace("__OBS_RANK__", str(f["overall"]))
+            .replace("__OBS_SD__", f'{fc["obs"]["sd"]:.0f}')
+            .replace("__F32_MED__", f'{f32["q"][2]:.0f}')
+            .replace("__F32_PI__", f'{f32["q"][0]:.0f}-{f32["q"][4]:.0f}')
+            .replace("__F32_SHIFT__", signed(f32["q"][2] - f["total"]))
+            .replace("__F32_P__", f'{f32["p_grayer"] * 100:.0f}')
+            .replace("__F32_RANK__", str(f32["rank"]))
+            .replace("__F52_MED__", f'{f52["q"][2]:.0f}')
+            .replace("__F52_PI__", f'{f52["q"][0]:.0f}-{f52["q"][4]:.0f}')
+            .replace("__F52_SHIFT__", signed(f52["q"][2] - f["total"]))
+            .replace("__F52_P__", f'{f52["p_grayer"] * 100:.0f}')
+            .replace("__F52_RANK__", str(f52["rank"]))
+            .replace("__EPISTEMIC__", epi)
+            .replace("__BUCKET_TABLE__", "".join(bt))
             .replace("__PREV__", prev_html)
             .replace("__NEXT__", next_html)
-            .replace("__CITY_JSON__", json.dumps(r, separators=(",", ":")))
-            .replace("__DETAIL_JS__", DETAIL_JS))
+            .replace("__CITY_JSON__",
+                     json.dumps(r, separators=(",", ":")))
+            .replace("__DETAIL_JSON__",
+                     json.dumps(d, separators=(",", ":")))
+            .replace("__FC_JSON__",
+                     json.dumps(city_fc, separators=(",", ":"))))
 
 
-DOCS.mkdir(exist_ok=True)
-html = (TEMPLATE
-        .replace("__DATA_JSON__", json.dumps(rows, separators=(",", ":")))
-        .replace("__MAP_SVG__", MAP_SVG)
-        .replace("__GRADIENT__", GRADIENT))
-(DOCS / "index.html").write_text(html, encoding="utf-8")
-for png in ["gray-sky-all-cities.png", "gray-sky-five-bucket.png"]:
-    shutil.copy(REPO / "assets" / png, DOCS / png)
-(DOCS / "data").mkdir(exist_ok=True)
-shutil.copy(DATA / "monthly-yearly.json", DOCS / "data/monthly-yearly.json")
+REDIRECT_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved: __TITLE__</title>
+<link rel="canonical" href="__CANON__">
+<meta http-equiv="refresh" content="0; url=__TARGET__">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p>The Forecast Atlas merged into the main gray-sky cities site.
+<a href="__TARGET__">Continue to __TITLE__</a>.</p>
+<script>location.replace("__TARGET__");</script>
+</body>
+</html>
+"""
 
-monthly = json.loads((DATA / "monthly-yearly.json").read_text(encoding="utf-8"))
-city_dir = DOCS / "city"
-if city_dir.exists():
-    shutil.rmtree(city_dir)
-for i, r in enumerate(rows):  # rows are sorted least to most total gray
-    page = city_page(r, rows[i - 1] if i else None,
-                     rows[i + 1] if i + 1 < len(rows) else None, monthly)
-    out = city_dir / r["slug"]
-    out.mkdir(parents=True)
-    (out / "index.html").write_text(page, encoding="utf-8")
 
-urls = [f"{SITE}/"] + [f"{SITE}/city/{r['slug']}/" for r in rows]
-(DOCS / "sitemap.xml").write_text(
-    '<?xml version="1.0" encoding="UTF-8"?>\n'
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
-    + "</urlset>\n", encoding="utf-8")
-(DOCS / "robots.txt").write_text(
-    f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-print(f"wrote {DOCS/'index.html'} ({len(html)} bytes), {len(rows)} city pages, "
-      "sitemap.xml, robots.txt, copied chart PNGs")
+def redirect_page(target, canon, title):
+    return (REDIRECT_TEMPLATE
+            .replace("__TARGET__", target)
+            .replace("__CANON__", canon)
+            .replace("__TITLE__", title))
+
+
+def pittsburgh_fc_text():
+    r = by_slug["pittsburgh-pa"]
+    f32, f52 = r["fc"]["f2032"]["q"], r["fc"]["f2052"]["q"]
+    return (
+        f'Extrapolated forward, TimesFM puts Pittsburgh at a median of '
+        f'{f32[2]:.0f} gray days in 2032 (80% PI {f32[0]:.0f}-{f32[4]:.0f}) '
+        f'and {f52[2]:.0f} in 2052 (80% PI {f52[0]:.0f}-{f52[4]:.0f}) versus '
+        f'{r["fb"]["total"]:.0f} observed: the interval swallows the shift, '
+        f'which is the honest headline for almost every city.')
+
+
+def main():
+    DOCS.mkdir(exist_ok=True)
+    # Shared assets, copied from scripts/site/ at build time.
+    assets = DOCS / "assets"
+    if assets.exists():
+        shutil.rmtree(assets)
+    assets.mkdir()
+    for asset in ("atlas.css", "atlas-home.js", "atlas-city.js"):
+        shutil.copy(REPO / "scripts/site" / asset, assets / asset)
+    # Data files (homepage lazy-fetches future-series.json; the rest are
+    # linked downloads / provenance).
+    (DOCS / "data").mkdir(exist_ok=True)
+    shutil.copy(DATA / "forecast.json", DOCS / "data/forecast.json")
+    shutil.copy(DATA / "monthly-yearly.json", DOCS / "data/monthly-yearly.json")
+    (DOCS / "data/future-series.json").write_text(
+        json.dumps(series, separators=(",", ":")), encoding="utf-8")
+    for png in ["gray-sky-all-cities.png", "gray-sky-five-bucket.png"]:
+        shutil.copy(REPO / "assets" / png, DOCS / png)
+
+    html = (INDEX_TEMPLATE
+            .replace("__FAVICON__", FAVICON)
+            .replace("__SITE__", SITE)
+            .replace("__TOPBAR__", topbar("./", nav=True))
+            .replace("__MAP_SVG__", MAP_SVG)
+            .replace("__GRADIENT__", GRADIENT)
+            .replace("__MODEL__", forecast["model"])
+            .replace("__PITTSBURGH_FC__", pittsburgh_fc_text())
+            .replace("__DATA_JSON__",
+                     json.dumps(rows, separators=(",", ":"))))
+    (DOCS / "index.html").write_text(html, encoding="utf-8")
+
+    city_dir = DOCS / "city"
+    if city_dir.exists():
+        shutil.rmtree(city_dir)
+    for i, r in enumerate(rows):  # rows are sorted least to most total gray
+        page = city_page(r, rows[i - 1] if i else None,
+                         rows[i + 1] if i + 1 < len(rows) else None)
+        out = city_dir / r["slug"]
+        out.mkdir(parents=True)
+        (out / "index.html").write_text(page, encoding="utf-8")
+
+    # Retired /future/ Forecast Atlas: redirects only, no other assets.
+    future_dir = DOCS / "future"
+    if future_dir.exists():
+        shutil.rmtree(future_dir)
+    future_dir.mkdir()
+    (future_dir / "index.html").write_text(
+        redirect_page("../", f"{SITE}/", "gray-sky cities"),
+        encoding="utf-8")
+    for r in rows:
+        out = future_dir / "city" / r["slug"]
+        out.mkdir(parents=True)
+        (out / "index.html").write_text(
+            redirect_page(f'../../../city/{r["slug"]}/#forecast',
+                          f'{SITE}/city/{r["slug"]}/',
+                          f'{r["city"]}, {r["state"]} forecast'),
+            encoding="utf-8")
+
+    urls = [f"{SITE}/"] + [f"{SITE}/city/{r['slug']}/" for r in rows]
+    (DOCS / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (DOCS / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n",
+        encoding="utf-8")
+    print(f"wrote {DOCS/'index.html'} ({len(html)} bytes), {len(rows)} city "
+          f"pages, {len(rows) + 1} /future/ redirects, assets, data, "
+          "sitemap.xml (191 URLs), robots.txt, copied chart PNGs")
+
+
+if __name__ == "__main__":
+    main()
