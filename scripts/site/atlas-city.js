@@ -4,11 +4,13 @@
    fetch no JSON. Adapted from the observed site detail component and the
    retired /future/ city app. */
 "use strict";
-const BUCKETS = [
-  ["blue","Blue/clear","#3898ec"],["partly","Partly cloudy","#7fb4dc"],
-  ["dry","Dry overcast","#6c7a8c"],["rain","Rain","#2eb89b"],
-  ["snow","Snow","#d6e4f2"]];
-const axisTick = {fill:"#8496ad",fontSize:11};
+const BUCKETS = window.atlasBuckets();
+function refreshBuckets(arr, reversed){
+  const fresh=window.atlasBuckets();
+  if(reversed) fresh.reverse();
+  arr.forEach((b,i)=>b[2]=fresh[i][2]);
+}
+const axisTick = () => ({fill:window.atlasPal().axis,fontSize:11});
 
 /* ---------------- City detail ---------------- */
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -78,18 +80,18 @@ let detailRoot = null;
       e("h3", null, "Seasonal pattern: average days per month"),
       e(R.ResponsiveContainer, {width:"100%", height: narrow ? 300 : 340},
         e(R.ComposedChart, {data: monthData, margin:{top:8, right:8, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"rgba(186,206,232,.08)",strokeDasharray:"2 4"}),
-          e(R.XAxis, {dataKey:"month", tick:axisTick, interval:0, tickLine:false,
-            axisLine:{stroke:"rgba(186,206,232,.16)"}}),
-          e(R.YAxis, {tick:axisTick, tickLine:false, axisLine:false}),
+          e(R.CartesianGrid, {vertical:false, stroke:window.atlasPal().grid,strokeDasharray:"2 4"}),
+          e(R.XAxis, {dataKey:"month", tick:axisTick(), interval:0, tickLine:false,
+            axisLine:{stroke:window.atlasPal().axisLine}}),
+          e(R.YAxis, {tick:axisTick(), tickLine:false, axisLine:false}),
           e(R.YAxis, {yAxisId:"share", orientation:"right", domain:[0,100],
-            tick:axisTick, tickLine:false, axisLine:false,
+            tick:axisTick(), tickLine:false, axisLine:false,
             tickFormatter: v => v + "%"}),
           e(R.Tooltip, {content: e(MonthTip)}),
           BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
             stackId:"days", fill:b[2], isAnimationActive:false})),
           e(R.Line, {yAxisId:"share", dataKey:"grayShare", name:"Gray share",
-            stroke:"#e2eaf4", strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
+            stroke:window.atlasPal().observed, strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
       e("p", {className:"muted"},
         "Bars are average days in each month. The pale line is the share of the month that is gray (snow + rain + dry overcast)."),
       e("h3", null, "Heatmap: gray days by month and year"),
@@ -102,7 +104,7 @@ let detailRoot = null;
           e("span", {className:"hc", key: yi + "-" + mi,
             title: MONTHS[mi] + " " + (1991 + yi) + ": " +
               (g < 0 ? "insufficient data" : g.toFixed(1) + " gray days of " + MONTH_DAYS[mi]),
-            style:{background: g < 0 ? "#24344c" : shareColor(g / MONTH_DAYS[mi])}})))))),
+            style:{background: g < 0 ? window.atlasPal().heatMissing : shareColor(g / MONTH_DAYS[mi])}})))))),
       e("p", {className:"muted"},
         "Darker cells are grayer, brighter blue cells clearer. Hover a cell for the exact count; pale gray cells had too few classified days."),
       e("h3", null, "Year-by-year replay"),
@@ -128,29 +130,29 @@ let detailRoot = null;
         e(R.BarChart, {data: replayData, layout:"vertical",
             margin:{top:4, right:18, bottom:4, left:6}},
           e(R.XAxis, {type:"number", domain:[0,365],
-            ticks:[0,60,120,180,240,300,365], tick:axisTick, tickLine:false,
-            axisLine:{stroke:"rgba(186,206,232,.16)"}}),
+            ticks:[0,60,120,180,240,300,365], tick:axisTick(), tickLine:false,
+            axisLine:{stroke:window.atlasPal().axisLine}}),
           e(R.YAxis, {type:"category", dataKey:"label", width:96,
-            interval:0, tick:{fill:"#a8b7ca",fontSize:11}, tickLine:false,
+            interval:0, tick:{fill:window.atlasPal().axisStrong,fontSize:11}, tickLine:false,
             axisLine:false}),
           BUCKETS.map(b => e(R.Bar, {key:b[0], dataKey:b[0], name:b[1],
             stackId:"days", fill:b[2], isAnimationActive:false})))),
       e(R.ResponsiveContainer, {width:"100%", height:190},
         e(R.LineChart, {data: yearData, margin:{top:8, right:18, bottom:4, left:-14}},
-          e(R.CartesianGrid, {vertical:false, stroke:"rgba(186,206,232,.08)",strokeDasharray:"2 4"}),
-          e(R.XAxis, {dataKey:"year", tick:axisTick, tickLine:false,
-            axisLine:{stroke:"rgba(186,206,232,.16)"},
+          e(R.CartesianGrid, {vertical:false, stroke:window.atlasPal().grid,strokeDasharray:"2 4"}),
+          e(R.XAxis, {dataKey:"year", tick:axisTick(), tickLine:false,
+            axisLine:{stroke:window.atlasPal().axisLine},
             ticks:[1991,1995,2000,2005,2010,2015,2020]}),
-          e(R.YAxis, {tick:axisTick, tickLine:false, axisLine:false,
+          e(R.YAxis, {tick:axisTick(), tickLine:false, axisLine:false,
             domain:["dataMin - 15", "dataMax + 15"]}),
           e(R.Tooltip, {formatter: v => [Math.round(v) + " days", "Total gray"]}),
-          e(R.ReferenceLine, {y: avg.total, stroke:"#8496ad", strokeDasharray:"5 5"}),
-          e(R.Line, {dataKey:"total", name:"Total gray", stroke:"#5cc8ff",
+          e(R.ReferenceLine, {y: avg.total, stroke:window.atlasPal().muted, strokeDasharray:"5 5"}),
+          e(R.Line, {dataKey:"total", name:"Total gray", stroke:window.atlasPal().accent2032,
             strokeWidth:2, isAnimationActive:false,
             dot: (p) => p.payload.year === cur.year
               ? e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:6,
-                  fill:"#f0b454", stroke:"#090d14", strokeWidth:2})
-              : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:"#5cc8ff"})}))),
+                  fill:window.atlasPal().caveat, stroke:window.atlasPal().dotStroke, strokeWidth:2})
+              : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:window.atlasPal().accent2032})}))),
       e("p", {className:"muted"},
         "Dashed line: 30-year average. Amber dot: the replay year. Yearly totals vary a lot around the average."));
   }
@@ -175,9 +177,7 @@ if(!window.React || !window.Recharts){
 const e=React.createElement, R=window.Recharts;
 const fmt=(v,d=0)=>Number(v).toFixed(d);
 const signed=v=>(v>0?"+":"")+fmt(v);
-const BUCKETS=[["snow","Snow","#d6e4f2"],["rain","Rain","#2eb89b"],
-  ["dry","Dry overcast","#6c7a8c"],["partly","Partly cloudy","#7fb4dc"],
-  ["blue","Blue/clear","#3898ec"]];
+const BUCKETS=window.atlasBuckets().slice().reverse();
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let horizon="2032";
 const roots={};
@@ -185,12 +185,12 @@ function render(id,node){
   if(!roots[id]) roots[id]=ReactDOM.createRoot(document.getElementById(id));
   roots[id].render(node);
 }
-const axisTick={fill:"#8496ad",fontSize:11,fontFamily:"var(--font-mono)"};
-const tooltipStyle={background:"#172131",border:"1px solid rgba(186,206,232,.24)",
-  color:"#edf2f8"};
+const axisTick=()=>({fill:window.atlasPal().axis,fontSize:11,fontFamily:"var(--font-mono)"});
+const tooltipStyle=()=>({background:window.atlasPal().tipBg,
+  border:"1px solid "+window.atlasPal().tipBorder,color:window.atlasPal().tipInk});
 
 function fanChart(ser){
-  const accent=horizon==="2052"?"#b4a0ff":"#5cc8ff";
+  const accent=horizon==="2052"?window.atlasPal().accent2052:window.atlasPal().accent2032;
   const data=[];
   for(let y=1991;y<=2052;y++){
     const row={year:y};
@@ -219,7 +219,7 @@ function fanChart(ser){
     if(!payload||(payload.year!==2032&&payload.year!==2052)) return null;
     return e("g",null,
       e("circle",{cx,cy,r:7,fill:"none",stroke:accent,strokeWidth:1.5}),
-      e("circle",{cx,cy,r:3.5,fill:accent,stroke:"#090d14",strokeWidth:1.5}));
+      e("circle",{cx,cy,r:3.5,fill:accent,stroke:window.atlasPal().dotStroke,strokeWidth:1.5}));
   };
   return e(R.ResponsiveContainer,{width:"100%",height:360},
     e(R.ComposedChart,{data,margin:{top:20,right:24,bottom:8,left:8}},
@@ -231,17 +231,17 @@ function fanChart(ser){
           patternTransform:"rotate(45)"},
           e("line",{x1:0,y1:0,x2:0,y2:6,stroke:accent,strokeOpacity:0.18,
             strokeWidth:1}))),
-      e(R.CartesianGrid,{vertical:false,stroke:"rgba(186,206,232,.08)",
+      e(R.CartesianGrid,{vertical:false,stroke:window.atlasPal().grid,
         strokeDasharray:"2 4"}),
-      e(R.XAxis,{dataKey:"year",tick:axisTick,tickLine:false,
-        axisLine:{stroke:"rgba(186,206,232,.16)"},
+      e(R.XAxis,{dataKey:"year",tick:axisTick(),tickLine:false,
+        axisLine:{stroke:window.atlasPal().axisLine},
         ticks:[1991,2000,2010,2020,2032,2042,2052]}),
-      e(R.YAxis,{domain:[Math.max(0,Math.floor(Math.min(...ser.obs_y,...ser.fc_y.map(q=>q[0]))/10)*10-10),Math.min(365,Math.ceil(Math.max(...ser.obs_y,...ser.fc_y.map(q=>q[4]))/10)*10+10)],tick:axisTick,tickLine:false,axisLine:false,
+      e(R.YAxis,{domain:[Math.max(0,Math.floor(Math.min(...ser.obs_y,...ser.fc_y.map(q=>q[0]))/10)*10-10),Math.min(365,Math.ceil(Math.max(...ser.obs_y,...ser.fc_y.map(q=>q[4]))/10)*10+10)],tick:axisTick(),tickLine:false,axisLine:false,
         label:{value:"total gray days",angle:-90,position:"insideLeft",
-          fill:"#8496ad",fontSize:11}}),
+          fill:window.atlasPal().axis,fontSize:11}}),
       e(R.Tooltip,{content:e(FanTip),
-        cursor:{stroke:"rgba(237,242,248,.28)",strokeDasharray:"3 3"}}),
-      e(R.ReferenceArea,{x1:2020,x2:2052,fill:"rgba(186,206,232,.03)",
+        cursor:{stroke:window.atlasPal().axisLine,strokeDasharray:"3 3"}}),
+      e(R.ReferenceArea,{x1:2020,x2:2052,fill:window.atlasPal().band,
         ifOverflow:"extendDomain"}),
       e(R.Area,{type:"monotone",dataKey:"b80",stackId:"pi80",stroke:"none",
         fill:"none",tooltipType:"none",isAnimationActive:false,connectNulls:false}),
@@ -254,13 +254,13 @@ function fanChart(ser){
       e(R.Area,{type:"monotone",dataKey:"s50",stackId:"pi50",stroke:"none",
         fill:accent,fillOpacity:0.22,tooltipType:"none",
         isAnimationActive:false,connectNulls:false}),
-      e(R.ReferenceLine,{y:C.obs.total,stroke:"#8496ad",strokeDasharray:"2 4",
+      e(R.ReferenceLine,{y:C.obs.total,stroke:window.atlasPal().muted,strokeDasharray:"2 4",
         strokeOpacity:0.65}),
-      e(R.ReferenceLine,{x:2020,stroke:"#f0b454",strokeWidth:1.5,
+      e(R.ReferenceLine,{x:2020,stroke:window.atlasPal().caveat,strokeWidth:1.5,
         strokeDasharray:"4 3",
         label:{value:"2020 · observation ends",position:"insideTopRight",
-          fill:"#f0b454",fontSize:11,fontFamily:"var(--font-mono)"}}),
-      e(R.Line,{type:"monotone",dataKey:"obs",stroke:"#e2eaf4",strokeWidth:2,
+          fill:window.atlasPal().caveat,fontSize:11,fontFamily:"var(--font-mono)"}}),
+      e(R.Line,{type:"monotone",dataKey:"obs",stroke:window.atlasPal().observed,strokeWidth:2,
         dot:false,isAnimationActive:false,connectNulls:false}),
       e(R.Line,{type:"monotone",dataKey:"fcMed",stroke:accent,strokeWidth:2.2,
         strokeDasharray:horizon==="2052"?"3 5":"6 3",dot:milestone,
@@ -282,30 +282,30 @@ function bucketChart(){
     if(!xMap||!props.offset) return null;
     const els=[e("line",{key:"base",x1:xMap.scale(C.obs.total),
       x2:xMap.scale(C.obs.total),y1:8,y2:props.height-30,
-      stroke:"#e2eaf4",strokeWidth:1,strokeDasharray:"3 3",opacity:0.7})];
+      stroke:window.atlasPal().observed,strokeWidth:1,strokeDasharray:"3 3",opacity:0.7})];
     rows.forEach((r,i)=>{
       if(!r._pi) return;
       const y=props.offset.top+(i+0.5)*(props.offset.height/rows.length);
       els.push(e("g",{key:"w"+i},
         e("line",{x1:xMap.scale(r._pi[0]),x2:xMap.scale(r._pi[4]),y1:y,y2:y,
-          stroke:"#edf2f8",strokeWidth:2.5}),
+          stroke:window.atlasPal().tipInk,strokeWidth:2.5}),
         e("line",{x1:xMap.scale(r._pi[0]),x2:xMap.scale(r._pi[0]),
-          y1:y-7,y2:y+7,stroke:"#edf2f8",strokeWidth:2.5}),
+          y1:y-7,y2:y+7,stroke:window.atlasPal().tipInk,strokeWidth:2.5}),
         e("line",{x1:xMap.scale(r._pi[4]),x2:xMap.scale(r._pi[4]),
-          y1:y-7,y2:y+7,stroke:"#edf2f8",strokeWidth:2.5})));
+          y1:y-7,y2:y+7,stroke:window.atlasPal().tipInk,strokeWidth:2.5})));
     });
     return e("g",null,els);
   }
   return e(R.ResponsiveContainer,{width:"100%",height:240},
     e(R.BarChart,{data:rows,layout:"vertical",
       margin:{top:10,right:24,bottom:8,left:8}},
-      e(R.CartesianGrid,{horizontal:false,stroke:"rgba(186,206,232,.08)",
+      e(R.CartesianGrid,{horizontal:false,stroke:window.atlasPal().grid,
         strokeDasharray:"2 4"}),
-      e(R.XAxis,{type:"number",domain:[0,365],tick:axisTick,tickLine:false,
-        axisLine:{stroke:"rgba(186,206,232,.16)"}}),
+      e(R.XAxis,{type:"number",domain:[0,365],tick:axisTick(),tickLine:false,
+        axisLine:{stroke:window.atlasPal().axisLine}}),
       e(R.YAxis,{type:"category",dataKey:"name",width:150,
-        tick:{fill:"#a8b7ca",fontSize:12},tickLine:false,axisLine:false}),
-      e(R.Tooltip,{contentStyle:tooltipStyle,
+        tick:{fill:window.atlasPal().axisStrong,fontSize:12},tickLine:false,axisLine:false}),
+      e(R.Tooltip,{contentStyle:tooltipStyle(),
         formatter:(v,name)=>[fmt(v)+" d",name]}),
       e(R.Legend,null),
       BUCKETS.map(([k,label,color],i)=>
@@ -315,7 +315,7 @@ function bucketChart(){
 }
 
 function seasonalChart(ser){
-  const accent=horizon==="2052"?"#b4a0ff":"#5cc8ff";
+  const accent=horizon==="2052"?window.atlasPal().accent2052:window.atlasPal().accent2032;
   const m=ser["m_"+horizon];
   const data=MONTHS.map((name,i)=>({
     month:name,obs:ser.m_obs[i],med:m[i][1],lo:m[i][0],span:m[i][2]-m[i][0],
@@ -323,22 +323,22 @@ function seasonalChart(ser){
   }));
   return e(R.ResponsiveContainer,{width:"100%",height:300},
     e(R.ComposedChart,{data,margin:{top:16,right:24,bottom:8,left:8}},
-      e(R.CartesianGrid,{vertical:false,stroke:"rgba(186,206,232,.08)",
+      e(R.CartesianGrid,{vertical:false,stroke:window.atlasPal().grid,
         strokeDasharray:"2 4"}),
-      e(R.XAxis,{dataKey:"month",tick:axisTick,tickLine:false,
-        axisLine:{stroke:"rgba(186,206,232,.16)"}}),
-      e(R.YAxis,{domain:[0,100],tick:axisTick,tickLine:false,axisLine:false,
+      e(R.XAxis,{dataKey:"month",tick:axisTick(),tickLine:false,
+        axisLine:{stroke:window.atlasPal().axisLine}}),
+      e(R.YAxis,{domain:[0,100],tick:axisTick(),tickLine:false,axisLine:false,
         tickFormatter:v=>v+"%",
         label:{value:"gray share of days",angle:-90,position:"insideLeft",
-          fill:"#8496ad",fontSize:11}}),
-      e(R.Tooltip,{contentStyle:tooltipStyle,
+          fill:window.atlasPal().axis,fontSize:11}}),
+      e(R.Tooltip,{contentStyle:tooltipStyle(),
         formatter:(v,name)=>[fmt(v)+"%",name]}),
       e(R.Area,{type:"monotone",dataKey:"lo",stackId:"mpi",stroke:"none",
         fill:"none",tooltipType:"none",isAnimationActive:false}),
       e(R.Area,{type:"monotone",dataKey:"span",stackId:"mpi",stroke:"none",
         fill:accent,fillOpacity:0.18,name:horizon+" 80% PI",
         tooltipType:"none",isAnimationActive:false}),
-      e(R.Line,{type:"monotone",dataKey:"obs",stroke:"#e2eaf4",strokeWidth:2,
+      e(R.Line,{type:"monotone",dataKey:"obs",stroke:window.atlasPal().observed,strokeWidth:2,
         dot:false,name:"1991-2020 observed",isAnimationActive:false}),
       e(R.Line,{type:"monotone",dataKey:"med",stroke:accent,strokeWidth:2.2,
         strokeDasharray:horizon==="2052"?"3 5":"6 3",dot:false,
@@ -379,11 +379,19 @@ document.querySelectorAll("[data-horizon-btn]").forEach(b=>{
   });
 });
 draw();
+document.addEventListener("atlas-themechange",()=>{
+  refreshBuckets(BUCKETS,true); draw();
+});
 })();
 
 /* Render observed detail from the embedded slice; Esc returns home. */
-if(window.renderDetail)
+if(window.renderDetail){
   window.renderDetail(window.CITY, window.CITY_DETAIL);
+  document.addEventListener("atlas-themechange",()=>{
+    refreshBuckets(BUCKETS,false);
+    window.renderDetail(window.CITY, window.CITY_DETAIL);
+  });
+}
 else
   document.getElementById("detail-body").innerHTML =
     '<p class="muted">Seasonal chart library failed to load.</p>';

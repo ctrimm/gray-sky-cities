@@ -1,26 +1,56 @@
 /* Noctilucent Atlas design system (Neon review, implemented) - the unified
    gray-sky cities site: observed 1991-2020 record + TimesFM extrapolation.
    Dark-mode-first twilight observatory. See NEON_REVIEW.md. */
+/* Light is the default theme; [data-theme="dark"] restores the original
+   Noctilucent Atlas twilight palette. Layout/typography are shared. */
 :root{
+  color-scheme:light;
+  --bg-void:#f7f4ee;--bg-surface:#ffffff;--bg-elevated:#f3efe6;--bg-hover:#eae3d3;
+  --bg-glass:rgba(247,244,238,.88);
+  --border-subtle:rgba(30,41,59,.13);--border-strong:rgba(30,41,59,.28);
+  --specular-top:rgba(255,255,255,.65);
+  --shadow-card:0 1px 2px rgba(30,41,59,.05),0 6px 18px rgba(30,41,59,.05);
+  --shadow-pop:0 12px 32px rgba(30,41,59,.18);
+  --ink-primary:#17202b;--ink-secondary:#3d4a5c;--ink-muted:#57667a;
+  --bucket-blue:#1f7fd1;--bucket-partly:#84b8dd;--bucket-dry:#64748b;
+  --bucket-rain:#14957a;--bucket-snow:#bcd2e8;
+  --signal-observed:#334155;--signal-2032:#0b6fa4;--signal-2052:#6d4fc2;
+  --signal-caveat:#8f5c04;--signal-caveat-bg:rgba(240,180,84,.18);
+  --delta-clearer:#0b6fa4;--delta-grayer:#b84a2f;--delta-neutral:#57667a;
+  --on-accent:#ffffff;
+  --map-state-fill:#ece5d6;--map-state-stroke:#b3a78e;--dot-stroke:#ffffff;
+  --best-bg:rgba(20,149,122,.16);--worst-bg:rgba(184,74,47,.15);
+  --horizon-accent:var(--signal-2032);
+  --aurora:radial-gradient(ellipse 75% 42% at 50% -8%,rgba(92,180,240,.16),rgba(56,152,236,.05) 48%,transparent 74%);
+  --halo-scale:1;
+  --font-display:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --font-sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",Menlo,monospace;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
   --bg-void:#090d14;--bg-surface:#101722;--bg-elevated:#172131;--bg-hover:#1e2b40;
   --bg-glass:rgba(16,23,34,.82);
   --border-subtle:rgba(186,206,232,.12);--border-strong:rgba(186,206,232,.24);
   --specular-top:rgba(237,242,248,.08);
+  --shadow-card:inset 0 1px 0 rgba(237,242,248,.08);
+  --shadow-pop:0 12px 32px rgba(4,8,15,.5);
   --ink-primary:#edf2f8;--ink-secondary:#a8b7ca;--ink-muted:#8496ad;
   --bucket-blue:#3898ec;--bucket-partly:#7fb4dc;--bucket-dry:#6c7a8c;
   --bucket-rain:#2eb89b;--bucket-snow:#d6e4f2;
   --signal-observed:#e2eaf4;--signal-2032:#5cc8ff;--signal-2052:#b4a0ff;
   --signal-caveat:#f0b454;--signal-caveat-bg:rgba(240,180,84,.09);
   --delta-clearer:#52bbf7;--delta-grayer:#ea8c72;--delta-neutral:#8496ad;
-  --horizon-accent:var(--signal-2032);
+  --on-accent:#090d14;
+  --map-state-fill:#131c2b;--map-state-stroke:#24344c;--dot-stroke:#090d14;
+  --best-bg:rgba(46,184,155,.16);--worst-bg:rgba(234,140,114,.16);
   --aurora:radial-gradient(ellipse 75% 42% at 50% -8%,rgba(92,200,255,.12),rgba(56,152,236,.03) 48%,transparent 74%);
-  --halo-scale:1;
-  --font-display:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
-  --font-sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
-  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",Menlo,monospace;
 }
 html[data-horizon="2052"]{
   --horizon-accent:var(--signal-2052);--halo-scale:1.18;
+  --aurora:radial-gradient(ellipse 85% 50% at 50% -8%,rgba(150,120,235,.16),rgba(92,110,220,.05) 52%,transparent 78%);
+}
+html[data-theme="dark"][data-horizon="2052"]{
   --aurora:radial-gradient(ellipse 85% 50% at 50% -8%,rgba(180,160,255,.14),rgba(92,110,220,.04) 52%,transparent 78%);
 }
 *{box-sizing:border-box}
@@ -58,7 +88,7 @@ a:hover{text-decoration:underline}
 .realm{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.06em;
   padding:6px 10px;border-radius:999px;border:1px solid var(--border-subtle);
   color:var(--ink-muted);white-space:nowrap}
-.realm.active{color:var(--bg-void);background:var(--horizon-accent);
+.realm.active{color:var(--on-accent);background:var(--horizon-accent);
   border-color:var(--horizon-accent);font-weight:700}
 .topbar .spacer{flex:1}
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;
@@ -67,16 +97,31 @@ a:hover{text-decoration:underline}
   font-family:var(--font-mono);font-size:.8rem;padding:8px 14px;cursor:pointer;
   min-height:36px}
 .seg button[aria-pressed="true"]{background:var(--horizon-accent);
-  color:var(--bg-void);font-weight:700}
+  color:var(--on-accent);font-weight:700}
 .seg button:focus-visible,.realm:focus-visible,button:focus-visible,
 input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
+
+.theme-toggle{appearance:none;border:1px solid var(--border-strong);
+  background:var(--bg-surface);color:var(--ink-secondary);border-radius:999px;
+  padding:8px 14px;cursor:pointer;font-family:var(--font-mono);font-size:.8rem;
+  min-height:36px;white-space:nowrap}
+.theme-toggle:hover{background:var(--bg-hover);color:var(--ink-primary)}
+.theme-toggle:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
+/* Recharts chrome follows the theme even where props carry dark values */
+.recharts-cartesian-grid line{stroke:var(--border-subtle)}
+.recharts-cartesian-axis-line{stroke:var(--border-strong)}
+.recharts-text{fill:var(--ink-muted)}
+.recharts-tooltip-wrapper .recharts-default-tooltip{
+  background:var(--bg-elevated)!important;border:1px solid var(--border-strong)!important;
+  color:var(--ink-primary)!important;border-radius:10px}
+.dumbbell-zero{stroke:var(--border-strong)}
 
 /* Hero */
 .hero{max-width:980px;padding:36px 0 8px}
 .subhead{font-size:1.12rem;line-height:1.65;color:var(--ink-secondary)}
 .telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
 .telemetry .stat{background:var(--bg-surface);border:1px solid var(--border-subtle);
-  border-radius:12px;padding:12px 14px;box-shadow:inset 0 1px 0 var(--specular-top)}
+  border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-card)}
 .telemetry .v{font-family:var(--font-mono);font-variant-numeric:tabular-nums;
   font-size:1.5rem;color:var(--ink-primary);line-height:1.1}
 .telemetry .k{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;
@@ -87,7 +132,7 @@ input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
 
 /* Panels */
 .panel{background:var(--bg-surface);border:1px solid var(--border-subtle);
-  border-radius:16px;padding:18px;box-shadow:inset 0 1px 0 var(--specular-top);
+  border-radius:16px;padding:18px;box-shadow:var(--shadow-card);
   margin:16px 0}
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .controls input[type=search]{background:var(--bg-elevated);color:var(--ink-primary);
@@ -97,26 +142,26 @@ input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
   color:var(--ink-primary);border-radius:999px;padding:8px 14px;cursor:pointer;
   font-family:var(--font-mono);font-size:.8rem;min-height:40px}
 .btn:hover{background:var(--bg-hover)}
-.btn.primary{background:var(--horizon-accent);color:var(--bg-void);font-weight:700;
+.btn.primary{background:var(--horizon-accent);color:var(--on-accent);font-weight:700;
   border-color:var(--horizon-accent)}
 
 /* Map stage */
 .mapstage{position:relative;background:var(--bg-surface);
   border:1px solid var(--border-subtle);border-radius:16px;padding:10px;
-  box-shadow:inset 0 1px 0 var(--specular-top)}
+  box-shadow:var(--shadow-card)}
 #atlasmap{width:100%;height:auto;display:block}
-#atlasmap .state{fill:#131c2b;stroke:#24344c;stroke-width:.7}
+#atlasmap .state{fill:var(--map-state-fill);stroke:var(--map-state-stroke);stroke-width:.7}
 #atlasmap .inset-box{fill:none;stroke:var(--border-strong);stroke-dasharray:3 4}
 #atlasmap .inset-label{fill:var(--ink-muted);font-family:var(--font-mono);
   font-size:9px;letter-spacing:.14em}
-#atlasmap .dot{cursor:pointer;stroke:#090d14;stroke-width:.8}
+#atlasmap .dot{cursor:pointer;stroke:var(--dot-stroke);stroke-width:.8}
 #atlasmap .dot:focus{outline:none;stroke:var(--horizon-accent);stroke-width:2}
 #atlasmap .halo{pointer-events:none;transition:r .45s ease,opacity .45s ease}
 #atlasmap .hit{fill:transparent;cursor:pointer}
 .map-hud{position:absolute;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
   background:var(--bg-glass);backdrop-filter:blur(14px) saturate(125%);
   border:1px solid var(--border-subtle);border-radius:12px;padding:8px 12px;
-  box-shadow:inset 0 1px 0 var(--specular-top),0 12px 32px rgba(4,8,15,.45)}
+  box-shadow:var(--shadow-pop)}
 .map-hud.tl{top:18px;left:18px}
 .map-hud.tr{top:18px;right:18px}
 .year-readout{font-family:var(--font-mono);font-variant-numeric:tabular-nums;
@@ -134,7 +179,7 @@ input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
 #maptip{position:absolute;pointer-events:none;display:none;z-index:5;max-width:300px;
   background:var(--bg-elevated);border:1px solid var(--border-strong);
   border-radius:10px;padding:8px 12px;font-size:.85rem;color:var(--ink-primary);
-  box-shadow:0 12px 32px rgba(4,8,15,.5)}
+  box-shadow:var(--shadow-pop)}
 
 /* Scrubber */
 .scrubber{margin-top:14px;background:var(--bg-elevated);
@@ -211,7 +256,7 @@ tr:hover td.city{background:var(--bg-hover)}
 /* City pages */
 .triad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
 .triad .card{background:var(--bg-surface);border:1px solid var(--border-subtle);
-  border-radius:14px;padding:16px;box-shadow:inset 0 1px 0 var(--specular-top)}
+  border-radius:14px;padding:16px;box-shadow:var(--shadow-card)}
 .triad .card.f32{border-top:2px solid var(--signal-2032)}
 .triad .card.f52{border-top:2px solid var(--signal-2052)}
 .triad .big{font-family:var(--font-mono);font-variant-numeric:tabular-nums;
@@ -261,7 +306,7 @@ footer a:hover{color:var(--ink-secondary)}
 .lede{font-size:1.12rem;line-height:1.68;color:var(--ink-secondary)}
 .card{background:var(--bg-surface);border:1px solid var(--border-subtle);
   border-radius:14px;padding:16px 18px;margin:16px 0;
-  box-shadow:inset 0 1px 0 var(--specular-top)}
+  box-shadow:var(--shadow-card)}
 .card.caveats{border-left:3px solid var(--signal-caveat);
   background:linear-gradient(0deg,var(--signal-caveat-bg),var(--signal-caveat-bg)),var(--bg-surface)}
 .card.callout{border-left:3px solid var(--horizon-accent)}
@@ -285,7 +330,7 @@ img.chart{width:100%;height:auto;display:block;background:#fff;
 .cmpsearch input{width:100%}
 .cmpresults{position:absolute;left:0;right:0;top:calc(100% + 4px);
   background:var(--bg-elevated);border:1px solid var(--border-strong);
-  border-radius:12px;box-shadow:0 12px 32px rgba(4,8,15,.5);z-index:20;
+  border-radius:12px;box-shadow:var(--shadow-pop);z-index:20;
   overflow:hidden;display:none}
 .cmpresults button{display:flex;justify-content:space-between;align-items:center;
   width:100%;border:0;background:transparent;padding:11px 14px;font-size:.98rem;
@@ -297,10 +342,10 @@ img.chart{width:100%;height:auto;display:block;background:#fff;
 .cmptable th:first-child,.cmptable td:first-child{text-align:left;position:sticky;
   left:0;background:var(--bg-surface);z-index:1}
 .cmptable thead th:first-child{background:var(--bg-elevated)}
-td.best{background:rgba(46,184,155,.16);color:var(--ink-primary);font-weight:700}
-td.worst{background:rgba(234,140,114,.16);color:var(--ink-primary);font-weight:700}
+td.best{background:var(--best-bg);color:var(--ink-primary);font-weight:700}
+td.worst{background:var(--worst-bg);color:var(--ink-primary);font-weight:700}
 .tip{background:var(--bg-elevated);border:1px solid var(--border-strong);
-  border-radius:10px;padding:10px 12px;box-shadow:0 12px 32px rgba(4,8,15,.5);
+  border-radius:10px;padding:10px 12px;box-shadow:var(--shadow-pop);
   font-size:.9rem;color:var(--ink-secondary)}
 .tip b{display:block;margin-bottom:4px;color:var(--ink-primary)}
 .tip .row{display:flex;justify-content:space-between;gap:18px}
@@ -370,7 +415,9 @@ h2[id]{scroll-margin-top:72px}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 @media (prefers-contrast:more){
-  :root{--bg-glass:#101722;--border-subtle:rgba(237,242,248,.4);
+  :root{--bg-glass:#f7f4ee;--border-subtle:rgba(23,32,43,.45);
+    --border-strong:rgba(23,32,43,.6);--ink-muted:#3d4a5c}
+  html[data-theme="dark"]{--bg-glass:#101722;--border-subtle:rgba(237,242,248,.4);
     --border-strong:rgba(237,242,248,.55)}
 }
 @media print{

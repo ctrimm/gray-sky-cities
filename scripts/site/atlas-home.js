@@ -35,10 +35,11 @@ let series = null; // slug -> {obs_y, fc_y, ...}
 let urlDirty = false; // only rewrite the URL after a user interaction
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hoverable = matchMedia("(hover: hover)").matches;
-const BUCKETS = [
-  ["blue","Blue/clear","#3898ec"],["partly","Partly cloudy","#7fb4dc"],
-  ["dry","Dry overcast","#6c7a8c"],["rain","Rain","#2eb89b"],
-  ["snow","Snow","#d6e4f2"]];
+const BUCKETS = window.atlasBuckets();
+function refreshBucketColors(){
+  const fresh=window.atlasBuckets();
+  BUCKETS.forEach((b,i)=>b[2]=fresh[i][2]);
+}
 const fcOf = c => c.fc["f"+horizon];
 
 function syncUrl(){
@@ -83,20 +84,25 @@ function renderTelemetry(){
 }
 
 /* ---------- map ---------- */
-const RAMP=[[48,[56,152,236]],[115,[107,184,232]],[175,[159,176,196]],
+const RAMP_DARK=[[48,[56,152,236]],[115,[107,184,232]],[175,[159,176,196]],
             [235,[108,122,140]],[292,[59,70,87]]];
+const RAMP_LIGHT=[[48,[21,101,192]],[115,[74,144,200]],[175,[122,135,155]],
+            [235,[84,99,120]],[292,[38,50,66]]];
+const RAMP=()=>document.documentElement.dataset.theme==="dark"?RAMP_DARK:RAMP_LIGHT;
 function rampColor(v){
   v=Math.max(48,Math.min(292,v));
-  for(let i=0;i<RAMP.length-1;i++){
-    const [v0,c0]=RAMP[i],[v1,c1]=RAMP[i+1];
+  const ramp=RAMP();
+  for(let i=0;i<ramp.length-1;i++){
+    const [v0,c0]=ramp[i],[v1,c1]=ramp[i+1];
     if(v<=v1){ const t=(v-v0)/(v1-v0);
       return "rgb("+c0.map((a,j)=>Math.round(a+(c1[j]-a)*t)).join(",")+")"; }
   }
   return "rgb(59,70,87)";
 }
 function deltaColor(d, clears){
-  if(!clears) return "#8496ad"; // muted: interval crosses the average
-  return d<0 ? "rgb(82,187,247)" : "rgb(234,140,114)";
+  const pal=window.atlasPal();
+  if(!clears) return pal.muted; // interval crosses the average
+  return d<0 ? pal.accent2032 : (document.documentElement.dataset.theme==="dark" ? "rgb(234,140,114)" : "rgb(184,74,47)");
 }
 const dots=[...document.querySelectorAll("#atlasmap .dot")];
 const halos=[...document.querySelectorAll("#atlasmap .halo")];
@@ -128,8 +134,10 @@ function renderMap(){
         fill = year<=2020 ? rampColor(v) : deltaColor(v-c.fb.total,clears);
       } else if(metric==="pi"){
         const t=Math.max(0,Math.min(1,w/45));
-        fill="rgb("+[56,152,236].map((a,j)=>
-          Math.round(a+([240,180,84][j]-a)*t)).join(",")+")";
+        const lo=document.documentElement.dataset.theme==="dark"?[56,152,236]:[31,127,209];
+        const hi=document.documentElement.dataset.theme==="dark"?[240,180,84]:[217,138,31];
+        fill="rgb("+lo.map((a,j)=>
+          Math.round(a+(hi[j]-a)*t)).join(",")+")";
       } else fill=rampColor(v);
       dot.setAttribute("fill",fill);
       if(halo){
@@ -278,7 +286,7 @@ function dumbbell(c, maxAbs){
     '<span class="tierbadge">'+c.tier+'</span>'+
     (clears?"":'<div class="weak">80% PI crosses 0</div>')+'</div>'+
     '<svg viewBox="0 0 200 26" width="100%" height="26" aria-hidden="true">'+
-    '<line x1="100" y1="2" x2="100" y2="24" stroke="rgba(186,206,232,.35)"/>'+
+    '<line x1="100" y1="2" x2="100" y2="24" class="dumbbell-zero"/>'+
     '<rect x="'+X(Math.min(dLo,dHi))+'" y="9" width="'+Math.abs(X(dHi)-X(dLo))+
     '" height="8" rx="4" fill="'+col+'" opacity="0.28"/>'+
     '<rect x="'+X(Math.min(d25,d75))+'" y="10.5" width="'+
@@ -330,7 +338,7 @@ function chartRow(r){
     dry:r.fb.dry, rain:r.fb.rain, snow:r.fb.snow, total:r.fb.total,
     overall:r.fb.overall, tierRank:r.fb.tier_rank};
 }
-const axisTick={fill:"#8496ad",fontSize:11};
+const axisTick=()=>({fill:window.atlasPal().axis,fontSize:11});
 let cmpBucketRoot=null, cmpTrajRoot=null;
 (function initCharts(){
   if(!window.React || !window.Recharts){
@@ -357,27 +365,30 @@ let cmpBucketRoot=null, cmpTrajRoot=null;
     return e(R.ResponsiveContainer,{width:"100%",height:height},
       e(R.BarChart,{data:data,layout:"vertical",
           margin:{top:6,right:18,bottom:6,left:6},barCategoryGap:"18%"},
-        e(R.XAxis,{type:"number",domain:[0,365],tick:axisTick,
-          tickLine:false,axisLine:{stroke:"rgba(186,206,232,.16)"},
+        e(R.XAxis,{type:"number",domain:[0,365],tick:axisTick(),
+          tickLine:false,axisLine:{stroke:window.atlasPal().axisLine},
           ticks:[0,60,120,180,240,300,365],
           label:{value:"days per year",position:"insideBottomRight",
-            offset:-2,fontSize:11,fill:"#8496ad"}}),
+            offset:-2,fontSize:11,fill:window.atlasPal().axis}}),
         e(R.YAxis,{type:"category",dataKey:"label",width:labelWidth,
-          interval:0,tick:{fill:"#a8b7ca",fontSize:11},
+          interval:0,tick:{fill:window.atlasPal().axisStrong,fontSize:11},
           tickLine:false,axisLine:false}),
         e(R.CartesianGrid,{horizontal:false,
-          stroke:"rgba(186,206,232,.08)",strokeDasharray:"2 4"}),
+          stroke:window.atlasPal().grid,strokeDasharray:"2 4"}),
         e(R.Tooltip,{content:e(Tip),
-          cursor:{fill:"rgba(92,200,255,.08)"}}),
+          cursor:{fill:window.atlasPal().cursor}}),
         BUCKETS.map(b=>e(R.Bar,{key:b[0],dataKey:b[0],name:b[1],
           stackId:"days",fill:b[2],isAnimationActive:false,cursor:"pointer",
           onClick:d=>{ location.href="city/"+d.slug+"/"; }}))));
   }
   const narrow=window.innerWidth<640;
-  ReactDOM.createRoot($("#chart-overall"))
-    .render(stacked(DATA.map(chartRow),190*24+40,narrow?118:168));
+  const overallRoot=ReactDOM.createRoot($("#chart-overall"));
+  window.renderOverallChart=function(){
+    overallRoot.render(stacked(DATA.map(chartRow),190*24+40,narrow?118:168));
+  };
+  window.renderOverallChart();
   const tierRoot=ReactDOM.createRoot($("#chart-tier"));
-  window.renderTierChart=function(tier){
+  window.renderTierChart=function(tier){ window._tier=tier;
     const inTier=DATA.filter(r=>r.tier===tier);
     const show=inTier.slice(0,8).concat(inTier.slice(-8));
     tierRoot.render(stacked(show.map(chartRow),16*32+50,narrow?118:168));
@@ -492,7 +503,7 @@ function renderCompareTable(cs){
   });
   tbl.innerHTML=html+"</tbody>";
 }
-const CMP_COLORS=["#5cc8ff","#ea8c72","#2eb89b","#b4a0ff"];
+const CMP_COLORS=()=>window.atlasPal().cmp;
 function renderCompareTraj(cities){
   const el=$("#compare-chart");
   if(!window.Recharts) return;
@@ -521,18 +532,18 @@ function renderCompareTraj(cities){
   }
   const kids=[
     e(R.CartesianGrid,{key:"g",vertical:false,
-      stroke:"rgba(186,206,232,.08)",strokeDasharray:"2 4"}),
-    e(R.XAxis,{key:"x",dataKey:"year",tick:axisTick,tickLine:false,
-      axisLine:{stroke:"rgba(186,206,232,.16)"},
+      stroke:window.atlasPal().grid,strokeDasharray:"2 4"}),
+    e(R.XAxis,{key:"x",dataKey:"year",tick:axisTick(),tickLine:false,
+      axisLine:{stroke:window.atlasPal().axisLine},
       ticks:[1991,2000,2010,2020,2032,2042,2052]}),
-    e(R.YAxis,{key:"y",domain:[0,365],tick:axisTick,tickLine:false,
+    e(R.YAxis,{key:"y",domain:[0,365],tick:axisTick(),tickLine:false,
       axisLine:false,label:{value:"total gray days",angle:-90,
-        position:"insideLeft",fill:"#8496ad",fontSize:11}}),
-    e(R.Tooltip,{key:"t",contentStyle:{background:"#172131",
-      border:"1px solid rgba(186,206,232,.24)",color:"#edf2f8"},
+        position:"insideLeft",fill:window.atlasPal().axis,fontSize:11}}),
+    e(R.Tooltip,{key:"t",contentStyle:{background:window.atlasPal().tipBg,
+      border:"1px solid "+window.atlasPal().tipBorder,color:window.atlasPal().tipInk},
       formatter:(v,name)=>[fmt(v)+" d",name]}),
-    e(R.ReferenceLine,{key:"fold",x:2020,stroke:"#f0b454",
-      strokeDasharray:"4 3",label:{value:"2020",fill:"#f0b454",
+    e(R.ReferenceLine,{key:"fold",x:2020,stroke:window.atlasPal().caveat,
+      strokeDasharray:"4 3",label:{value:"2020",fill:window.atlasPal().caveat,
         fontSize:11,position:"insideTopRight"}}),
     e(R.Legend,{key:"l"})
   ];
@@ -542,10 +553,10 @@ function renderCompareTraj(cities){
       tooltipType:"none",isAnimationActive:false,connectNulls:false}));
     kids.push(e(R.Area,{key:c.slug+"span",type:"monotone",
       dataKey:c.slug+"_span",stackId:"band"+i,stroke:"none",
-      fill:CMP_COLORS[i],fillOpacity:0.13,name:c.city+" 80% PI",
+      fill:CMP_COLORS()[i],fillOpacity:0.13,name:c.city+" 80% PI",
       tooltipType:"none",isAnimationActive:false,connectNulls:false}));
     kids.push(e(R.Line,{key:c.slug,type:"monotone",dataKey:c.slug,
-      stroke:CMP_COLORS[i],strokeWidth:2.2,dot:false,
+      stroke:CMP_COLORS()[i],strokeWidth:2.2,dot:false,
       name:c.city+", "+c.state,isAnimationActive:false,connectNulls:true}));
   });
   if(!cmpTrajRoot) cmpTrajRoot=ReactDOM.createRoot(el);
@@ -684,6 +695,14 @@ function seg(id,attr,apply){
 seg("tierSeg","tier",v=>tstate.tier=v);
 seg("dsSeg","ds",v=>{ tstate.ds=v; tstate.sortKey="overall";
   tstate.sortDir=1; });
+
+document.addEventListener("atlas-themechange",()=>{
+  refreshBucketColors();
+  renderMap(); renderShifting();
+  if(window.renderOverallChart) window.renderOverallChart();
+  if(window.renderTierChart) window.renderTierChart(window._tier||"mid");
+  renderCompare();
+});
 
 /* ---------- init ---------- */
 document.documentElement.dataset.horizon=horizon;

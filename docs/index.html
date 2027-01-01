@@ -7,6 +7,7 @@
 <title>Gray-sky cities: 190 U.S. cities ranked least to most gray, observed 1991-2020 and extrapolated to 2032 and 2052</title>
 <meta name="description" content="190 U.S. cities ranked by gray-sky days (snow, rain, dry overcast, partly cloudy, blue; summing to 365) from NOAA station records 1991-2020, with TimesFM extrapolation to 2032 and 2052 and 80% prediction intervals.">
 <link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/">
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/atlas.css">
 </head>
 <body>
@@ -18,6 +19,7 @@
 <button data-horizon-btn="2032" aria-pressed="true">2032</button>
 <button data-horizon-btn="2052" aria-pressed="false">2052</button>
 </span>
+<button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
 </header>
 <main>
 <section class="hero">
@@ -109,11 +111,11 @@ aria-label="Year, 1991 observed to 2052 extrapolated">
 
 <h2 id="rankings">All 190 cities, least to most total gray (1991-2020)</h2>
 <div class="legend" aria-hidden="true">
-<span><i class="sw" style="background:#3898ec"></i>Blue/clear</span>
-<span><i class="sw" style="background:#7fb4dc"></i>Partly cloudy</span>
-<span><i class="sw" style="background:#6c7a8c"></i>Dry overcast</span>
-<span><i class="sw" style="background:#2eb89b"></i>Rain</span>
-<span><i class="sw" style="background:#d6e4f2"></i>Snow</span>
+<span><i class="sw" style="background:var(--bucket-blue)"></i>Blue/clear</span>
+<span><i class="sw" style="background:var(--bucket-partly)"></i>Partly cloudy</span>
+<span><i class="sw" style="background:var(--bucket-dry)"></i>Dry overcast</span>
+<span><i class="sw" style="background:var(--bucket-rain)"></i>Rain</span>
+<span><i class="sw" style="background:var(--bucket-snow)"></i>Snow</span>
 </div>
 <div class="chartscroll"><div id="chart-overall"><p class="muted" style="padding:12px">Loading chart...</p></div></div>
 <p class="muted">Scroll inside the chart to see all 190 cities. Hover or tap a
