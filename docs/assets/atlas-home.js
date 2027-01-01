@@ -68,15 +68,16 @@ document.querySelectorAll("[data-horizon-btn]").forEach(b=>{
 });
 
 /* ---------- telemetry ---------- */
-function median(a){ const s=[...a].sort((x,y)=>x-y);
-  return s[Math.floor(s.length/2)]; }
+function median(a){ const s=[...a].sort((x,y)=>x-y), m=s.length>>1;
+  return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
 function renderTelemetry(){
   const deltas = DATA.map(c=>fcOf(c).q[2]-c.fb.total);
   const widths = DATA.map(c=>fcOf(c).q[4]-fcOf(c).q[0]);
   const clear = DATA.filter(c=>{
     const q=fcOf(c).q; return q[0]>c.fb.total||q[4]<c.fb.total;
   }).length;
-  $("#stat-shift").textContent = signed(median(deltas))+" d";
+  const medShift = median(deltas);
+  $("#stat-shift").textContent = (medShift>0?"+":"")+fmt(medShift,1)+" d";
   $("#stat-clear").textContent = clear+" / 190";
   $("#stat-width").textContent = "±"+fmt(median(widths)/2)+" d";
 }
