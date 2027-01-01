@@ -111,7 +111,7 @@ input:focus-visible{outline:2px solid var(--horizon-accent);outline-offset:2px}
   font-size:9px;letter-spacing:.14em}
 #atlasmap .dot{cursor:pointer;stroke:#090d14;stroke-width:.8}
 #atlasmap .dot:focus{outline:none;stroke:var(--horizon-accent);stroke-width:2}
-#atlasmap .halo{pointer-events:none}
+#atlasmap .halo{pointer-events:none;transition:r .45s ease,opacity .45s ease}
 #atlasmap .hit{fill:transparent;cursor:pointer}
 .map-hud{position:absolute;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
   background:var(--bg-glass);backdrop-filter:blur(14px) saturate(125%);

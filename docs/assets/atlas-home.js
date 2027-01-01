@@ -134,10 +134,10 @@ function renderMap(){
       dot.setAttribute("fill",fill);
       if(halo){
         if(year>2020 && w>0){
-          halo.setAttribute("r", Math.min(24,(5+w*0.42)*haloScale).toFixed(1));
+          halo.setAttribute("r", Math.min(15,(4+w*0.28)*haloScale).toFixed(1));
           halo.setAttribute("fill",
             horizon==="2052" ? "url(#halo-2052)" : "url(#halo-2032)");
-          halo.setAttribute("opacity","0.85");
+          halo.setAttribute("opacity",(0.55*Math.min(1,(year-2020)/10)).toFixed(2));
         } else { halo.setAttribute("r","0"); halo.setAttribute("opacity","0"); }
       }
     });

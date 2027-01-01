@@ -237,12 +237,12 @@ def build_map_svg():
              'total gray days, scrubbed from 1991 to 2052">',
              '<defs>'
              '<radialGradient id="halo-2032"><stop offset="0%" stop-color="#5cc8ff" '
-             'stop-opacity="0.48"/><stop offset="55%" stop-color="#5cc8ff" '
-             'stop-opacity="0.18"/><stop offset="100%" stop-color="#5cc8ff" '
+             'stop-opacity="0.22"/><stop offset="55%" stop-color="#5cc8ff" '
+             'stop-opacity="0.08"/><stop offset="100%" stop-color="#5cc8ff" '
              'stop-opacity="0"/></radialGradient>'
              '<radialGradient id="halo-2052"><stop offset="0%" stop-color="#b4a0ff" '
-             'stop-opacity="0.48"/><stop offset="55%" stop-color="#b4a0ff" '
-             'stop-opacity="0.18"/><stop offset="100%" stop-color="#b4a0ff" '
+             'stop-opacity="0.22"/><stop offset="55%" stop-color="#b4a0ff" '
+             'stop-opacity="0.08"/><stop offset="100%" stop-color="#b4a0ff" '
              'stop-opacity="0"/></radialGradient></defs>']
     for s in states:
         parts.append(f'<path class="state" d="{path_d(s["proj"], tf[s["region"]])}">'
