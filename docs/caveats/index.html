@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caveats and disclaimer - gray-sky cities</title>
+<meta name="description" content="Limits of the gray-sky city rankings: station universe, airport stations, ceilometer sky cover, the constructed 365-day sum, coverage, and the TimesFM forecast disclaimer.">
+<link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/caveats/">
+<link rel="stylesheet" href="../assets/atlas.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../">Gray-Sky Cities</a>
+<nav aria-label="About this site">
+<a class="realm" href="../methodology/">Methodology</a>
+<a class="realm active" href="../caveats/">Caveats</a>
+</nav>
+</header>
+<main>
+<article class="doc">
+<a class="backlink" href="../">&larr; All 190 cities</a>
+<p class="eyebrow">Gray-sky cities</p>
+<h1>Caveats and disclaimer</h1>
+<p class="subhead">What the numbers on this site can and cannot support.
+The <a href="../methodology/">methodology page</a> covers how the data was
+sourced and processed.</p>
+
+<h2>Which cities are included</h2>
+<p>The 190 cities are the ones with a NOAA Comparative Climatic Data (CCD)
+sky-cover station record that maps to a single city. CCD covers major
+weather observing stations. It does not cover every U.S. city, and there is
+no official sky-cover day count for every place. A city missing from the
+ranking has no suitable station record in that table. That says nothing
+about its weather.</p>
+<p>Multi-city stations (Midland-Odessa, Greenville-Spartanburg, and similar)
+were excluded because assigning one city's population to a shared station
+would be arbitrary. Three shared stations were assigned to one city and are
+labeled by station name in the data: Dallas-Fort Worth counts as Dallas,
+Greater Cincinnati Airport as Cincinnati, and Minneapolis-St. Paul as
+Minneapolis.</p>
+
+<h2>Stations sit at airports</h2>
+<p>Most stations are at airports. Airport conditions can differ from
+downtown, especially near coasts, lakes, and mountains, where a few miles
+changes cloud cover. Treat each number as the station's climate assigned to
+the city name, because that is what it is.</p>
+
+<h2>Sky cover: ceilometers and human observers disagree</h2>
+<p>Sky cover for 1991-2020 comes mostly from ASOS ceilometers, which detect
+clouds below about 12,000 feet. The older NOAA CCD table came from human
+observers who saw the whole sky, including high cirrus. Blue days in the
+five-bucket data therefore run higher than clear days in the NOAA table,
+especially in the interior West.</p>
+<p>Tucson shows 275 blue days in the
+five-bucket data and 193 clear days in the NOAA table. Phoenix shows 157
+blue against 211 clear in the other direction on the partly cloudy split.
+Total gray is steadier across the two methods than the blue/partly split.
+Rank gaps of a day or two between neighboring cities are noise.</p>
+
+<h2>The 365-day sum is constructed</h2>
+<p>Snow, rain, dry overcast, partly cloudy, and blue days sum to 365
+because of a priority rule: snow first, then rain, then sky class. Wet
+overcast days count as rain or snow, so "dry overcast" is a constructed
+category. These counts are reproducible from the build scripts. They are
+not official NOAA counts, and NOAA does not publish a five-category version
+of this table.</p>
+<p>Thresholds matter at the margin. A snow day needs at least 0.1 inch of
+snowfall and a rain day at least 0.01 inch of precipitation with snowfall
+under 0.1 inch. Trace precipitation counts as neither. A day with 0.09 inch
+of snow and measurable precipitation counts as rain.</p>
+
+<h2>Population tiers use city-proper population</h2>
+<p>Small (25,000-99,999), mid-size (100,000-499,999), and large (500,000+)
+come from Census city-proper estimates. There is no official definition of
+these tiers; the cutoffs are stated so the grouping can be checked. A large
+metro suburb can land in the small or mid-size tier (Long Beach is mid-size
+inside the Los Angeles metro), and a consolidated city-county can look
+larger than its urban core feels.</p>
+
+<h2>Missing data and coverage</h2>
+<p>Counts are scaled to a 365-day year by the days that could be
+classified. Median coverage is 98.4% of days in 1991-2020. The lowest is
+Denver at 81.0%, then Yuma at 86.7%. No city is under 80%. Where a station
+record ends or gaps, a successor station fills in; every use is flagged in
+the data file. Seven single station-years are missing entirely: Williston
+2020, Helena 2014, Lewiston 2011, Columbia, Missouri 2014, Denver 2013,
+Fort Myers 1997, and Austin 2000. Those years are filled with the city's
+average pattern at 0% coverage in the yearly series.</p>
+<p>Missing snowfall reports count as no measurable snow. That mainly
+affects warm stations where snowfall reporting lapses for years. At some
+northern stations it undercounts snow by up to about 10 days a year, with
+those days landing in rain instead.</p>
+
+<h2>The NOAA CCD ledger has its own limits</h2>
+<p>The CCD blue/partly/overcast counts are rounded integer means over each
+station's own period of record through 2023. Stations average over
+different years, so the ledger mixes periods. Rain and snow in that ledger
+come from a different source and period (GHCN-Daily, 1991-2020) and overlap
+the sky categories. Adding all five CCD-ledger numbers double-counts days.</p>
+
+<h2>Forecast disclaimer</h2>
+<p>Everything past 2020 is statistical extrapolation. Google's TimesFM
+model projects each city's 1991-2020 station series forward as a numerical
+sequence. It has no physics, no emissions scenarios, and no ocean or
+warming feedback. It cannot know about climate change, land-use change
+around an airport, or a station move.</p>
+<p>Thirty annual observations is a short baseline for noisy weather. The
+switch from human observers to ASOS ceilometers during the record also
+shifts the series being extrapolated. The intervals show the result: the
+median 80% interval is about 69 days wide in 2032 and 86 days wide in
+2052, and no city's 80% interval clears its 1991-2020 average at either
+horizon. Read the 2032 and 2052 figures as ranges. The median is the middle
+of a wide range, and small median shifts carry little information.</p>
+
+<h2>How to read the intervals</h2>
+<p>An 80% prediction interval is the range the model assigns 80%
+probability to. One year in five should land outside it even if the model
+is well calibrated. Hollow dots and muted numbers mean the interval crosses
+the 1991-2020 average, so the direction of the shift is not statistically
+distinct from no change. That applies to every city on this site at both
+horizons.</p>
+
+<p>See also: <a href="../methodology/">methodology</a> and the
+<a href="../">full ranking</a>.</p>
+
+</article>
+<footer>Built from NOAA and Census public data. <a href="../caveats/">Caveats and disclaimer</a> · <a href="../methodology/">Methodology</a></footer>
+</main>
+</body>
+</html>

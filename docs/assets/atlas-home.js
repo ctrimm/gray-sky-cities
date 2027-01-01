@@ -309,7 +309,7 @@ function renderShifting(){
     const q=fcOf(c).q; return q[0]>c.fb.total||q[4]<c.fb.total; }).length;
   $("#shift-note").textContent=clearCount+" of 190 cities have an 80% "+
     "interval that does not cross their 1991-2020 average in "+horizon+
-    ". Hollow dots cross zero: weak signal, treat as statistical fog.";
+    ". A hollow dot means the interval crosses zero.";
 }
 document.querySelectorAll("[data-shift-tier]").forEach(b=>{
   b.addEventListener("click",()=>{ shiftTier=b.dataset.shiftTier;
@@ -595,14 +595,12 @@ const COLS={
 const NOTES={
  fb:"Five-bucket priority classification, 1991-2020, scaled to 365 days. "+
    "Coverage is the share of days classified; median 98%, minimum 81% "+
-   "(Denver). 2032/2052 columns are TimesFM statistical extrapolation "+
-   "medians with 80% prediction intervals, not climate projections; "+
+   "(Denver). 2032/2052 columns are TimesFM medians with 80% intervals; "+
    "muted cells have intervals crossing the 1991-2020 average.",
  ccd:"NOAA CCD sky means over each station's period of record (blue + partly "+
    "+ overcast = 364-366 after rounding); rain/snow are a 1991-2020 GHCN "+
    "overlay and double-count sky days if added. 2032/2052 columns are "+
-   "five-bucket TimesFM extrapolation medians with 80% prediction "+
-   "intervals, not climate projections."
+   "five-bucket TimesFM medians with 80% intervals."
 };
 let tstate={tier:"all",ds:"fb",q:"",sortKey:"overall",sortDir:1};
 const thead=document.querySelector("#tbl thead");

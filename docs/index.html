@@ -5,18 +5,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%235cc8ff'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gray-sky cities: 190 U.S. cities ranked least to most gray, observed 1991-2020 and extrapolated to 2032 and 2052</title>
-<meta name="description" content="190 U.S. cities ranked by gray-sky days (snow, rain, dry overcast, partly cloudy, blue; summing to 365) from NOAA station records 1991-2020, with TimesFM statistical extrapolation to 2032 and 2052 and 80% prediction intervals. Not a climate model.">
+<meta name="description" content="190 U.S. cities ranked by gray-sky days (snow, rain, dry overcast, partly cloudy, blue; summing to 365) from NOAA station records 1991-2020, with TimesFM extrapolation to 2032 and 2052 and 80% prediction intervals.">
 <link rel="canonical" href="https://ctrimm.github.io/gray-sky-cities/">
 <link rel="stylesheet" href="assets/atlas.css">
 </head>
 <body>
 <header class="topbar">
 <a class="brand" href="./">Gray-Sky Cities</a>
-<nav aria-label="Sections"><a class="realm" href="#map">Map</a><a class="realm" href="#rankings">Rankings</a><a class="realm" href="#shifting">Shifting skies</a><a class="realm" href="#compare">Compare</a><a class="realm" href="#table">Table</a></nav>
+<nav aria-label="Sections"><a class="realm" href="#map">Map</a><a class="realm" href="#rankings">Rankings</a><a class="realm" href="#shifting">Projected shifts</a><a class="realm" href="#compare">Compare</a><a class="realm" href="#table">Table</a></nav>
 <span class="spacer"></span>
 <span class="seg" role="group" aria-label="Forecast horizon">
-<button data-horizon-btn="2032" aria-pressed="true">2032 · Near</button>
-<button data-horizon-btn="2052" aria-pressed="false">2052 · Deep</button>
+<button data-horizon-btn="2032" aria-pressed="true">2032</button>
+<button data-horizon-btn="2052" aria-pressed="false">2052</button>
 </span>
 </header>
 <main>
@@ -24,13 +24,12 @@
 <div>
 <p class="eyebrow">Gray-sky cities · 190 NOAA stations · observed 1991-2020, extrapolated to 2052</p>
 <h1>How gray is it, and how gray could it get?</h1>
-<p class="subhead">190 U.S. cities ranked from least to most gray, where every
-day of the year lands in exactly one of five buckets: <strong>snow, rain, dry
-overcast, partly cloudy, or blue/clear</strong>. The buckets sum to 365; total
-gray is snow + rain + dry overcast. Then we fed thirty years of daily NOAA
-records into Google's TimesFM time-series model to extrapolate each city to
-2032 and 2052. Every median comes with an 80% prediction interval, because in
-weather history the range is the honest answer.</p>
+<p class="subhead">190 U.S. cities ranked from least to most gray. Every day
+of the year falls in one of five buckets: <strong>snow, rain, dry overcast,
+partly cloudy, or blue/clear</strong>. The buckets sum to 365, and total gray
+is snow + rain + dry overcast. The 2032 and 2052 figures come from Google's
+TimesFM model extrapolating each city's 1991-2020 station record, shown as
+medians with 80% prediction intervals.</p>
 <div class="telemetry">
 <div class="stat"><div class="v" id="stat-shift">-</div>
 <div class="k">Median city shift, <span class="horizon-year">2032</span> vs 1991-2020</div></div>
@@ -40,75 +39,29 @@ weather history the range is the honest answer.</p>
 <div class="k">Median 80% interval half-width</div></div>
 </div>
 </div>
-<aside class="plaque" aria-label="What this forecast is and is not">
-<h2>Statistical extrapolation, not a climate model</h2>
-<svg class="fold-schematic" viewBox="0 0 320 64" aria-hidden="true">
-<line x1="8" y1="40" x2="150" y2="36" stroke="#e2eaf4" stroke-width="2"/>
-<line x1="150" y1="8" x2="150" y2="56" stroke="#f0b454" stroke-dasharray="4 3"/>
-<path d="M150,36 L312,14 L312,54 Z" fill="rgba(92,200,255,.14)"/>
-<line x1="150" y1="36" x2="312" y2="34" stroke="#5cc8ff" stroke-width="2" stroke-dasharray="6 3"/>
-<text x="8" y="60" fill="#a8b7ca" font-size="9" font-family="monospace">1991-2020 OBSERVED</text>
-<text x="196" y="60" fill="#a8b7ca" font-size="9" font-family="monospace">2021-2052 EXTRAPOLATED FAN</text>
-</svg>
-<p>TimesFM reads each city's 1991-2020 station series as a numerical sequence
-and projects its statistical patterns forward. It knows nothing about physics,
-greenhouse gas pathways, ocean oscillations, or regional warming feedbacks.</p>
-<ul>
-<li><strong>What this shows:</strong> where each city's historical cloud and
-precipitation trends point if statistical dynamics continue, and how wide the
-uncertainty grows by 2032 and 2052.</li>
-<li><strong>What this is not:</strong> a physical climate projection like CMIP6
-or the National Climate Assessment. An 80% band crossing the historical
-average is honest statistical fog, not a forecast. Hollow or muted marks
-everywhere on this page mean exactly that.</li>
-<li><strong>Why intervals widen:</strong> thirty annual observations are a
-short baseline for noisy weather. By 2052, compounding variance outweighs
-small trend slopes in most cities. Instrument changes (human observers to
-ASOS ceilometers) also contaminate the trends being extrapolated.</li>
-</ul>
-</aside>
+
 </section>
 
-<p>Rainy and snowy days are usually cloudy too, so the five categories only sum
-to 365 under a priority rule applied to daily records, 1991-2020: a day with
-measurable snow counts as snow; otherwise a day with measurable rain counts
-as rain; otherwise the day is classified by its average daylight sky cover
-(overcast, partly cloudy, or blue). Cities are grouped by city-proper
+<p>Rainy and snowy days are usually cloudy too, so the five buckets sum to
+365 only under a priority rule applied to daily records from 1991-2020: a day
+with measurable snow counts as snow, otherwise a day with measurable rain
+counts as rain, otherwise the day is classified by its average daylight sky
+cover (overcast, partly cloudy, or blue). Cities are grouped by city-proper
 population: small 25,000-99,999 (63 cities), mid-size 100,000-499,999 (91),
 large 500,000+ (36). Yuma, Arizona is the least gray city overall at 48 gray
-days a year; Hilo, Hawaii is the grayest at 292, almost all rain.</p>
-
-<div class="card caveats">
-<strong>Read this before quoting a number.</strong>
-<ul>
-<li>The universe is cities with a NOAA Comparative Climatic Data station
-record, not literally every U.S. city. There is no official sky-cover day
-count for every place.</li>
-<li>Stations are mostly airports, which can differ from downtown near coasts,
-lakes, and mountains.</li>
-<li>Sky cover in 1991-2020 comes mostly from ASOS ceilometers, which see
-clouds below about 12,000 feet; the older NOAA table came from human
-observers seeing the whole sky. That inflates blue days in the interior West
-(Tucson: 275 blue here vs 193 clear in the NOAA table). Total gray is more
-stable across methods than the blue/partly split, and one-or-two-day rank
-gaps are noise.</li>
-<li>The 365-day sum is by construction of the priority rule, not an official
-NOAA count.</li>
-<li>Everything past 2020 is TimesFM statistical extrapolation with 80%
-prediction intervals, not a climate projection. No city's 80% interval
-clears its 1991-2020 average at either horizon; the intervals are the
-headline.</li>
-</ul>
-</div>
+days a year. Hilo, Hawaii is the grayest at 292, almost all rain.</p>
+<p class="micro">The 190 cities are the ones with a NOAA sky-cover station
+record, mostly at airports. See <a href="caveats/">caveats and disclaimer</a>
+and <a href="methodology/">methodology</a>.</p>
 
 <h2 id="map">The map, 1991 to 2052</h2>
 <p>Each dot is a city, colored by total gray days and sized by tier (small,
-mid-size, large). Scrub or play through observed years into the extrapolation:
-the regime pill flips at 2020, and after 2020 each city blooms an uncertainty
-halo sized by its 80% interval; mistier means less certain. Switch the
-encoding to see shift versus the 1991-2020 average (muted dots have intervals
-crossing that average), or interval width itself. Hover or tap a dot for its
-numbers; click to open the city page.</p>
+mid-size, large). Scrub or play through the years: the label switches from
+observed to extrapolated at 2020, and after 2020 each dot gets a halo sized
+by its 80% prediction interval. The encoding switch shows total gray, shift
+versus the 1991-2020 average (muted dots have intervals crossing that
+average), or interval width. Hover or tap a dot for its numbers; click to
+open the city page.</p>
 <div class="mapstage">
 <div class="map-hud tl"><span class="year-readout" id="year-readout">2032</span>
 <span class="regime fc" id="regime-pill">EXTRAPOLATED · TIMESFM</span></div>
@@ -175,11 +128,11 @@ bar for the full breakdown; click a bar to open that city's page.</p>
 </div>
 <div class="chartbox"><div id="chart-tier"><p class="muted" style="padding:12px">Loading chart...</p></div></div>
 
-<h2 id="shifting">Shifting skies</h2>
-<p>Biggest projected moves in <span class="horizon-year">2032</span>, ranked by
-median shift versus the 1991-2020 average. The bar is the 80% interval, the
-bright core the 50% interval, the dot the median. Hollow dots cross zero: no
-statistically distinct shift. Toggle 2032/2052 in the top bar.</p>
+<h2 id="shifting">Biggest projected shifts</h2>
+<p>Largest projected shifts in <span class="horizon-year">2032</span>,
+ranked by median shift versus the 1991-2020 average. The bar is the 80%
+interval, the bright core the 50% interval, the dot the median. A hollow dot
+means the interval crosses zero. Toggle 2032/2052 in the top bar.</p>
 <div class="controls">
 <span class="seg" role="group" aria-label="Size tier">
 <button data-shift-tier="all" aria-pressed="true">All</button>
@@ -196,11 +149,10 @@ statistically distinct shift. Toggle 2032/2052 in the top bar.</p>
 </div>
 
 <h2 id="compare">Compare cities</h2>
-<p>Pick up to four cities: observed five-bucket bars, trajectories from 1991
-through the 2052 extrapolation with 80% bands, and a side-by-side table. The
-selection is in the URL, so a comparison link can be shared. You can also add
-a city from the table below with its + button, and click any city name, map
-dot, or chart bar to open that city's page.</p>
+<p>Pick up to four cities to compare their observed five-bucket bars,
+1991-2052 trajectories with 80% bands, and a side-by-side table. The
+selection is stored in the URL, so comparison links can be shared. The +
+button in the table below also adds a city.</p>
 <div class="controls">
 <div class="cmpsearch">
 <input type="search" id="cmpq" placeholder="Add a city to compare" aria-label="Add a city to compare" autocomplete="off">
@@ -212,18 +164,16 @@ dot, or chart bar to open that city's page.</p>
 <div class="chartbox"><div id="chart-compare"></div></div>
 <div class="chartbox"><div id="compare-chart"><p class="muted" style="padding:12px">Loading trajectories...</p></div></div>
 <div class="cmptablewrap"><table class="cmptable" id="cmptable"></table></div>
-<p class="micro">Trajectories past 2020 are TimesFM statistical extrapolation
-from 1991-2020 NOAA station data (not a physical climate model). Bands are 80%
-prediction intervals; intervals crossing the historical average indicate no
-statistically distinct shift.</p>
+<p class="micro">Past 2020 the lines are TimesFM extrapolation with 80%
+bands. See the <a href="caveats/">caveats page</a>.</p>
 
 <h2 id="table">Explore the data</h2>
-<p>Two observed datasets: the <strong>five-bucket</strong> classification above
-(sums to 365), and the <strong>NOAA CCD ledger</strong>, where blue + partly +
-overcast sum to about 365 and rain/snow are an overlapping overlay. The last
-two columns are the TimesFM extrapolation: median total gray with its 80%
-prediction interval, muted when the interval crosses the 1991-2020 average.
-Click a column header to sort.</p>
+<p>Two observed datasets: the <strong>five-bucket</strong> classification
+above, which sums to 365, and the <strong>NOAA CCD ledger</strong>, where blue
++ partly + overcast sum to about 365 and rain and snow overlap those
+categories. The last two columns are the TimesFM extrapolation, median total
+gray with its 80% interval, muted when the interval crosses the 1991-2020
+average. Click a column header to sort.</p>
 <div class="controls">
 <input type="search" id="q" placeholder="Search city or state" aria-label="Search city or state">
 <span class="seg" id="tierSeg" role="group" aria-label="Size tier filter">
@@ -239,20 +189,20 @@ Click a column header to sort.</p>
 
 <div class="card callout">
 <h2>Is Pittsburgh the cloudiest city?</h2>
-<p>By overcast days, no: Pittsburgh averages 203 cloudy days in the NOAA
-table, behind Juneau (280), Seattle (226), Portland (222), Buffalo (208), and
-others. Its reputation comes from sunshine: about 42% of possible sunshine
-and roughly 2,021 sunshine hours a year, the fewest of any major U.S. metro
-in the NOAA-based rankings that circulate, with only 59 clear days. In the
-five-bucket accounting Pittsburgh has 36 blue days and 240 total gray days,
-fourth-grayest among mid-size cities behind Syracuse, Anchorage, and
-Rochester. Seattle and Portland pile up more fully overcast days; Pittsburgh's
-partly cloudy days are darker and its winters are especially sunless.</p>
-<p>Extrapolated forward, TimesFM puts Pittsburgh at a median of 242 gray days in 2032 (80% PI 221-263) and 242 in 2052 (80% PI 219-264) versus 240 observed: the interval swallows the shift, which is the honest headline for almost every city. <a href="city/pittsburgh-pa/#forecast">Pittsburgh's
+<p>Pittsburgh averages 203 cloudy days in the NOAA table, behind Juneau
+(280), Seattle (226), Portland (222), Buffalo (208), and others. The
+reputation comes from sunshine: about 42% of possible sunshine and roughly
+2,021 sunshine hours a year, the fewest of any major U.S. metro in NOAA-based
+rankings, with only 59 clear days. In the five-bucket accounting Pittsburgh
+has 36 blue days and 240 total gray days, fourth-grayest among mid-size
+cities behind Syracuse, Anchorage, and Rochester. Seattle and Portland have
+more fully overcast days; Pittsburgh's partly cloudy days are darker, and its
+winters get very little sun.</p>
+<p>Extrapolated forward, TimesFM puts Pittsburgh at a median of 242 gray days in 2032 (80% PI 221-263) and 242 in 2052 (80% PI 219-264) versus 240 observed. Both intervals include the historical average, as they do for every city on this page. <a href="city/pittsburgh-pa/#forecast">Pittsburgh's
 forecast section</a> shows the full fan.</p>
 </div>
 
-<h2 id="sources">Sources, method, and model card</h2>
+<h2 id="sources">Sources and method</h2>
 <ul>
 <li>Sky ledger and station universe: <a href="https://www.ncei.noaa.gov/products/land-based-station/comparative-climatic-data">NOAA/NCEI Comparative Climatic Data</a> (clear 0-3/10, partly 4-7/10, cloudy 8-10/10 average daylight sky cover; station period of record through 2023).</li>
 <li>Hourly sky observations 1991-2020: NOAA Integrated Surface Database, <a href="https://www.ncei.noaa.gov/data/global-hourly/doc/isd-lite-format-document.pdf">ISD-lite format documentation</a> (ISD-lite 1991-2012, full ISD cloud layers 2013-2020).</li>
@@ -260,28 +210,21 @@ forecast section</a> shows the full fan.</p>
 <li>Population tiers: <a href="https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html">Census Vintage 2025 incorporated-place estimates</a>, July 1, 2025 (Hilo and Kahului use 2020 Census CDP populations).</li>
 <li>Map outlines: <a href="https://github.com/topojson/us-atlas">us-atlas</a> state boundaries derived from U.S. Census Bureau TIGER cartographic boundary files, Albers projection with Alaska and Hawaii insets.</li>
 </ul>
-<div class="panel">
-<p><strong>Forecast model:</strong> Google TimesFM 2.5 200M (PyTorch), checkpoint google/timesfm-2.5-200m-pytorch. <strong>Inputs:</strong> per
-city, the 1991-2020 yearly five-bucket series and total-gray series (30
-points) plus the monthly total-gray series (360 points).
-<strong>Outputs:</strong> quantile forecasts 2021-2052; bucket composition is
-anchored to the total-gray median and renormalized to sum to 365. Seasonal
-shape comes from the monthly model.</p>
-<p><strong>Limits:</strong> thirty annual observations, weather noise,
-instrument changes from human observers to ASOS ceilometers, airport stations,
-and no physical climate drivers. Treat 2052 especially as a statement about
-uncertainty, not a prediction. Statistical extrapolation, not a climate
-projection.</p>
-</div>
-<p>Full methodology, exactness limits, data files
+<p><strong>Forecast model:</strong> Google TimesFM 2.5 200M (PyTorch), checkpoint google/timesfm-2.5-200m-pytorch. For each city the inputs are
+the 1991-2020 yearly five-bucket and total-gray series (30 points) and the
+monthly total-gray series (360 points). The outputs are quantile forecasts
+for 2021-2052. Bucket composition is anchored to the total-gray median and
+renormalized to sum to 365; seasonal shape comes from the monthly model.</p>
+<p>The <a href="methodology/">methodology page</a> covers how the data was
+sourced, extracted, transformed, forecast, and deployed. The
+<a href="https://github.com/ctrimm/gray-sky-cities">repository</a> has
+the data files
 (<a href="data/forecast.json">forecast.json</a>,
 <a href="data/future-series.json">future-series.json</a>,
 <a href="data/monthly-yearly.json">monthly-yearly.json</a>), build scripts, a
 local MCP server for querying the rankings, and the
-<a href="https://github.com/ctrimm/gray-sky-cities/blob/main/NEON_REVIEW.md">Neon
-design review</a> behind this atlas live in the
-<a href="https://github.com/ctrimm/gray-sky-cities">gray-sky-cities
-repository</a>.</p>
+<a href="https://github.com/ctrimm/gray-sky-cities/blob/main/NEON_REVIEW.md">design
+review</a> behind this site.</p>
 
 <h2>Downloadable charts</h2>
 <p class="muted">Static versions of the observed rankings, for slides and print.</p>
@@ -290,10 +233,7 @@ repository</a>.</p>
 <p><a href="gray-sky-five-bucket.png" download>Download the by-tier chart (PNG)</a></p>
 <a href="gray-sky-five-bucket.png"><img class="chart" src="gray-sky-five-bucket.png" alt="Stacked bars showing the eight least gray and eight most gray cities in each size tier"></a>
 
-<footer>Built from NOAA and Census public data. Observed rankings are
-reproducible under the stated choices, not official NOAA counts. Forecasts are
-TimesFM statistical extrapolation with 80% prediction intervals, not climate
-projections.</footer>
+<footer>Built from NOAA and Census public data. <a href="./caveats/">Caveats and disclaimer</a> · <a href="./methodology/">Methodology</a></footer>
 </main>
 <script src="vendor/prop-types.min.js"></script>
 <script src="vendor/react.production.min.js"></script>

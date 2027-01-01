@@ -91,7 +91,7 @@ let detailRoot = null;
           e(R.Line, {yAxisId:"share", dataKey:"grayShare", name:"Gray share",
             stroke:"#e2eaf4", strokeWidth:2, dot:{r:3}, isAnimationActive:false}))),
       e("p", {className:"muted"},
-        "Stacked bars are average days in each month; the pale line is the share of the month that is gray (snow + rain + dry overcast)."),
+        "Bars are average days in each month. The pale line is the share of the month that is gray (snow + rain + dry overcast)."),
       e("h3", null, "Heatmap: gray days by month and year"),
       e("div", {className:"heatwrap"}, e("div", {className:"heat"},
         e("span", {className:"hl", key:"corner"}, ""),
@@ -104,7 +104,7 @@ let detailRoot = null;
               (g < 0 ? "insufficient data" : g.toFixed(1) + " gray days of " + MONTH_DAYS[mi]),
             style:{background: g < 0 ? "#24344c" : shareColor(g / MONTH_DAYS[mi])}})))))),
       e("p", {className:"muted"},
-        "Darker slate is grayer; brighter blue is clearer. Hover a cell for the exact count; pale gray cells had too few classified days."),
+        "Darker cells are grayer, brighter blue cells clearer. Hover a cell for the exact count; pale gray cells had too few classified days."),
       e("h3", null, "Year-by-year replay"),
       e("div", {className:"replayctl"},
         e("button", {className:"btn primary",
@@ -120,7 +120,7 @@ let detailRoot = null;
       e("p", null, cur.year + ": ", e("b", null, Math.round(cur.total) + " total gray days"),
         d.yc && d.yc[yearIdx] < 0.8
           ? " (only " + Math.round(d.yc[yearIdx] * 100) +
-            "% of days classified this year; scaled up, treat with care)"
+            "% of days classified this year, so this total is scaled up and less reliable)"
           : "",
         " vs " + Math.round(avg.total) + " in the 1991-2020 average (" +
         (cur.total >= avg.total ? "+" : "") + Math.round(cur.total - avg.total) + ")."),
@@ -152,7 +152,7 @@ let detailRoot = null;
                   fill:"#f0b454", stroke:"#090d14", strokeWidth:2})
               : e("circle", {key:p.key, cx:p.cx, cy:p.cy, r:2.5, fill:"#5cc8ff"})}))),
       e("p", {className:"muted"},
-        "Dashed line is the 30-year average; the amber dot is the replay year. Individual years vary a lot; a single gray year is weather, not climate."));
+        "Dashed line: 30-year average. Amber dot: the replay year. Yearly totals vary a lot around the average."));
   }
   window.renderDetail = function(cityRow, data){
     if(!detailRoot)
